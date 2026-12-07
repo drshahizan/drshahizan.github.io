@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="description" content="Design Thinking project brief: Case Study from OR Tech using Design Thinking — phases, report, video, Pecha Kucha presentation, rubrics and submission.">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Project: Design Thinking Brief | SCST1133</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .br-wrap{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.8fr);gap:22px;align-items:start}
+    .br-wrap>*{min-width:0}
+    .br-side{position:sticky;top:96px}
+    .br-toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+    .br-toc a{background:#fff;border:1px solid var(--line);border-radius:99px;padding:7px 13px;font-weight:750;font-size:.86rem;color:var(--maroon);text-decoration:none}
+    .br-toc a:hover{border-color:var(--gold)}
+    .panel{scroll-margin-top:96px}
+    .glance{margin:0;display:grid;gap:0}
+    .glance div{display:grid;grid-template-columns:96px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+    .glance div:last-child{border:0}
+    .glance dt{font-weight:800;color:var(--muted);font-size:.86rem}.glance dd{margin:0}
+    .deadline{background:var(--maroon);color:#fff;border-radius:12px;padding:16px 18px;margin:0 0 16px}
+    .deadline b{display:block;color:var(--gold);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase}
+    .deadline span{font-size:1.15rem;font-weight:850}
+    .br-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+    .br-btn{display:inline-flex;padding:10px 15px;border-radius:9px;background:#8a1538;color:#fff!important;text-decoration:none;font-weight:750}
+    .br-btn.ghost{background:#fff;color:#8a1538!important;border:1px solid #d9c9cf}
+    .talk{display:grid;grid-template-columns:200px 1fr;gap:22px;align-items:center}
+    .talk img{width:100%;height:auto;border-radius:12px;display:block}
+    .talk dl{margin:0}.talk dt{font-weight:800;color:var(--muted);font-size:.82rem;margin-top:8px}.talk dd{margin:0}
+    .pages{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
+    .page-card{border:1px solid var(--line);border-top:5px solid var(--maroon);border-radius:12px;padding:16px;background:#fff}
+    .page-card.log{border-top-color:var(--gold)}
+    .page-card h3{margin:0 0 4px;color:var(--maroon);font-size:1.02rem}
+    .page-card .k{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-weight:900;color:var(--blue)}
+    .page-card ul{margin:8px 0 0;padding-left:18px}.page-card li{margin:4px 0;font-size:.94rem}
+    .steps{display:grid;gap:14px;margin:16px 0 0}
+    .step{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+    .step>i{font-style:normal;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#f8eaf0;color:var(--maroon);font-weight:900}
+    .step h3{margin:2px 0 4px;font-size:1.02rem}.step p{margin:0;color:var(--muted)}
+    .warn{padding:16px 18px;border-left:5px solid #b42318;background:#fef3f2;border-radius:8px;margin:16px 0 0}
+    .warn b{color:#b42318}
+    .quote{margin:8px 0 14px;padding:10px 14px;border-left:3px solid var(--line);color:#344054;font-style:italic;background:#fafbfc}
+    .table-scroll{overflow-x:auto}
+    .br-table td:last-child{font-weight:400;color:inherit}
+    .br-table td{vertical-align:top;font-size:.93rem}
+    .br-table td:first-child{font-weight:800;color:var(--maroon);white-space:nowrap}
+    .rubric{min-width:820px}
+    .rubric td:nth-child(2){font-weight:850;color:var(--maroon);text-align:center}
+    .rubric th:nth-child(2){text-align:center}
+    .rubric ul{margin:0;padding-left:16px}.rubric li{margin:2px 0}
+    .rubric tfoot td{background:#fff8e7;font-weight:850!important;color:var(--ink)!important}
+    .levels{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+    .levels span{border-radius:99px;padding:5px 11px;font-weight:800;font-size:.82rem;background:#f8eaf0;color:var(--maroon)}
+    details{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-top:14px;background:#fff}
+    summary{cursor:pointer;font-weight:800;color:var(--maroon)}
+    .ref-ex{font-size:.9rem;color:#344054}
+    pre.tpl{white-space:pre;overflow-x:auto;background:#18202b;color:#f2f4f7;border-radius:10px;padding:16px;font-size:.82rem;line-height:1.5;margin:12px 0 0}
+    .copy{font:inherit;font-weight:800;border:0;border-radius:8px;padding:8px 13px;background:var(--gold);color:#281b00;cursor:pointer}
+    .checklist{list-style:none;padding:0;margin:10px 0 0}
+    .checklist li{margin:0;border-bottom:1px solid var(--line)}
+    .checklist label{display:grid;grid-template-columns:22px 1fr;gap:10px;padding:9px 0;cursor:pointer;font-size:.93rem}
+    .checklist input{width:18px;height:18px;margin-top:3px;accent-color:#8a1538}
+    .ck-progress{font-weight:800;color:var(--maroon);margin:12px 0 0;font-size:.9rem}
+    @media(max-width:930px){.br-wrap{grid-template-columns:1fr}.br-side{position:static}.pages{grid-template-columns:1fr}}
+    @media(max-width:620px){.talk{grid-template-columns:1fr}.talk img{max-width:240px}.br-table td:first-child{white-space:normal}}
+    .rubric.dt td:nth-child(2){font-weight:400;color:inherit;text-align:left}
+    .rubric.dt th:nth-child(2){text-align:left}
+    .rubric.dt td:first-child{font-weight:800;color:var(--maroon)}
+    .weights{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0 0}
+    .weights div{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fff;text-align:center}
+    .weights b{display:block;font-size:1.5rem;color:var(--maroon)}.weights span{font-size:.85rem;color:var(--muted);font-weight:700}
+    .phase-k{display:inline-block;min-width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:var(--maroon);color:#fff;font-weight:900;font-size:.82rem;margin-right:6px}
+    .sub{margin:4px 0 0;padding-left:20px}.sub li{margin:3px 0}
+    @media(max-width:560px){.weights{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark">FC</span><span class="brand-text"><b>SCST1133</b><span>Data Engineering Ecosystem</span></span></a>
+      <button class="menu">Menu</button>
+      <nav><a href="../index.html">Home</a><a href="../course/index.html">Course</a><a href="../topics/index.html">Topics</a><a class="active" href="index.html">Assessments</a><a href="../resources/index.html">Resources</a><a href="../tools/index.html">Tools</a><a href="../students/index.html">Students</a><a href="../announcements/index.html">Announcements</a></nav>
+    </div>
+  </header>
+
+  <section class="page-title">
+<div>
+<p class="eyebrow">Project · Design Thinking · Group work · 25%</p>
+<h1>Case Study from OR Tech using Design Thinking</h1>
+<p>Apply the design thinking process to a real problem faced by UTM students or the campus, and design a data-driven solution. Report and video due <b>Thursday, 31 December 2026, before 6.00 pm</b>. Presentation on <b>Tuesday, 5 January 2027</b>.</p>
+</div>
+</section>
+  <main>
+    <div class="br-toc" role="navigation" aria-label="On this page"><a href="#about">The project</a><a href="#phases">Five phases</a><a href="#report">Report</a><a href="#video">Video</a><a href="#present">Presentation</a><a href="#peer">Peer assessment</a><a href="#submit">Submission</a><a href="#format">Integrity</a><a href="#rubric">Rubrics</a><a href="#log">Log template</a></div>
+    <div class="br-wrap">
+      <div>
+        <section class="panel" id="about">
+          <p class="eyebrow">The project</p>
+          <h2>What you will do</h2>
+          <p>Design thinking is a process of critical thinking used to develop solutions to problems through collaboration, innovation and design. It prepares you for a workplace where teamwork, problem solving, communication, analysis, creativity and the ability to influence others matter more and more.</p>
+          <p><b>Project objective:</b> apply the design thinking process to identify, analyse and prototype a <b>data-driven solution</b> that enhances the <b>student experience</b> or <b>campus efficiency</b>.</p>
+          <div class="notice"><b>Why "Case Study from OR Tech"?</b><br>Use what you learned from the <a href="assignment-2-talk-2.html#talk">ORTECH industry talk</a>: understand the problem before choosing a technology, plan the work, and check and hand over the solution. Then apply it to a real problem faced by UTM students or the campus. You can revisit the talk's case study, <a href="ortech-case-study.html">Project Retail360</a>, for the way of thinking, but your users and your problem come from UTM.</div>
+          <p>You will learn to:</p>
+          <ul>
+            <li>Empathise with users through data collection and observation.</li>
+            <li>Define and frame a meaningful data-related problem.</li>
+            <li>Ideate and prototype a creative, data-based solution.</li>
+            <li>Test and refine ideas based on feedback.</li>
+          </ul>
+          <p>Record and document the whole process: <b>empathize, define, ideate, prototype and test</b>.</p>
+          <div class="weights"><div><b>7%</b><span>Report</span></div><div><b>6%</b><span>Video</span></div><div><b>7%</b><span>Presentation</span></div><div><b>5%</b><span>Peer assessment</span></div></div>
+        </section>
+
+        <section class="panel" id="phases">
+          <p class="eyebrow">Process</p>
+          <h2>Design thinking phases and deliverables</h2>
+          <div class="table-scroll"><table class="br-table"><thead><tr><th>Phase</th><th>Description</th><th>Expected output</th></tr></thead><tbody><tr><td><span class="phase-k">1</span>Empathize</td><td>Understand user needs and campus challenges.</td><td>Survey or interview data, observation notes, photos.</td></tr><tr><td><span class="phase-k">2</span>Define</td><td>Analyse the findings and identify the key problem.</td><td>Problem statement, persona, user journey map.</td></tr><tr><td><span class="phase-k">3</span>Ideate</td><td>Brainstorm data-based solutions.</td><td>Mind map or idea sketches; a list of 3–5 potential solutions.</td></tr><tr><td><span class="phase-k">4</span>Prototype</td><td>Build a mock-up or model showing how data will be used.</td><td>Prototype or dashboard mock-up; data flow diagram.</td></tr><tr><td><span class="phase-k">5</span>Test</td><td>Gather feedback and refine the solution.</td><td>Feedback summary; final recommendations.</td></tr></tbody></table></div>
+          <h3>When should assessment happen?</h3>
+          <ul><li>During the transition between design thinking phases.</li><li>At the end of the project demonstration.</li></ul>
+        </section>
+
+        <section class="panel" id="report">
+          <p class="eyebrow">Report · 7%</p>
+          <h2>What to write in the report</h2>
+          <p>The report is <b>1000–1500 words</b>. You may include tables and figures to support your content; they are <b>not counted</b> in the word limit. For guidance, read <a href="https://www.theclassroom.com/write-academic-report-5453496.html" target="_blank" rel="noopener">How to write an academic report</a>.</p>
+          <ol>
+            <li><b>Cover page:</b> project title, group members (names and pictures), course code and name, section and lecturer's name.</li>
+            <li><b>Introduction:</b> background and purpose.</li>
+            <li><b>Design thinking steps:</b> detailed steps and descriptions, with evidence for each phase (for example videos, images, log journal, team progress and brainstormed ideas).</li>
+            <li><b>Problem, solution and team working:</b> detailed descriptions of each.</li>
+            <li><b>Design thinking assessment points:</b> when assessment should happen
+              <ul class="sub"><li>during the end of the project demonstration</li><li>during the transition between design thinking phases.</li></ul></li>
+            <li><b>Design thinking evidence:</b>
+              <ul class="sub"><li>sample work by students working to solve the design challenge</li><li>a record for each phase:
+                <ul class="sub">
+                  <li><b>Empathize:</b> data collection and user research summary; a list of possible questions and answers for users; the composite character.</li>
+                  <li><b>Define:</b> problem statement, persona and journey map; the list of needs (for example, <i>unfulfilled Felicity needs to evaluate career possibilities based on emotion</i>).</li>
+                  <li><b>Ideate:</b> description of ideas and the selected solution; the brainstorming process.</li>
+                  <li><b>Prototype (low-fidelity):</b> mock-up, diagram or simulation (screenshots allowed); how the prototype was developed.</li>
+                  <li><b>Test:</b> mock-up, diagram or simulation (screenshots allowed); testing the prototype with users.</li>
+                </ul></li></ul></li>
+            <li><b>Reflections (individual):</b>
+              <ul class="sub"><li>What is your goal or dream for your course or programme?</li><li>How does design thinking affect your goal or dream for your programme?</li><li>What actions, improvements or plans do you need to improve your potential in the industry?</li></ul></li>
+            <li><b>Task of each member:</b> log the details in GitHub.</li>
+            <li><b>Conclusion:</b> key learning outcomes.</li>
+            <li><b>References:</b> any sources used.</li>
+          </ol>
+          <div class="notice"><b>Note</b><br>This is the most important content of your report: write your own opinions and views in answering the questions. You are encouraged to ask questions and find out more about design thinking.</div>
+        </section>
+
+        <section class="panel" id="video">
+          <p class="eyebrow">Video · 6%</p>
+          <h2>Design Thinking video</h2>
+          <p>Create a <b>4–5 minute</b> video with any suitable software, and upload it to <b>YouTube</b> (Public or Unlisted). Put the YouTube link in your report. This video is separate from the <a href="video-lifecycle.html">Data Engineering Lifecycle video</a>.</p>
+          <p>The video includes:</p>
+          <ol>
+            <li>Introduction.</li>
+            <li>Detailed steps and descriptions of design thinking, with evidence for each phase (for example videos, images, log journal, team progress and brainstormed ideas).</li>
+            <li>Detailed descriptions of the problem, solution and team working.</li>
+            <li>Design thinking assessment points: at the end of the project demonstration, and during the transition between phases.</li>
+            <li>Design thinking evidence:
+              <ul class="sub"><li>sample work by students working to solve the design challenge</li>
+              <li><b>Empathize:</b> possible questions and answers for users, and the composite character (user's age, background and others)</li>
+              <li><b>Define:</b> the list of needs</li>
+              <li><b>Ideate:</b> the brainstorming process</li>
+              <li><b>Prototype:</b> how the prototype was developed.</li></ul></li>
+          </ol>
+        </section>
+
+        <section class="panel" id="present">
+          <p class="eyebrow">Presentation · 7%</p>
+          <h2>Pecha Kucha presentation</h2>
+          <p>Present in class on <b>Tuesday, 5 January 2027</b>, as scheduled.</p>
+          <ul>
+            <li><b>Length:</b> 2–3 minutes.</li>
+            <li><b>Format:</b> Pecha Kucha style: <b>6–9 slides, 20 seconds each</b>, set to advance automatically.</li>
+            <li><b>Everyone speaks:</b> each member must contribute.</li>
+            <li><b>Show your process:</b> visualise your design process and findings clearly.</li>
+            <li><b>Dress code:</b> UTM Smart Day.</li>
+          </ul>
+          <p>A question and answer session follows each presentation.</p>
+        </section>
+
+        <section class="panel" id="peer">
+          <p class="eyebrow">Peer assessment · 5%</p>
+          <h2>Peer assessment</h2>
+          <p>Group members assess one another's contribution to the project. Details will be announced by the lecturer on the <a href="../announcements/index.html">Announcements</a> page.</p>
+        </section>
+
+        <section class="panel" id="submit">
+          <p class="eyebrow">Group work</p>
+          <h2>Submission</h2>
+          <p>This is a <b>group work</b>, in the same groups as Assignment 1. Name your file with your group code, for example <b>S03-G1.pdf</b>. <a href="assignment-1.html">Find your group code →</a></p>
+          <div class="steps">
+            <div class="step"><i>1</i><div><h3>Upload the report to UTM e-Learning</h3><p>Upload the report in <b>.pdf</b> format before <b>6.00 pm on Thursday, 31 December 2026</b>.</p></div></div>
+            <div class="step"><i>2</i><div><h3>Upload the video to YouTube</h3><p>Upload the video and put its link in the report. Submit the YouTube link on the <a href="submit.html">submission page</a> (choose <i>Design Thinking · Video</i>) before <b>6.00 pm on Thursday, 31 December 2026</b>.</p></div></div>
+            <div class="step"><i>3</i><div><h3>Upload to GitHub and share on LinkedIn</h3><p>Upload the report (.pdf) to GitHub and share it on LinkedIn <b>one week after</b> your UTM e-Learning submission. Then submit both links on the <a href="submit.html">submission page</a> (choose <i>Design Thinking · Report links</i>) before <b>6.00 pm on Thursday, 7 January 2027</b>.</p></div></div>
+            <div class="step"><i>4</i><div><h3>Present in class</h3><p>Pecha Kucha presentation on <b>Tuesday, 5 January 2027</b>.</p></div></div>
+          </div>
+        </section>
+
+        <section class="panel" id="format">
+          <p class="eyebrow">Integrity</p>
+          <h2>Academic integrity</h2>
+          <div class="warn"><b>Plagiarism is prohibited.</b> Every student should write in their own words. If any content is found to be copied from other websites, reviews or blogs, you will receive <b>0 marks</b>. You may use photos or information from other sources, but you must <b>credit the original owners</b> with a citation or link.</div>
+          <p>Use the <a href="assignment-2-talk-2.html#cite">Harvard system (UTM format)</a> for citations and references.</p>
+        </section>
+      </div>
+
+      <aside class="br-side">
+        <div class="panel">
+          <div class="deadline"><b>Report and video due</b><span>Thursday, 31 December 2026, before 6.00 pm</span></div>
+          <h2>At a glance</h2>
+          <dl class="glance">
+            <div><dt>Subject</dt><dd>Data Engineering Ecosystem (SCST1133)</dd></div>
+            <div><dt>Session</dt><dd>2026/2027 Semester 1</dd></div>
+            <div><dt>Task</dt><dd>Project: Design Thinking</dd></div>
+            <div><dt>Title</dt><dd>Case Study from OR Tech using Design Thinking</dd></div>
+            <div><dt>Report</dt><dd>1000–1500 words · 7%</dd></div>
+            <div><dt>Video</dt><dd>4–5 minutes on YouTube · 6%</dd></div>
+            <div><dt>Presentation</dt><dd>Pecha Kucha, Tuesday, 5 January 2027 · 7%</dd></div>
+            <div><dt>Peer</dt><dd>5% · details to be announced</dd></div>
+            <div><dt>Links due</dt><dd>GitHub and LinkedIn: Thursday, 7 January 2027, 6.00 pm</dd></div>
+          </dl>
+          <div class="br-actions"><a class="br-btn" href="assignment-1.html">Find your group</a><a class="br-btn ghost" href="#rubric">View rubrics</a></div>
+        </div>
+        <div class="panel">
+          <h2>Before you submit</h2>
+          <ul class="checklist" id="dt-check"><li><label><input type="checkbox"><span>The report is 1000–1500 words (tables and figures are not counted).</span></label></li><li><label><input type="checkbox"><span>The cover page has the project title, group members (names and pictures), course code and name, section and lecturer&#39;s name.</span></label></li><li><label><input type="checkbox"><span>All five phases are documented with evidence: Empathize, Define, Ideate, Prototype and Test.</span></label></li><li><label><input type="checkbox"><span>Every member has written their own reflection (questions 1–3).</span></label></li><li><label><input type="checkbox"><span>The task of each member is recorded in the log, with details in GitHub.</span></label></li><li><label><input type="checkbox"><span>All photos and information from other sources are credited, and references are listed.</span></label></li><li><label><input type="checkbox"><span>The report PDF is submitted on UTM e-Learning before 6.00 pm on Thursday, 31 December 2026.</span></label></li><li><label><input type="checkbox"><span>The 4–5 minute video is on YouTube, and its link is in the report and on the submission page.</span></label></li><li><label><input type="checkbox"><span>The report is uploaded to GitHub and shared on LinkedIn, and both links are submitted by 7 January 2027.</span></label></li><li><label><input type="checkbox"><span>The Pecha Kucha slides are ready for Tuesday, 5 January 2027, and every member has a part.</span></label></li></ul>
+          <p class="ck-progress" id="dt-check-progress" aria-live="polite"></p>
+        </div>
+      </aside>
+    </div>
+    <section class="panel" id="rubric">
+      <p class="eyebrow">Assessment</p>
+      <h2>Rubric for the report (7%)</h2>
+      <div class="levels"><span>Excellent: 10–7</span><span>Fair: 6–4</span><span>Basic: 3–0</span></div><div class="table-scroll"><table class="br-table rubric dt"><thead><tr><th>Criteria</th><th>Excellent (10–7)</th><th>Fair (6–4)</th><th>Basic (3–0)</th></tr></thead><tbody><tr><td>Contents</td><td>All contents included: introduction, details of the design thinking process, and detailed descriptions of the problem, solution and team working.</td><td>Included but not well covered.</td><td>Included but poorly covered.</td></tr><tr><td>Reflection</td><td>Excellent explanation of reflection questions 1–3.</td><td>Fair explanation of reflection questions 1–3.</td><td>Poor explanation of reflection questions 1–3.</td></tr><tr><td>Organisation</td><td>Good organisation; points are logically ordered.</td><td>Some organisation; points are jumpy.</td><td>Poorly organised; no logical progression.</td></tr><tr><td>Design thinking phase</td><td>Good descriptions; the information flow is well organised.</td><td>Some of the information flow is jumpy.</td><td>Poorly organised; no logical information flow.</td></tr><tr><td>Empathy</td><td>Good descriptions of user empathy, including a variety of insights and deep needs.</td><td>Limited descriptions of user empathy.</td><td>Little or no description of user empathy.</td></tr><tr><td>Define</td><td>The original challenge is clearly re-framed around a user, with needs stated as verbs that describe an activity or desire where the user needs help.</td><td>The original challenge is not clearly re-framed.</td><td>The original challenge is not re-framed.</td></tr><tr><td>Ideate</td><td>Divergent thinking results in a large, diverse range of ideas and concepts, from which a few are selected.</td><td>Convergent thinking results in a limited range of ideas and concepts.</td><td>Few ideas generated.</td></tr><tr><td>Prototyping (low-fidelity prototype)</td><td>The prototype provides a solution for user needs.</td><td>The prototype provides a partial solution for user needs.</td><td>Little or no prototyping accomplished.</td></tr><tr><td>Test</td><td>The prototype is demonstrated and tested with users.</td><td>Part of the prototype is demonstrated and tested with users.</td><td>Little or no prototype testing.</td></tr><tr><td>Formatting and table of contents</td><td>Good use of full formatting in MS Word.</td><td>Fair use of formatting in MS Word.</td><td>Poor use of formatting in MS Word.</td></tr><tr><td>Use of tables and figures</td><td>Extensive and effective use of tables and figures to show understanding of the topic.</td><td>Limited use of tables or figures to show understanding of the topic.</td><td>No tables or figures are used.</td></tr><tr><td>Log activity</td><td>Activities are clearly and comprehensively described with relevant details.</td><td>Activities are described but lack some important details.</td><td>Activities are unclear, incomplete or poorly described.</td></tr><tr><td>Grammar, usage and spelling</td><td>No errors.</td><td>Some errors.</td><td>Numerous errors distract from understanding.</td></tr><tr><td>Timeliness</td><td>Report on time.</td><td>Report one day late.</td><td>Report more than one day late.</td></tr></tbody></table></div>
+      <h2 style="margin-top:28px">Rubric for the video (6%)</h2>
+      <div class="levels"><span>Excellent: 10–7</span><span>Fair: 6–4</span><span>Basic: 3–0</span></div><div class="table-scroll"><table class="br-table rubric dt"><thead><tr><th>Criteria</th><th>Excellent (10–7)</th><th>Fair (6–4)</th><th>Basic (3–0)</th></tr></thead><tbody><tr><td>Contents</td><td>Covers all topics in depth with details and examples. Excellent knowledge of the topic.</td><td>Includes the essential information; the content is good but has 1–2 factual mistakes.</td><td>Includes only minor details and has several factual mistakes.</td></tr><tr><td>Originality</td><td>The video shows great originality. The ideas are creative and witty.</td><td>The video shows some originality and uses ideas from other people, quoting them.</td><td>Uses ideas from other people without quoting them.</td></tr><tr><td>Effective use of the software or app</td><td>Uses suitable software or an app and shows a wide range of its features in an engaging, dynamic way.</td><td>Uses suitable software or an app, but there are problems using its features; more practice is needed.</td><td>Does not use suitable software or an app.</td></tr><tr><td>Clarity</td><td>The overall quality of the video and the focus are excellent.</td><td>The video quality is not very good, but the overall focus is excellent.</td><td>The video quality and the focus are not very good.</td></tr><tr><td>Media</td><td>Multimedia.</td><td>Video, text and images.</td><td>Text and images.</td></tr><tr><td>Time limit</td><td>4–5 minutes.</td><td>Slightly outside 4–5 minutes.</td><td>Far outside the limit (for example, more than 6 minutes).</td></tr></tbody></table></div>
+      <h2 style="margin-top:28px">Rubric for the presentation (7%)</h2>
+      <div class="levels"><span>Excellent: 10–7</span><span>Fair: 6–4</span><span>Basic: 3–0</span></div><div class="table-scroll"><table class="br-table rubric dt"><thead><tr><th>Criteria</th><th>Excellent (10–7)</th><th>Fair (6–4)</th><th>Basic (3–0)</th></tr></thead><tbody><tr><td>Eye contact</td><td>Holds the attention of the entire audience with direct eye contact, seldom looking at notes.</td><td>Consistent direct eye contact with the audience, but still returns to notes.</td><td>Minimal eye contact; reads mostly from notes.</td></tr><tr><td>Body language</td><td>Movement seems fluid and helps the audience to visualise.</td><td>Movements or gestures enhance articulation.</td><td>Very little movement or descriptive gestures.</td></tr><tr><td>Verbal skills</td><td>Highly responsive to audience comments and needs. Consistently clarifies, restates, responds to questions and summarises when needed.</td><td>Generally responsive. Most of the time clarifies, restates, responds to questions and summarises when needed; misses some chances for interaction.</td><td>Reluctantly interacts with the audience. Responds to questions inadequately.</td></tr><tr><td>Organisation</td><td>Presents information in a logical, interesting sequence the audience can follow.</td><td>Presents information in a logical sequence the audience can follow.</td><td>The audience has difficulty following because the presentation jumps around.</td></tr><tr><td>Creativity</td><td>Very high creativity. Many related, attractive and effective graphics, pictures and videos.</td><td>High creativity. Many related and effective graphics, pictures and videos.</td><td>Moderate creativity. Moderate, unrelated graphics, pictures and videos.</td></tr><tr><td>Personal appearance</td><td>Follows the UTM Smart Day dress code; polite to examiners; positive attitude.</td><td>Casually dressed; polite to examiners; passive attitude.</td><td>Does not follow the UTM Smart Day dress code; impolite to examiners.</td></tr><tr><td>Question and answer session</td><td>Answers all questions; answers reflect understanding of the project.</td><td>Answers some questions; some answers are irrelevant to the project objectives.</td><td>Unable or does not attempt to answer, or answers show a lack of project understanding.</td></tr></tbody></table></div>
+    </section>
+
+    <section class="panel" id="log">
+      <p class="eyebrow">Template</p>
+      <h2>Log activity template</h2>
+      <p>Copy this table into your report or GitHub README and fill it in as you work. Record every phase, search, AI prompt and task.</p>
+      <button class="copy" type="button" data-copy="log-tpl">Copy template</button>
+      <pre class="tpl" id="log-tpl">PROJECT – DESIGN THINKING: CASE STUDY FROM OR TECH
+Group code: S0X-GX
+Log activity
+
+| No | Date | Phase | Member | Task | Source / search / AI prompt used | Output / GitHub link |
+|----|------|-------|--------|------|----------------------------------|----------------------|
+| 1  |      |       |        |      |                                  |                      |
+| 2  |      |       |        |      |                                  |                      |
+| 3  |      |       |        |      |                                  |                      |
+| 4  |      |       |        |      |                                  |                      |</pre>
+    </section>
+  </main>
+  <footer><div class="footer-inner"><div><b>SCST1133 · Data Engineering Ecosystem</b><p>Faculty of Computing · Universiti Teknologi Malaysia</p></div><div><p>© 2026 Dr MSO · Universiti Teknologi Malaysia.<a class="visitor-badge" href="https://visitorbadge.io/status?path=https%3A%2F%2Fgithub.com%2Fdrshahizan" target="_blank" rel="noopener"><img src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fgithub.com%2Fdrshahizan&amp;labelColor=%23697689&amp;countColor=%23555555&amp;style=plastic" alt="Site visitors"></a></p></div></div></footer>
+  <script src="../assets/app.js"></script>
+
+<script>
+(function(){
+  const box=[...document.querySelectorAll('#dt-check input')],out=document.getElementById('dt-check-progress'),key='scst1133-dt-project-check';
+  let saved=[];try{saved=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){}
+  const upd=()=>{out.textContent=box.filter(b=>b.checked).length+' of '+box.length+' items checked'};
+  box.forEach((b,i)=>{b.checked=!!saved[i];b.addEventListener('change',()=>{try{localStorage.setItem(key,JSON.stringify(box.map(x=>x.checked)))}catch(e){}upd()})});upd();
+  document.querySelectorAll('[data-copy]').forEach(btn=>btn.addEventListener('click',async()=>{const t=document.getElementById(btn.dataset.copy).textContent;try{await navigator.clipboard.writeText(t);btn.textContent='Copied ✓'}catch(e){btn.textContent='Select the text below to copy'}setTimeout(()=>btn.textContent='Copy template',2000)}));
+})();
+</script>
+</body>
+</html>
