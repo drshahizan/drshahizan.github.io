@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="description" content="Project Retail360: the analytics engineering case study from the ORTECH industry talk. Propose a practical reporting solution for a Malaysian convenience-store business.">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ORTECH Case Study: Project Retail360 | SCST1133</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .rc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:16px 0 0}
+    .rc>div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 16px 14px;border-top:4px solid var(--maroon)}
+    .rc span{font-size:.78rem;font-weight:900;color:var(--gold);letter-spacing:.08em}
+    .rc h3{margin:4px 0 6px;color:var(--maroon);font-size:1.02rem;line-height:1.3}.rc p{margin:0;color:var(--muted);font-size:.92rem}
+    .rc.flow>div{position:relative;border-top-color:var(--blue)}
+    .rc.flow>div:not(:last-child):after{content:'→';position:absolute;right:-13px;top:50%;transform:translateY(-50%);color:var(--gold);font-weight:900;font-size:1.1rem}
+    .rc.prob>div{border-top-color:#b42318}.rc.want>div{border-top-color:var(--green)}
+    .rc.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+    .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 0}
+    .facts div{background:#f8eaf0;border-radius:10px;padding:12px 14px}.facts b{display:block;color:var(--maroon);font-size:1.4rem}.facts span{font-size:.88rem;color:var(--muted)}
+    .quote{margin:16px 0 0;padding:18px 22px;border-left:5px solid var(--gold);background:#fff9e8;border-radius:8px;font-size:1.08rem;font-style:italic}
+    .key{margin:16px 0 0;padding:12px 16px;border-radius:10px;background:#eef4f7;border:1px solid #cfe0e8;font-weight:700;color:#265a73}
+    .gantt-wrap{overflow-x:auto;margin:14px 0 0}
+    .gantt{min-width:640px;font-size:.86rem}.gantt th,.gantt td{padding:8px;text-align:center;border:1px solid var(--line)}
+    .gantt th:first-child,.gantt td:first-child{text-align:left;min-width:190px;font-weight:700}.gantt td:first-child{color:var(--ink)}
+    .gantt td:last-child{font-weight:400}.gantt i{color:var(--muted);font-weight:400}
+    .tips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 0;padding:0;list-style:none}
+    .tips li{padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fafbfc}.tips li b{color:var(--green)}
+    .toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+    .toc a{text-decoration:none;font-weight:750;font-size:.86rem;padding:7px 13px;border-radius:99px;background:#fff;border:1px solid var(--line);color:var(--maroon)}
+    .panel{scroll-margin-top:96px}
+    .dl{display:inline-block;margin-top:14px;border-radius:9px;padding:11px 17px;text-decoration:none;font-weight:850;background:var(--maroon);color:#fff}
+    @media(max-width:930px){.rc,.rc.five{grid-template-columns:repeat(2,minmax(0,1fr))}.rc.flow>div:after{display:none}}
+    @media(max-width:560px){.rc,.rc.five,.facts,.tips{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark">FC</span><span class="brand-text"><b>SCST1133</b><span>Data Engineering Ecosystem</span></span></a>
+      <button class="menu">Menu</button>
+      <nav><a href="../index.html">Home</a><a href="../course/index.html">Course</a><a href="../topics/index.html">Topics</a><a class="active" href="index.html">Assessments</a><a href="../resources/index.html">Resources</a><a href="../tools/index.html">Tools</a><a href="../students/index.html">Students</a><a href="../announcements/index.html">Announcements</a></nav>
+    </div>
+  </header>
+
+  <section class="page-title">
+<div>
+<p class="eyebrow">Industry Talk · ORTECH · Case study</p>
+<h1>Project Retail360</h1>
+<p>From business problems to a practical analytics solution. Think like a consulting team, and plan like a project team.</p>
+</div>
+</section>
+  <main>
+    <div class="toc" role="navigation" aria-label="On this page"><a href="#client">The client</a><a href="#today">Reporting today</a><a href="#problem">Business problem</a><a href="#expect">What the client wants</a><a href="#mission">Your mission</a><a href="#plan">12-week plan</a><a href="#proposal">Proposal contents</a><a href="#begin">Before you begin</a></div>
+
+    <section class="panel">
+      <span class="tag">About this case study</span>
+      <h2 style="margin-top:6px">From the ORTECH industry talk</h2>
+      <p>This case study comes from the industry talk <b>Case Study: ORTECH</b> by Muhammad Haziq, Manager, Analytics Engineering, ORTECH (Tuesday, 24 November 2026, DK7, Block N24). Your group acts as a consulting team helping a retail client turn its reporting problems into a practical analytics solution.</p>
+      <div class="facts"><div><b>Fictional</b><span>A learning scenario, not a real company</span></div><div><b>Proposal</b><span>Group homework, maximum five slides</span></div><div><b>No coding</b><span>No working prototype is required</span></div></div>
+      <a class="dl" href="files/ortech-retail360-case-study.pdf" target="_blank" rel="noopener">Download the case study briefing (PDF) →</a>
+    </section>
+
+    <section class="panel" id="client">
+      <span class="tag">01 · The client</span>
+      <h2 style="margin-top:6px">Meet Retail360</h2>
+      <p>Retail360 is a growing Malaysian convenience-store business with <b>10 stores across the Klang Valley</b>.</p>
+      <div class="rc" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div><span>01</span><h3>Daily sales</h3><p>Each store records customer purchases using its own sales system.</p></div><div><span>02</span><h3>Weekly reporting</h3><p>Store managers prepare and email their sales reports in Excel.</p></div><div><span>03</span><h3>Head office review</h3><p>Head office combines the reports to monitor overall performance.</p></div></div>
+    </section>
+
+    <section class="panel" id="today">
+      <span class="tag">02 · Current operations</span>
+      <h2 style="margin-top:6px">How reporting works today</h2>
+      <p>Follow the information from the stores to the management team.</p>
+      <div class="rc flow"><div><span>01</span><h3>Store sales</h3><p>Each store records daily transactions in its own sales system.</p></div><div><span>02</span><h3>Excel reports</h3><p>Store managers prepare weekly sales files.</p></div><div><span>03</span><h3>Email submission</h3><p>The files are emailed to head office.</p></div><div><span>04</span><h3>HQ consolidation</h3><p>Head office combines the data by hand.</p></div></div>
+      <p class="key">The challenge: the data exists, but getting a clear picture of the business takes too much effort.</p>
+    </section>
+
+    <section class="panel" id="problem">
+      <span class="tag">03 · Business problem</span>
+      <h2 style="margin-top:6px">What is going wrong?</h2>
+      <p>Retail360 has identified four reporting challenges.</p>
+      <div class="rc prob"><div><span>01</span><h3>Too much manual work</h3><p>Weekly reports must be collected, cleaned and combined by hand.</p></div><div><span>02</span><h3>Inconsistent figures</h3><p>Reports may be formatted differently or show conflicting sales values.</p></div><div><span>03</span><h3>Delayed visibility</h3><p>Management cannot quickly see how stores are performing.</p></div><div><span>04</span><h3>Difficult comparisons</h3><p>It takes extra effort to compare stores, products and weekly trends.</p></div></div>
+      <p class="key">Think about the business problem before choosing a technology.</p>
+    </section>
+
+    <section class="panel" id="expect">
+      <span class="tag">04 · Client expectation</span>
+      <h2 style="margin-top:6px">What does Retail360 want?</h2>
+      <p>The client has described the results it needs, not the technology to use.</p>
+      <p class="quote">"We need a faster and easier way to understand how our 10 stores are performing, without manually combining Excel reports every week."</p>
+      <div class="rc want"><div><span>01</span><h3>One consolidated view</h3><p>Monitor sales across all 10 stores.</p></div><div><span>02</span><h3>Store comparisons</h3><p>Compare performance between stores.</p></div><div><span>03</span><h3>Product insights</h3><p>Identify best-selling products.</p></div><div><span>04</span><h3>Less manual effort</h3><p>Spend less time preparing weekly reports.</p></div></div>
+    </section>
+
+    <section class="panel" id="mission">
+      <span class="tag">05 · Your assignment</span>
+      <h2 style="margin-top:6px">Your mission: propose a solution</h2>
+      <p>You are the consulting team appointed to help Retail360.</p>
+      <div class="rc"><div><span>01</span><h3>Understand · What is the problem?</h3><p>What would you ask the client before making a recommendation?</p></div><div><span>02</span><h3>Propose · What would you build?</h3><p>Explain your proposed solution and why it addresses the client's needs.</p></div><div><span>03</span><h3>Plan · How would you execute it?</h3><p>Identify the activities, their order, how long each takes and the key deliverables.</p></div><div><span>04</span><h3>Complete · How do you know it works?</h3><p>Explain how the client could check and accept the completed solution.</p></div></div>
+      <p class="key">No coding or working prototype is required. Focus on a practical, well-explained proposal.</p>
+    </section>
+
+    <section class="panel" id="plan">
+      <span class="tag">06 · Planning challenge</span>
+      <h2 style="margin-top:6px">12 weeks. One solution. Your plan.</h2>
+      <p>The timeline begins at project kickoff and ends with project handover. You decide the activities, their order, durations, overlaps and milestones. Show when each activity happens, and mark what must be completed before moving forward.</p>
+      <div class="gantt-wrap"><table class="gantt"><thead><tr><th>Your activities</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th></tr></thead><tbody><tr><td>Activity 1 <i>(you decide)</i></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Activity 2 <i>(you decide)</i></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Activity 3 <i>(you decide)</i></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Activity 4 <i>(you decide)</i></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Activity 5 <i>(you decide)</i></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+      <p style="color:var(--muted);font-size:.88rem;margin:8px 0 0">Illustrative format only. Fill in your own activities and timeline.</p>
+    </section>
+
+    <section class="panel" id="proposal">
+      <span class="tag">07 · Submission expectations</span>
+      <h2 style="margin-top:6px">What should your proposal contain?</h2>
+      <p>A <b>maximum of five slides per group</b>, one for each part below.</p>
+      <div class="rc five"><div><span>01</span><h3>Problem and questions</h3><p>The business issues you identified and the questions you would ask.</p></div><div><span>02</span><h3>Proposed solution</h3><p>Your recommended approach and why it suits the client.</p></div><div><span>03</span><h3>Execution activities</h3><p>The main tasks needed to deliver your proposal.</p></div><div><span>04</span><h3>12-week project timeline</h3><p>When tasks happen, how long they take, and the key milestones.</p></div><div><span>05</span><h3>Completion and benefits</h3><p>How you would check the solution and what value it provides.</p></div></div>
+      <p class="key">Keep it simple. Clear diagrams, short explanations and a realistic execution plan are enough.</p>
+    </section>
+
+    <section class="panel" id="begin">
+      <span class="tag">08 · Before you begin</span>
+      <h2 style="margin-top:6px">Questions and clarifications</h2>
+      <p>Think about what you need to know before preparing your proposal.</p>
+      <ul class="tips">
+        <li><b>✓ Be practical.</b> Your solution does not need to be complicated.</li>
+        <li><b>✓ Explain your choices.</b> There is no mandatory software or technology stack.</li>
+        <li><b>✓ State assumptions.</b> If something is unclear, explain what you are assuming.</li>
+        <li><b>✓ Plan the full journey.</b> Do not forget how you will check, complete and hand over the project.</li>
+      </ul>
+      <div class="notice"><b>Submission and deadline</b><br>Assignment arrangements and deadlines will be announced by your lecturer. Check the <a href="../announcements/index.html">Announcements</a> page.</div>
+    </section>
+  </main>
+<footer><div class="footer-inner"><div><b>SCST1133 · Data Engineering Ecosystem</b><p>Faculty of Computing · Universiti Teknologi Malaysia</p></div><div><p>© 2026 Dr MSO · Universiti Teknologi Malaysia.<a class="visitor-badge" href="https://visitorbadge.io/status?path=https%3A%2F%2Fgithub.com%2Fdrshahizan" target="_blank" rel="noopener"><img src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fgithub.com%2Fdrshahizan&amp;labelColor=%23697689&amp;countColor=%23555555&amp;style=plastic" alt="Site visitors"></a></p></div></div></footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>
