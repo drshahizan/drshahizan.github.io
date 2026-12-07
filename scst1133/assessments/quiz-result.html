@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="description" content="Check your SCST1133 Quiz 1 mark with your matric number and the first four letters of your name.">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Check Your Quiz Mark | SCST1133</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .q-wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr);gap:22px;align-items:start}
+    .q-wrap>*{min-width:0}
+    label.f{display:block;font-weight:800;margin:14px 0 6px;font-size:.92rem}
+    .f-help{font-size:.82rem;color:var(--muted);margin:4px 0 0}
+    input.t{width:100%;font:inherit;padding:11px 13px;border:1px solid #d9c9cf;border-radius:10px;background:#fff;text-transform:uppercase}
+    input.t:focus{outline:2px solid #8a153844;border-color:#8a1538}
+    .row2{display:grid;grid-template-columns:1.4fr 1fr;gap:14px}
+    .vbtn{font:inherit;font-weight:850;border:0;border-radius:10px;padding:12px 18px;background:#8a1538;color:#fff;cursor:pointer;margin-top:16px}
+    .vbtn:disabled{opacity:.6;cursor:wait}.vbtn.ghost{background:#fff;color:#8a1538;border:1px solid #d9c9cf}
+    .msg{margin:12px 0 0;font-weight:700;font-size:.9rem;min-height:1.2em}.msg.err{color:#b42318}
+    .res{border:2px solid var(--green);border-radius:14px;padding:22px;background:#f3fbf7}
+    .res.pending{border-color:var(--gold);background:#fffdf7}
+    .res .who{margin:0;color:var(--muted);font-size:.92rem}.res .who b{color:var(--ink);font-size:1.05rem}
+    .score{display:flex;align-items:baseline;gap:8px;margin:14px 0 4px}
+    .score b{font-size:3.4rem;line-height:1;color:#11643f;font-weight:900}.score span{font-size:1.3rem;font-weight:800;color:var(--muted)}
+    .res.pending .score b{font-size:1.4rem;color:#7a5a00}
+    .cmp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 0}
+    .cmp div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+    .cmp small{display:block;color:var(--muted);font-weight:700;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+    .cmp b{font-size:1.35rem;color:var(--maroon)}.cmp em{display:block;font-style:normal;font-size:.78rem;color:var(--muted)}
+    .bar{position:relative;height:10px;border-radius:99px;background:#e9edf1;margin:18px 0 6px}
+    .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:#23745a}
+    .bar s{position:absolute;top:-5px;width:3px;height:20px;background:var(--maroon);border-radius:2px;text-decoration:none}
+    .bar-key{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted)}
+    .closed{padding:18px;border:1px dashed #d9c9cf;border-radius:12px;color:var(--muted);background:#fafbfc}
+    @media(max-width:930px){.q-wrap{grid-template-columns:1fr}}
+    @media(max-width:560px){.row2,.cmp{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark">FC</span><span class="brand-text"><b>SCST1133</b><span>Data Engineering Ecosystem</span></span></a>
+      <button class="menu">Menu</button>
+      <nav><a href="../index.html">Home</a><a href="../course/index.html">Course</a><a href="../topics/index.html">Topics</a><a class="active" href="index.html">Assessments</a><a href="../resources/index.html">Resources</a><a href="../tools/index.html">Tools</a><a href="../students/index.html">Students</a><a href="../announcements/index.html">Announcements</a></nav>
+    </div>
+  </header>
+
+  <section class="page-title">
+<div>
+<p class="eyebrow">Assessments · Quiz</p>
+<h1>Check Your Quiz Mark</h1>
+<p>Enter your matric number and the first four letters of your name to see your Quiz 1 mark.</p>
+</div>
+</section>
+  <main>
+    <div class="q-wrap">
+      <div>
+        <section class="panel" id="p1">
+          <h2>Quiz 1 · Your mark</h2>
+          <div class="closed" id="closed" hidden>Quiz 1 results have not been released yet. Please check again later.</div>
+          <form id="form" autocomplete="off">
+            <div class="row2">
+              <div><label class="f" for="matric">Matric number</label>
+                <input class="t" id="matric" placeholder="A26CS0000" maxlength="12" required></div>
+              <div><label class="f" for="name">First 4 letters of your name</label>
+                <input class="t" id="name" placeholder="e.g. ADAM" maxlength="12" required>
+                <p class="f-help">As registered with UTM, without spaces. <i>Ng Yi Xuan</i> → NGYI</p></div>
+            </div>
+            <button class="vbtn" id="btn" type="submit">Check my mark</button>
+            <p class="msg err" id="msg" aria-live="polite"></p>
+          </form>
+        </section>
+        <section class="panel" id="p2" hidden>
+          <div id="result" aria-live="polite"></div>
+          <button class="vbtn ghost" id="again" type="button">Check another mark</button>
+        </section>
+      </div>
+      <aside>
+        <div class="panel">
+          <h2>About this page</h2>
+          <ul>
+            <li>Quiz 1 was a paper quiz marked out of <b>10</b>.</li>
+            <li>You only see <b>your own</b> mark. The averages count students whose marks have been recorded.</li>
+            <li>After five wrong attempts, checking is paused for 15 minutes.</li>
+          </ul>
+          <div class="notice"><b>Mark looks wrong or missing?</b><br>Contact the lecturer in class or through UTM e-Learning.</div>
+          <p><a href="index.html">Back to Assessments</a><br><a href="../announcements/index.html">Announcements</a></p>
+        </div>
+      </aside>
+    </div>
+  </main>
+<footer><div class="footer-inner"><div><b>SCST1133 · Data Engineering Ecosystem</b><p>Faculty of Computing · Universiti Teknologi Malaysia</p></div><div><p>© 2026 Dr MSO · Universiti Teknologi Malaysia.<a class="visitor-badge" href="https://visitorbadge.io/status?path=https%3A%2F%2Fgithub.com%2Fdrshahizan" target="_blank" rel="noopener"><img src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fgithub.com%2Fdrshahizan&amp;labelColor=%23697689&amp;countColor=%23555555&amp;style=plastic" alt="Site visitors"></a></p></div></div></footer>
+  <script src="../assets/app.js"></script>
+<script src="quiz-config.js"></script>
+<script>
+const SVC_DOWN='The quiz result service is not available yet. Please try again later.';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const api=async(action,payload={})=>{const url=window.SCST1133_QUIZ_API;if(!url||/PASTE/.test(url))throw new Error(SVC_DOWN);
+  let res;try{res=await fetch(url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,...payload})})}catch(e){throw new Error('Could not reach the server. Check your connection and try again.')}
+  const r=await res.json().catch(()=>({ok:false,error:'Unexpected server response.'}));
+  if(!res.ok||r.ok===false){const m=r.error||'The request could not be completed.';throw new Error(/Invalid API action/i.test(m)?SVC_DOWN:m)}return r};
+const fmt=n=>n==null?'–':(Math.round(n*100)/100).toString();
+function closed(){$('closed').hidden=false;$('form').hidden=true}
+function show(r){
+  const s=r.student,max=r.max,has=r.mark!=null,pct=v=>Math.max(0,Math.min(100,v/max*100));
+  $('result').innerHTML='<div class="res'+(has?'':' pending')+'"><p class="who"><b>'+esc(s.name)+'</b><br>'+esc(s.matric)+' · Section '+esc(s.section)+' · '+esc(s.group)+'</p>'+
+    '<div class="score">'+(has?'<b>'+fmt(r.mark)+'</b><span>/ '+max+'</span>':'<b>Mark not recorded yet</b>')+'</div>'+
+    (has?'':'<p style="margin:0">Your mark has not been entered. If you sat the quiz, please contact the lecturer.</p>')+
+    (has&&r.section.average!=null?'<div class="bar" role="img" aria-label="Your mark compared with the section average"><i style="width:'+pct(r.mark)+'%"></i><s style="left:calc('+pct(r.section.average)+'% - 1px)"></s></div><div class="bar-key"><span>Green bar: your mark</span><span>Maroon line: section average</span></div>':'')+
+    '<div class="cmp"><div><small>Your mark</small><b>'+(has?fmt(r.mark):'–')+'</b><em>out of '+max+'</em></div>'+
+    '<div><small>'+esc(r.section.name)+' average</small><b>'+fmt(r.section.average)+'</b><em>'+r.section.graded+' students</em></div>'+
+    '<div><small>Class average</small><b>'+fmt(r.all.average)+'</b><em>'+r.all.graded+' students, Sections 03 and 04</em></div></div></div>';
+  $('p1').hidden=true;$('p2').hidden=false;$('p2').scrollIntoView({behavior:'smooth',block:'start'})}
+$('form').onsubmit=async e=>{e.preventDefault();
+  const matric=$('matric').value.trim().toUpperCase().replace(/\s/g,''),name=$('name').value.replace(/[^A-Za-z]/g,'').toUpperCase();
+  if(!matric)return $('msg').textContent='Enter your matric number.';
+  if(name.length<4)return $('msg').textContent='Enter the first four letters of your name.';
+  const b=$('btn');b.disabled=true;b.textContent='Checking…';$('msg').textContent='';
+  try{const r=await api('quiz-result',{matric,name});if(!r.released)closed();else show(r)}
+  catch(err){$('msg').textContent=err.message}finally{b.disabled=false;b.textContent='Check my mark'}};
+$('again').onclick=()=>{$('form').reset();$('result').innerHTML='';$('p2').hidden=true;$('p1').hidden=false;$('matric').focus()};
+api('quiz-status').then(r=>{if(!r.released)closed()}).catch(err=>{$('msg').textContent=err.message});
+</script>
+</body>
+</html>
