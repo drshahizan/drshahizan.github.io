@@ -120,13 +120,6 @@
       </div>
       <div class="table-scroll"><table class="sw-table"><thead><tr><th>Code</th><th>Group</th><th>Assignment 1 · Report</th><th>Video · Case study</th><th>Video</th></tr></thead><tbody id="tbody"></tbody></table></div>
       <p class="sw-empty" id="empty" hidden>No group matches your search.</p>
-      <p class="sw-sum" id="sum" aria-live="polite"></p>
-    </section>
-    <section class="panel">
-      <h2>About this page</h2>
-      <p>This page shows the links each group submitted for <a href="assignment-1-talk-1.html">Assignment 1: Industry Talk 1 (Creative Thinking)</a> and the <a href="video-lifecycle.html">Data Engineering Lifecycle video</a>. It is a snapshot taken on <b>8 December 2026</b>, after both deadlines had passed. It is for learning and sharing, not for assessment.</p>
-      <p>A dash (—) means nothing was submitted. Select a group name to see its members.</p>
-      <p>For other tasks, see <a href="submitted-work.html">Submitted Work</a>.</p>
     </section>
   </main>
 <footer><div class="footer-inner"><div><b>SCST1133 · Data Engineering Ecosystem</b><p>Faculty of Computing · Universiti Teknologi Malaysia</p></div><div><p>© 2026 Dr MSO · Universiti Teknologi Malaysia.<a class="visitor-badge" href="https://visitorbadge.io/status?path=https%3A%2F%2Fgithub.com%2Fdrshahizan" target="_blank" rel="noopener"><img src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fgithub.com%2Fdrshahizan&amp;labelColor=%23697689&amp;countColor=%23555555&amp;style=plastic" alt="Site visitors"></a></p></div></div></footer>
@@ -142,8 +135,7 @@ $('tbody').innerHTML=rows.map(g=>'<tr><td class="c-code">'+esc(g.code)+'</td><td
 '<td data-label="Report"><div>'+(g.gh||g.li?'<span class="sw-links">'+(g.gh?'<a href="'+esc(g.gh)+'" target="_blank" rel="noopener">GitHub</a>':'')+(g.li?'<a href="'+esc(g.li)+'" target="_blank" rel="noopener">LinkedIn</a>':'')+'</span>':'<span class="dash" aria-label="Not submitted">—</span>')+'</div></td>'+
 '<td data-label="Case study"><div>'+esc(g.case)+'</div></td>'+
 '<td data-label="Video"><div>'+(g.vid?'<span class="sw-links"><a href="https://www.youtube.com/watch?v='+esc(g.vid)+'" target="_blank" rel="noopener">▶ Watch ('+esc(g.dur)+')</a></span>':'<span class="dash" aria-label="Not submitted">—</span>')+'</div></td></tr>').join('');
-$('empty').hidden=!!rows.length;const all=DATA.filter(g=>sec==='all'||g.sec===sec);
-$('sum').textContent='Reports: '+all.filter(g=>g.gh||g.li).length+'/'+all.length+' · Videos submitted: '+all.filter(g=>g.vid).length+'/'+all.length+' · Snapshot: 8 December 2026'}
+$('empty').hidden=!!rows.length;}
 document.querySelectorAll('[data-sec]').forEach(b=>b.onclick=()=>{sec=b.dataset.sec;document.querySelectorAll('[data-sec]').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));draw()});
 $('q').oninput=draw;draw();
 </script>
