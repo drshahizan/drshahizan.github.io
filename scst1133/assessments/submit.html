@@ -71,6 +71,14 @@
     .dl-list em{display:block;font-style:normal;font-weight:800;font-size:.8rem;color:#11643f}.dl-list li.off em{color:var(--muted)}
     .taken{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
     .taken li{background:#fff;color:var(--maroon);border-radius:99px;padding:4px 10px;font-size:.8rem;font-weight:750}
+    fieldset.part{border:1px solid var(--line);border-radius:14px;padding:6px 18px 18px;margin:18px 0 0;background:#fff;min-width:0}
+    fieldset.part legend{font-weight:900;color:var(--maroon);font-size:1.08rem;padding:0 6px;display:flex;align-items:center;gap:8px}
+    fieldset.part .pn{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--maroon);color:#fff;font-size:.82rem}
+    fieldset.part.closed{background:#fafbfc;opacity:.8}
+    .part-meta{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:.86rem;color:var(--muted);font-weight:700}
+    .part-cur{margin:8px 0 0;padding:8px 12px;border-radius:9px;background:#eef4f7;font-size:.86rem;color:#265a73}
+    .rc-part{margin:16px 0 0;padding:12px 0 0;border-top:1px dashed #b7d9c8}.rc-part h3{margin:0;color:#11643f;font-size:1rem}
+    .rc-fail{margin:16px 0 0;padding:12px;border-radius:10px;background:#fdeceb;color:#b42318;font-size:.9rem}
   </style>
 </head>
 <body>
@@ -101,7 +109,7 @@
           <input class="t" id="matric" autocomplete="off" placeholder="A26CS0000" maxlength="12">
           <label class="f" for="group">Group</label>
           <select class="t" id="group" disabled><option value="">Loading groups…</option></select>
-          <label class="f" for="type">Assignment</label>
+          <label class="f" for="type">Assignment or project</label>
           <select class="t" id="type" disabled><option value="">Loading…</option></select>
           <p class="sel-help" id="type-help"></p>
           <button class="vbtn" id="btn-next" type="button" disabled>Continue</button>
@@ -133,7 +141,7 @@
        <h2>Open submissions and deadlines</h2>
           <ul class="dl-list" id="deadlines"><li>Loading…</li></ul>
           <ul>
-            <li><b>Design Thinking · Project title:</b> register first. Each group must have a different title. Your video, slides and report links are linked to this title.</li>
+            <li><b>Project · Design Thinking</b> shows all four parts in one form. <b>Part 1, project title:</b> register first. Each group must have a different title. Your video, slides and report links are linked to this title.</li>
             <li><b>Assignment 2 · Talk 2</b> and <b>Design Thinking · Report links:</b> GitHub and LinkedIn links. The PDF report is uploaded on UTM e-Learning.</li>
             <li><b>Design Thinking · Video:</b> your YouTube link.</li>
             <li><b>Design Thinking · Pecha Kucha slides:</b> a PDF link on GitHub.</li>
@@ -149,79 +157,105 @@
   <script src="../assets/app.js"></script>
 <script src="submit-config.js"></script>
 <script>
-
 const SVC_DOWN='The submission service is not available yet. Please try again later or contact the lecturer.';
 const api=async(action,payload={})=>{const url=window.SCST1133_SUBMIT_API;if(!url||/PASTE/.test(url))throw new Error(SVC_DOWN);
   let res;try{res=await fetch(url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,...payload})})}catch(e){throw new Error('Could not reach the server. Check your connection and try again.')}
   const r=await res.json().catch(()=>({ok:false,error:'Unexpected server response.'}));
   if(!res.ok||r.ok===false){const m=r.message||r.error||'The request could not be completed.';throw new Error(/Invalid API action/i.test(m)?SVC_DOWN:m)}return r};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-
 const $=id=>document.getElementById(id);
-let cfg=null,ctx=null;
-const HELP={caseChoice:'The case study assigned to your group by the lecturer.',link:'Link to your Canva PDF on your group\'s github.io site, e.g. https://username.github.io/repository/S03-G1_Topic3_Uber.pdf. Test it in a private window first.',github:'Link to the report PDF in your group\'s GitHub repository.',linkedin:'Link to the LinkedIn post that shares your report.',
-  caseStudy:'Choose one case from the approved list. Cases already registered by other groups are marked (taken).',url:'For example https://youtu.be/xxxxxxxxxxx',
-  title:'Use the format shown, with your group code.',duration:'Minutes:seconds, for example 4:35.',
-  projectTitle:'A short, clear title for your Design Thinking project (5–120 characters). Each group must have a different title.',problem:'In one or two sentences, describe the problem faced by UTM students or the campus that your project addresses.',slides:'Link to your Pecha Kucha slides as a PDF file in your group\'s GitHub repository or github.io site, ending in .pdf.'};
-const DT=s=>/^DT/.test(s);
-const DECLS={VIDEO:'We confirm that every member speaks in their own voice with their face visible, no AI voice is used, the video is 5:00 or shorter, one language is used throughout, and all sources are credited.',DTVIDEO:'We confirm that the video is our group\'s own work, every member contributes, and all sources are credited.'};
+let cfg=null,ctx=null,bundles=[];
+const HELP={github:'Link to the report PDF in your group\'s GitHub repository.',linkedin:'Link to the LinkedIn post that shares your report.',
+  url:'For example https://youtu.be/xxxxxxxxxxx',title:'Use the format shown, with your group code.',duration:'Minutes:seconds, for example 4:35.',
+  projectTitle:'A short, clear title (5–120 characters). Each group must have a different title.',problem:'In one or two sentences, the problem faced by UTM students or the campus that your project addresses.',
+  slides:'Your Pecha Kucha slides as a PDF file in your group\'s GitHub repository or github.io site, ending in .pdf.',
+  caseStudy:'Choose one case from the approved list.',caseChoice:'The case study assigned to your group.',link:'Link to your PDF on your group\'s github.io site.'};
+const DECLS={VIDEO:'We confirm that every member speaks in their own voice with their face visible, no AI voice is used, the video is 5:00 or shorter, one language is used throughout, and all sources are credited.',
+  DTVIDEO:'We confirm that the video is our group\'s own work, every member contributes, and all sources are credited.'};
 const left=iso=>{if(!iso)return '';const ms=new Date(iso)-Date.now();if(ms<=0)return 'closed';const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);return 'closes in '+(d?d+' day'+(d>1?'s':'')+' ':'')+(d<3?h+' hour'+(h!==1?'s':'')+(d?'':' '+m+' min'):'')};
-const dl=t=>'Deadline: '+t.deadline+(t.deadlineIso?' · '+left(t.deadlineIso):'');
+const short=l=>String(l).replace(/\s*\(.*\)$/,'');
+const partName=t=>short(t.label).replace(/^Design Thinking · /,'');
 const msg=(id,t,ok)=>{const e=$(id);e.textContent=t||'';e.className='msg'+(t?(ok?' ok':' err'):'')};
 const step=n=>{['p1','p2','p3'].forEach((p,i)=>$(p).hidden=i!==n-1);['st1','st2','st3'].forEach((s,i)=>$(s).className=i<n-1?'done':i===n-1?'on':'');window.scrollTo({top:0,behavior:'smooth'})};
+function makeBundles(){const m={};cfg.types.forEach(t=>{const k=/^DT/.test(t.schema)?'DT':t.id;
+  (m[k]=m[k]||{key:k,label:k==='DT'?'Project · Design Thinking':short(t.label).replace(/^Assignment 2 · Talk 2$/,'Assignment 2 · Industry Talk 2 (ORTECH)'),types:[]}).types.push(t)});
+  bundles=Object.values(m);bundles.forEach(b=>{b.open=b.types.some(t=>t.open);const o=b.types.filter(t=>t.open);b.next=o.length?o.reduce((a,t)=>!a||t.deadlineIso<a.deadlineIso?t:a,null):null})}
 function fillSelects(){
   const secs={};cfg.groups.forEach(g=>(secs[g.section]=secs[g.section]||[]).push(g));
   $('group').innerHTML='<option value="">Choose your group…</option>'+Object.keys(secs).sort().map(s=>'<optgroup label="Section '+esc(s)+'">'+secs[s].map(g=>'<option value="'+esc(g.code)+'">'+esc(g.code)+' · '+esc(g.name)+'</option>').join('')+'</optgroup>').join('');
-  $('type').innerHTML='<option value="">Choose an assignment…</option>'+cfg.types.map(t=>'<option value="'+esc(t.id)+'"'+(t.open?'':' disabled')+'>'+esc(t.label)+(t.open?'':' — '+esc(t.closedReason||'Closed'))+'</option>').join('');
+  makeBundles();
+  $('type').innerHTML='<option value="">Choose an assignment…</option>'+bundles.map(b=>'<option value="'+esc(b.key)+'"'+(b.open?'':' disabled')+'>'+esc(b.label)+(b.open?'':' — closed')+'</option>').join('');
   $('group').disabled=$('type').disabled=$('btn-next').disabled=false;
   try{const s=JSON.parse(sessionStorage.getItem('scst1133-submit')||'{}');if(s.matric)$('matric').value=s.matric;if(s.group)$('group').value=s.group}catch(e){}
 }
-$('type').onchange=()=>{const t=cfg&&cfg.types.find(x=>x.id===$('type').value);$('type-help').textContent=t?dl(t):''};
-function drawDeadlines(){const el=$('deadlines');if(!el||!cfg)return;el.innerHTML=cfg.types.map(t=>'<li class="'+(t.open?'':'off')+'"><b>'+esc(t.label)+'</b><span>'+esc(t.deadline)+'</span><em>'+esc(t.open?left(t.deadlineIso):(t.closedReason||'Closed'))+'</em></li>').join('')}
-function field(f,val){
-  const id='f-'+f.key,v=val==null?'':String(val);
-  if(f.kind==='confirm')return '<label class="decl"><input type="checkbox" id="'+id+'"'+(val?' checked':'')+'><span>'+esc(DECLS[ctx.type.schema]||DECLS.VIDEO)+'</span></label>';
-  let input;
-  const key=x=>String(x||'').toLowerCase().replace(/[^a-z0-9]+/g,''),taken=(ctx&&ctx.taken||[]).map(key);
-  if(f.kind==='choice')input='<select class="t" id="'+id+'"><option value="">Choose…</option>'+f.options.map(o=>{const t=o!==v&&taken.includes(key(o));return '<option value="'+esc(o)+'"'+(o===v?' selected':'')+(t?' disabled':'')+'>'+esc(o)+(t?' (taken)':'')+'</option>'}).join('')+'</select>';
-  else input='<input class="t" id="'+id+'" value="'+esc(v)+'"'+(f.kind==='url'||f.kind==='youtube'?' inputmode="url" placeholder="https://…"':'')+(f.kind==='duration'?' placeholder="4:35" maxlength="5"':'')+'>';
+function bundleHelp(b){return b.types.length===1?'Deadline: '+b.types[0].deadline+(b.types[0].open?' · '+left(b.types[0].deadlineIso):''):b.types.length+' parts, each with its own deadline'+(b.next?'. Next: '+partName(b.next)+', '+b.next.deadline+' · '+left(b.next.deadlineIso):'')}
+$('type').onchange=()=>{const b=bundles.find(x=>x.key===$('type').value);$('type-help').textContent=b?bundleHelp(b):''};
+function drawDeadlines(){const el=$('deadlines');if(!el||!cfg)return;el.innerHTML=cfg.types.map(t=>'<li class="'+(t.open?'':'off')+'"><b>'+esc(short(t.label))+'</b><span>'+esc(t.deadline)+'</span><em>'+esc(t.open?left(t.deadlineIso):(t.closedReason||'Closed'))+'</em></li>').join('')}
+function field(part,f,val){
+  const id='f-'+part.type.id+'-'+f.key,v=val==null?'':String(val),dis=part.type.open?'':' disabled';
+  if(f.kind==='confirm')return '<label class="decl"><input type="checkbox" id="'+id+'"'+(val?' checked':'')+dis+'><span>'+esc(DECLS[part.type.schema]||DECLS.VIDEO)+'</span></label>';
+  let input;const key=x=>String(x||'').toLowerCase().replace(/[^a-z0-9]+/g,''),taken=(part.taken||[]).map(key);
+  if(f.kind==='choice')input='<select class="t" id="'+id+'"'+dis+'><option value="">Choose…</option>'+f.options.map(o=>{const t=o!==v&&taken.includes(key(o));return '<option value="'+esc(o)+'"'+(o===v?' selected':'')+(t?' disabled':'')+'>'+esc(o)+(t?' (taken)':'')+'</option>'}).join('')+'</select>';
+  else input='<input class="t" id="'+id+'" value="'+esc(v)+'"'+dis+(f.kind==='url'||f.kind==='youtube'?' inputmode="url" placeholder="https://…"':'')+(f.kind==='duration'?' placeholder="4:35" maxlength="5"':'')+'>';
   return '<label class="f" for="'+id+'">'+esc(f.label)+'</label>'+input+(HELP[f.key]?'<p class="f-help">'+esc(HELP[f.key])+'</p>':'');
 }
 function renderForm(){
-  const t=ctx.type,cur=ctx.current,g=ctx.group;
+  const g=ctx.group,b=ctx.bundle;
   $('grp').innerHTML='<span class="code">'+esc(g.code)+'</span><h3>'+esc(g.name)+' · Section '+esc(g.section)+'</h3><p style="margin:0">Submitting as <b>'+esc(ctx.student.name)+'</b></p><ol>'+g.members.map(m=>'<li>'+esc(m)+'</li>').join('')+'</ol>';
-  $('p2-title').textContent=t.label;$('p2-deadline').textContent=dl(t);
-  $('cur').innerHTML=cur?'<div class="cur"><b>Your group has already submitted this</b> on '+esc(cur.submittedAt)+(cur.submittedBy?' by '+esc(cur.submittedBy):'')+' (ref. '+esc(cur.reference)+'). Submitting again replaces it.<dl>'+t.fields.filter(f=>f.kind!=='confirm').map(f=>'<dt>'+esc(f.label)+'</dt><dd>'+esc(cur.data[f.key]||'')+'</dd>').join('')+'</dl></div>':'';
-  let pre='';let block=false;
-  if(t.schema==='VIDEO'){if(ctx.caseStudy)pre='<p class="case-box"><b>Case study:</b> '+esc(ctx.caseStudy)+'</p>';else{pre='<p class="notice">Register your case study first: go back and choose the case study assignment.</p>';block=true}}
-  if(DT(t.schema)&&t.schema!=='DTTITLE'){if(ctx.projectTitle)pre='<p class="case-box"><b>Project title:</b> '+esc(ctx.projectTitle)+'</p>';else{pre='<p class="notice">Register your Design Thinking project title first: go back and choose <b>Design Thinking · Project title registration</b>.</p>';block=true}}
-  if(t.schema==='DTTITLE'&&ctx.taken&&ctx.taken.length)pre='<div class="case-box"><b>Titles already registered by other groups</b> (choose a different one):<ul class="taken">'+ctx.taken.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>';
-  const d=cur?cur.data:{};
-  if(t.schema==='VIDEO'&&!d.title)d.title='SCST1133 | The Data Engineering Lifecycle | '+g.code;
-  if(t.schema==='DTVIDEO'&&!d.title)d.title='SCST1133 | Design Thinking | '+g.code+' | '+(ctx.projectTitle||'');
-  $('fields').innerHTML=pre+(block?'':t.fields.map(f=>field(f,d[f.key])).join(''));
-  $('btn-submit').hidden=block;$('btn-submit').textContent=cur?'Submit again (replace)':'Submit';msg('m2','');
+  $('p2-title').textContent=b.label;
+  $('p2-deadline').textContent=ctx.parts.length>1?'Fill in the parts that are ready and leave the others empty. You can come back before each deadline to add or replace a part.':'';
+  $('cur').innerHTML='';
+  const pt=ctx.parts.find(p=>p.type.schema==='DTTITLE'),title=pt&&pt.current?pt.current.data.projectTitle:'';
+  $('fields').innerHTML=ctx.parts.map((p,i)=>{const t=p.type,cur=p.current,d=Object.assign({},cur?cur.data:{});
+    if(t.schema==='DTVIDEO'&&!d.title)d.title='SCST1133 | Design Thinking | '+g.code+(title?' | '+title:'');
+    if(t.schema==='VIDEO'&&!d.title)d.title='SCST1133 | The Data Engineering Lifecycle | '+g.code;
+    const status=!t.open?'<span class="pill n">'+esc(t.closedReason||'Closed')+'</span>':cur?'<span class="pill y">Submitted</span>':'<span class="pill w">Not submitted yet</span>';
+    let note='';
+    if(t.schema==='DTTITLE'&&p.taken&&p.taken.length)note='<div class="case-box"><b>Titles already registered by other groups</b> (choose a different one):<ul class="taken">'+p.taken.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>';
+    if(p.requires&&!p.projectTitle&&t.open)note='<p class="f-help"><b>Needs your project title.</b> Fill in part 1 in this form, or register it first.</p>';
+    return '<fieldset class="part'+(t.open?'':' closed')+'" data-type="'+esc(t.id)+'"><legend>'+(ctx.parts.length>1?'<span class="pn">'+(i+1)+'</span>':'')+esc(ctx.parts.length>1?partName(t):short(t.label))+'</legend>'+
+      '<div class="part-meta">'+status+'<span>Deadline: '+esc(t.deadline)+(t.open?' · '+esc(left(t.deadlineIso)):'')+'</span></div>'+
+      (cur?'<p class="part-cur">Last submitted '+esc(cur.submittedAt)+(cur.submittedBy?' by '+esc(cur.submittedBy):'')+' · ref. '+esc(cur.reference)+(t.open?'. Change the details below to replace it.':'')+'</p>':'')+
+      note+t.fields.map(f=>field(p,f,d[f.key])).join('')+'</fieldset>'}).join('');
+  $('btn-submit').hidden=!ctx.parts.some(p=>p.type.open);$('btn-submit').textContent='Submit';msg('m2','');
+  const ti=$('f-DT-TITLE-projectTitle'),vt=$('f-DT-VIDEO-title');
+  if(ti&&vt&&!ti.disabled){const base='SCST1133 | Design Thinking | '+g.code;ti.addEventListener('input',()=>{if(vt.value.startsWith(base))vt.value=base+(ti.value.trim()?' | '+ti.value.trim():'')})}
 }
 $('btn-next').onclick=async()=>{
-  const matric=$('matric').value.trim().toUpperCase().replace(/\s/g,''),group=$('group').value,type=$('type').value;
-  if(!matric)return msg('m1','Enter your matric number.');if(!group)return msg('m1','Choose your group.');if(!type)return msg('m1','Choose an assignment.');
-  const b=$('btn-next');b.disabled=true;b.textContent='Checking…';msg('m1','');
-  try{ctx=await api('sub-current',{matric,group,type});ctx.matric=matric;try{sessionStorage.setItem('scst1133-submit',JSON.stringify({matric,group}))}catch(e){}renderForm();step(2)}
-  catch(e){msg('m1',e.message)}finally{b.disabled=false;b.textContent='Continue'}};
+  const matric=$('matric').value.trim().toUpperCase().replace(/\s/g,''),group=$('group').value,key=$('type').value;
+  if(!matric)return msg('m1','Enter your matric number.');if(!group)return msg('m1','Choose your group.');if(!key)return msg('m1','Choose an assignment.');
+  const b=bundles.find(x=>x.key===key),btn=$('btn-next');btn.disabled=true;btn.textContent='Checking…';msg('m1','');
+  try{ctx=await api('sub-bundle',{matric,group,types:b.types.map(t=>t.id)});ctx.matric=matric;ctx.bundle=b;try{sessionStorage.setItem('scst1133-submit',JSON.stringify({matric,group}))}catch(e){}renderForm();step(2)}
+  catch(e){msg('m1',e.message)}finally{btn.disabled=false;btn.textContent='Continue'}};
 $('btn-back').onclick=()=>step(1);
+function collect(){const out=[];ctx.parts.forEach(p=>{if(!p.type.open)return;const data={};let filled=false,changed=!p.current;
+  p.type.fields.forEach(f=>{const el=$('f-'+p.type.id+'-'+f.key);const v=f.kind==='confirm'?el.checked:el.value.trim();data[f.key]=v;
+    if(f.kind!=='confirm'&&v&&!(f.key==='title'&&/^DT|^VIDEO$/.test(p.type.schema)&&!p.current&&v.startsWith('SCST1133 | ')))filled=true;
+    if(p.current&&f.kind!=='confirm'&&String(p.current.data[f.key]||'')!==v)changed=true});
+  if(filled&&changed)out.push({part:p,data})});
+  return out.sort((a,b)=>(a.part.type.schema==='DTTITLE'?0:1)-(b.part.type.schema==='DTTITLE'?0:1))}
 $('btn-submit').onclick=async()=>{
-  const data={};ctx.type.fields.forEach(f=>{const el=$('f-'+f.key);data[f.key]=f.kind==='confirm'?el.checked:el.value.trim()});
-  if((ctx.type.schema==='VIDEO'||ctx.type.schema==='DTVIDEO')&&!data.declaration)return msg('m2','Please tick the declaration.');
-  if(ctx.current&&!confirm('Replace your group\'s earlier submission?'))return;
-  const b=$('btn-submit'),t=b.textContent;b.disabled=true;b.textContent='Submitting…';msg('m2','');
-  try{const r=await api('sub-submit',{matric:ctx.matric,group:ctx.group.code,type:ctx.type.id,data});
-    $('receipt').innerHTML='<h2>✓ Submission received</h2><p style="margin:0">Reference number</p><p class="ref">'+esc(r.reference)+'</p><dl><dt>Assignment</dt><dd>'+esc(r.type)+'</dd><dt>Group</dt><dd>'+esc(r.group)+'</dd><dt>Submitted by</dt><dd>'+esc(r.by)+'</dd><dt>Time</dt><dd>'+esc(r.submittedAt)+'</dd>'+r.details.map(x=>'<dt>'+esc(x.label)+'</dt><dd>'+esc(x.value)+'</dd>').join('')+'</dl>';
-    step(3)}
-  catch(e){msg('m2',e.message)}finally{b.disabled=false;b.textContent=t}};
+  const todo=collect();
+  if(!todo.length)return msg('m2','Nothing new to submit. Fill in or change at least one part.');
+  for(const x of todo){const sc=x.part.type.schema;if((sc==='VIDEO'||sc==='DTVIDEO')&&!x.data.declaration)return msg('m2',partName(x.part.type)+': please tick the declaration.');
+    if(x.part.requires&&!x.part.projectTitle&&!todo.some(y=>y.part.type.schema==='DTTITLE'))return msg('m2',partName(x.part.type)+': fill in your project title (part 1) first.')}
+  const rep=todo.filter(x=>x.part.current).map(x=>partName(x.part.type));
+  if(rep.length&&!confirm('This will replace your group\'s earlier submission for: '+rep.join(', ')+'. Continue?'))return;
+  const btn=$('btn-submit');btn.disabled=true;btn.textContent='Submitting…';msg('m2','');
+  const done=[],failed=[];
+  for(const x of todo){try{const r=await api('sub-submit',{matric:ctx.matric,group:ctx.group.code,type:x.part.type.id,data:x.data});done.push({t:x.part.type,r})}
+    catch(e){failed.push({t:x.part.type,e:e.message});if(x.part.type.schema==='DTTITLE')break}}
+  btn.disabled=false;btn.textContent='Submit';
+  if(!done.length)return msg('m2',failed.map(f=>partName(f.t)+': '+f.e).join(' '));
+  const r0=done[0].r;
+  $('receipt').innerHTML='<h2>✓ Submission received</h2><dl><dt>Assignment</dt><dd>'+esc(ctx.bundle.label)+'</dd><dt>Group</dt><dd>'+esc(r0.group)+'</dd><dt>Submitted by</dt><dd>'+esc(r0.by)+'</dd><dt>Time</dt><dd>'+esc(r0.submittedAt)+'</dd></dl>'+
+    done.map(d=>'<div class="rc-part"><h3>'+esc(partName(d.t))+'</h3><p class="ref">'+esc(d.r.reference)+'</p><dl>'+d.r.details.map(x=>'<dt>'+esc(x.label)+'</dt><dd>'+esc(x.value)+'</dd>').join('')+'</dl></div>').join('')+
+    (failed.length?'<div class="rc-fail"><b>Not submitted:</b><ul>'+failed.map(f=>'<li>'+esc(partName(f.t))+': '+esc(f.e)+'</li>').join('')+'</ul>Go back, correct these parts and submit again.</div>':'');
+  step(3)};
 $('btn-another').onclick=()=>{$('type').value='';$('type-help').textContent='';step(1)};
 $('btn-print').onclick=()=>window.print();
-api('sub-config').then(r=>{cfg=r;fillSelects();drawDeadlines();setInterval(()=>{drawDeadlines();const t=cfg.types.find(x=>x.id===$('type').value);if(t)$('type-help').textContent=dl(t)},60000)}).catch(e=>{msg('m1',e.message);$('group').innerHTML=$('type').innerHTML='<option value="">Not available</option>'});
-
+api('sub-config').then(r=>{cfg=r;fillSelects();drawDeadlines();setInterval(()=>{drawDeadlines();const b=bundles.find(x=>x.key===$('type').value);if(b)$('type-help').textContent=bundleHelp(b)},60000)})
+  .catch(e=>{msg('m1',e.message);$('group').innerHTML=$('type').innerHTML='<option value="">Not available</option>'});
 </script>
 </body>
 </html>
