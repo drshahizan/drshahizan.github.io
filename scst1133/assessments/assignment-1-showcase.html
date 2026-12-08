@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="description" content="Assignment 1 reports (Creative Thinking talk) and Data Engineering Lifecycle videos from every SCST1133 group in Sections 03 and 04.">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Assignment 1 Showcase: Reports and Videos | SCST1133</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .vs-wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(260px,.8fr);gap:22px;align-items:start}
+    .vs-wrap>*{min-width:0}
+    .panel{scroll-margin-top:96px}
+    .vs-steps{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px;padding:0;list-style:none;counter-reset:s}
+    .vs-steps li{counter-increment:s;padding:7px 13px;border-radius:99px;background:#fff;border:1px solid var(--line);font-weight:750;font-size:.86rem;color:var(--muted)}
+    .vs-steps li:before{content:counter(s) " · ";color:var(--gold)}
+    .vs-steps li.on{background:#8a1538;border-color:#8a1538;color:#fff}.vs-steps li.done{color:var(--green);border-color:#bfe3d4}
+    label.f{display:block;font-weight:800;margin:14px 0 6px;font-size:.92rem}
+    .f-help{font-size:.82rem;color:var(--muted);margin:4px 0 0}
+    input.t,select.t{width:100%;font:inherit;padding:11px 13px;border:1px solid #d9c9cf;border-radius:10px;background:#fff}
+    input.t:focus,select.t:focus{outline:2px solid #8a153844;border-color:#8a1538}
+    .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .vbtn{font:inherit;font-weight:850;border:0;border-radius:10px;padding:12px 18px;background:#8a1538;color:#fff;cursor:pointer;margin-top:16px}
+    .vbtn:disabled{opacity:.6;cursor:wait}.vbtn.ghost{background:#fff;color:#8a1538;border:1px solid #d9c9cf}
+    .msg{margin:12px 0 0;font-weight:700;font-size:.9rem;min-height:1.2em}.msg.err{color:#b42318}.msg.ok{color:var(--green)}
+    .grp{border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:12px;padding:16px 18px;background:#fffdf7}
+    .grp h3{margin:2px 0 6px;color:var(--maroon)}.grp ol{margin:6px 0 0;padding-left:20px}
+    .code{font-size:.75rem;font-weight:900;letter-spacing:.06em;color:#8a6a00;background:#fff4d6;border-radius:6px;padding:3px 8px}
+    .status{display:grid;gap:8px;margin:14px 0 0}
+    .status div{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:9px;background:#f7f8fa;font-size:.92rem}
+    .status b{color:var(--ink)}.pill{font-size:.75rem;font-weight:850;border-radius:99px;padding:3px 10px;white-space:nowrap}
+    .pill.y{background:#e3f4ec;color:#11643f}.pill.n{background:#fdeceb;color:#b42318}.pill.w{background:#fff4d6;color:#7a5a00}
+    .decl{display:grid;grid-template-columns:22px 1fr;gap:10px;margin:16px 0 0;padding:14px;border:1px solid var(--line);border-radius:10px;background:#fafbfc;font-size:.92rem}
+    .decl input{width:18px;height:18px;margin-top:3px;accent-color:#8a1538}
+    .taken{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+    .taken li{background:#f8eaf0;color:var(--maroon);border-radius:99px;padding:4px 10px;font-size:.8rem;font-weight:750}
+    .vs-side .panel h2{font-size:1.25rem}
+    .gal-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:0 0 18px}
+    .tabs{display:flex;gap:8px}
+    .tab{font:inherit;font-weight:800;border:1px solid #d9c9cf;background:#fff;color:#7b1734;border-radius:999px;padding:9px 18px;cursor:pointer}
+    .tab[aria-selected="true"]{background:#8a1538;border-color:#8a1538;color:#fff}
+    .gal-sum{color:var(--muted);font-weight:700;font-size:.92rem}
+    .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+    .card-v{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+    .thumb{position:relative;display:block;aspect-ratio:16/9;background:linear-gradient(135deg,#2b1620,#7b1734);color:#f2e8ec;text-decoration:none}
+    .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+    .thumb .ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:14px;font-weight:800;font-size:.92rem}
+    .thumb .play{position:absolute;right:10px;bottom:10px;background:#c4302b;color:#fff;border-radius:8px;padding:4px 10px;font-weight:850;font-size:.8rem}
+    .card-v .b{padding:14px 16px 16px;display:grid;gap:6px}
+    .card-v h3{margin:0;color:var(--maroon);font-size:1.05rem}
+    .card-v .cs{font-size:.9rem}.card-v .cs b{color:var(--ink)}
+    .card-v .mem{font-size:.82rem;color:var(--muted);margin:0}
+    .card-v .meta{display:flex;gap:6px;flex-wrap:wrap}
+    .empty{padding:18px;border:1px dashed #d9c9cf;border-radius:12px;color:var(--muted)}
+    @media(max-width:930px){.vs-wrap{grid-template-columns:1fr}}
+    @media(max-width:560px){.row2{grid-template-columns:1fr}}
+
+    .sel-help{font-size:.84rem;color:var(--muted);margin:6px 0 0;min-height:1.1em}
+    .cur{margin:14px 0 0;padding:12px 14px;border-radius:10px;background:#eef4f7;border:1px solid #cfe0e8;font-size:.9rem}
+    .cur b{color:#265a73}
+    .cur dl{margin:6px 0 0;display:grid;grid-template-columns:max-content 1fr;gap:4px 12px}.cur dt{color:var(--muted)}.cur dd{margin:0;word-break:break-all}
+    .receipt{border:2px solid var(--green);border-radius:14px;padding:20px;background:#f3fbf7}
+    .receipt h2{margin:0 0 4px;color:#11643f}
+    .receipt .ref{font-size:1.3rem;font-weight:900;letter-spacing:.03em;color:var(--ink);margin:6px 0 12px;word-break:break-all}
+    .receipt dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:6px 14px}.receipt dt{color:var(--muted);font-weight:700}.receipt dd{margin:0;word-break:break-all}
+    .case-box{margin:0 0 4px;padding:10px 12px;border-radius:9px;background:#f8eaf0;font-size:.92rem}
+    @media print{header,footer,.vs-side,.vs-steps,.no-print{display:none!important}.receipt{border-color:#000}}
+
+    .sw-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:0 0 16px}
+    .sw-filters{display:flex;flex-wrap:wrap;gap:8px}
+    .sw-search{flex:1;min-width:200px;max-width:320px;font:inherit;padding:9px 13px;border:1px solid #d9c9cf;border-radius:10px}
+    .chip{display:inline-block;border-radius:99px;padding:6px 13px;font:inherit;font-weight:800;font-size:.85rem;border:1px solid #d9c9cf;background:#fff;color:#7b1734;cursor:pointer}
+    .chip[aria-pressed="true"]{background:#8a1538;border-color:#8a1538;color:#fff}
+    .sw-links{display:inline-flex;flex-wrap:wrap;gap:6px}
+    .sw-links a{display:inline-flex;align-items:center;padding:4px 9px;border-radius:8px;border:1px solid #d9c9cf;text-decoration:none;font-weight:800;font-size:.8rem;color:var(--maroon);background:#fff;white-space:nowrap}
+    .sw-links a:hover{border-color:var(--maroon)}
+    .sw-table{width:100%;border-collapse:collapse;font-size:.93rem}
+    .sw-table th{background:#7b1734;color:#fff;text-align:left;padding:10px 12px;font-size:.82rem;white-space:nowrap}
+    .sw-table td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+    .sw-table td:last-child{font-weight:400;color:inherit}
+    .sw-table tbody tr:nth-child(even){background:#fbf7f8}
+    .sw-table .c-code{font-weight:900;color:#8a6a00;white-space:nowrap;font-size:.82rem}
+    .sw-table .c-name summary{cursor:pointer;font-weight:800;color:var(--maroon)}
+    .sw-table .c-name ol{margin:6px 0 2px;padding-left:18px;font-size:.84rem;color:var(--muted);font-weight:400}
+    .sw-table .dash{color:#b8adb1;font-weight:700}
+    .sw-table .muted{color:var(--muted);font-size:.85rem}
+    .sw-table .lang{display:block;font-size:.78rem;color:var(--muted);margin-top:4px}
+    .sw-sum{color:var(--muted);font-weight:700;font-size:.88rem;margin:14px 0 0}
+    .sw-empty{padding:18px;border:1px dashed #d9c9cf;border-radius:12px;color:var(--muted)}
+    @media(max-width:700px){
+      .sw-table thead{display:none}
+      .sw-table,.sw-table tbody,.sw-table tr,.sw-table td{display:block;width:100%}
+      .sw-table tr{border:1px solid var(--line);border-radius:12px;margin:0 0 12px;padding:6px 4px;background:#fff!important}
+      .sw-table td{border:0;padding:6px 10px;display:grid;grid-template-columns:105px 1fr;gap:8px}
+      .sw-table td.c-code,.sw-table td.c-name{display:block}
+      .sw-table td[data-label]:before{content:attr(data-label);font-size:.72rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark">FC</span><span class="brand-text"><b>SCST1133</b><span>Data Engineering Ecosystem</span></span></a>
+      <button class="menu">Menu</button>
+      <nav><a href="../index.html">Home</a><a href="../course/index.html">Course</a><a href="../topics/index.html">Topics</a><a class="active" href="index.html">Assessments</a><a href="../resources/index.html">Resources</a><a href="../tools/index.html">Tools</a><a href="../students/index.html">Students</a><a href="../announcements/index.html">Announcements</a></nav>
+    </div>
+  </header>
+
+  <section class="page-title">
+<div>
+<p class="eyebrow">Assessments · Showcase</p>
+<h1>Assignment 1 Showcase: Reports and Videos</h1>
+<p>Reports on the Creative Thinking industry talk and Data Engineering Lifecycle videos from all 22 groups. Learn from each other's work.</p>
+</div>
+</section>
+  <main>
+    <section class="panel">
+      <div class="sw-tools">
+        <div class="sw-filters" role="group" aria-label="Section"><button class="chip" data-sec="all" aria-pressed="true">All sections</button><button class="chip" data-sec="03" aria-pressed="false">Section 03</button><button class="chip" data-sec="04" aria-pressed="false">Section 04</button></div>
+        <input class="sw-search" id="q" type="search" placeholder="Search group or case study…" aria-label="Search group or case study">
+      </div>
+      <div class="table-scroll"><table class="sw-table"><thead><tr><th>Code</th><th>Group</th><th>Assignment 1 · Report</th><th>Video · Case study</th><th>Video</th></tr></thead><tbody id="tbody"></tbody></table></div>
+      <p class="sw-empty" id="empty" hidden>No group matches your search.</p>
+      <p class="sw-sum" id="sum" aria-live="polite"></p>
+    </section>
+    <section class="panel">
+      <h2>About this page</h2>
+      <p>This page shows the links each group submitted for <a href="assignment-1-talk-1.html">Assignment 1: Industry Talk 1 (Creative Thinking)</a> and the <a href="video-lifecycle.html">Data Engineering Lifecycle video</a>. It is a snapshot taken on <b>8 December 2026</b>, after both deadlines had passed. It is for learning and sharing, not for assessment.</p>
+      <p>Videos set to <b>Unlisted</b> on YouTube are not linked here, to respect each group's choice. A dash (—) means nothing was submitted. Select a group name to see its members.</p>
+      <p>For other tasks, see <a href="submitted-work.html">Submitted Work</a>.</p>
+    </section>
+  </main>
+<footer><div class="footer-inner"><div><b>SCST1133 · Data Engineering Ecosystem</b><p>Faculty of Computing · Universiti Teknologi Malaysia</p></div><div><p>© 2026 Dr MSO · Universiti Teknologi Malaysia.<a class="visitor-badge" href="https://visitorbadge.io/status?path=https%3A%2F%2Fgithub.com%2Fdrshahizan" target="_blank" rel="noopener"><img src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fgithub.com%2Fdrshahizan&amp;labelColor=%23697689&amp;countColor=%23555555&amp;style=plastic" alt="Site visitors"></a></p></div></div></footer>
+  
+  <script src="../assets/app.js"></script>
+<script>
+const DATA=[{"code": "S03-G1", "sec": "03", "name": "CyberGuard", "case": "Uber", "gh": "https://github.com/SCST1133-2026-fall/s3-g01/blob/main/Industry%20Talk%201%20Creative%20Thinking%20Report.pdf", "li": "https://www.linkedin.com/posts/alya-zulfah-mohd-zaki-45a15b443_s03-g1-industry-talk-1-report-creative-ugcPost-7531339684287873024-51Ge/", "vid": "sXeJO32gvuQ", "dur": "4:42", "vis": "Public", "mem": ["Adam Harith bin Abdul Halim", "Alya Zulfah binti Mohd Zaki", "Daphne Lai", "Kayelviezhi a/p Muniandy"]}, {"code": "S03-G2", "sec": "03", "name": "DataBridge", "case": "KKM COVID-19 open data", "gh": "https://github.com/anqfnsri/Industry-Talk---Creative-Thinking", "li": "https://www.linkedin.com/posts/ariana-qistina_assignment-1-academic-writing-ugcPost-7531643536463527936-zVlt/", "vid": "Uq_rxi4bIjA", "dur": "4:21", "vis": "Public", "mem": ["Aniq Fansuri bin Fauzi", "Ariana Qistina binti Azim Shaharan", "Lucius Heng Du Meng", "Nur Salihah binti Mohd Hayazi"]}, {"code": "S03-G3", "sec": "03", "name": "Cloud Pioneers", "case": "Public Health England", "gh": "https://github.com/xinying313/s3-g03/blob/main/S03-G3_.pdf", "li": "https://www.linkedin.com/posts/vishaalnessan-ragunathan-200037362_utm-facultyofcomputing-dataengineering-ugcPost-7531928917385838592-sZVC/", "vid": "yyLKa_I1Sbw", "dur": "4:58", "vis": "Unlisted", "mem": ["Aqil Aqashah bin Asmadi", "Eiza Nur Damia binti Marzani", "Lee Xin Ying", "Vishaalnessan a/l Ragunathan"]}, {"code": "S03-G4", "sec": "03", "name": "Pixel Coders", "case": "Prime Video", "gh": "https://github.com/ernhan623/S03-G4/blob/main/S03-G4.pdf", "li": "https://www.linkedin.com/feed/update/urn:li:activity:7531915560838934528/", "vid": "xrdzXkAxEaY", "dur": "4:56", "vis": "Unlisted", "mem": ["Alvin Shah bin Samsir Alang", "Izanee binti Rahmat", "Kirrtaana a/p Ganesan", "Teo Ern Han"]}, {"code": "S03-G5", "sec": "03", "name": "Quantum Network", "case": "Airbnb and Apache Airflow", "gh": "https://github.com/athirahaFZa/S03-G5/blob/main/S03-G5.pdf", "li": "https://www.linkedin.com/posts/nur-athirah-afza-ahmad-rasidi-270634384_industry-talk-1-creative-thinking-presented-ugcPost-7529806680281366528-RvQv/", "vid": "cQ5-2v6iwZ0", "dur": "4:57", "vis": "Unlisted", "mem": ["Muhammad Aiman Hakimi bin Ahmad Yusoff", "Luna Kharisma binti Utomo", "Ng Yi Xuan", "Nur Athirah Afza binti Ahmad Rasidi"]}, {"code": "S03-G6", "sec": "03", "name": "Code Circuit", "case": "TNB Smart Meter", "gh": "https://github.com/nuralyanabila/S03-G6/blob/main/Assignment1/S03-G6%20.pdf", "li": "https://www.linkedin.com/feed/update/urn:li:activity:7529923275762765824/", "vid": "SU5RSeYvB2Y", "dur": "4:56", "vis": "Unlisted", "mem": ["Muhammad Airiel Rafieq bin Roslan", "Nur Alya Nabila binti Mohd Nawawi", "Siew Ming En", "Wan Muhammad Danish bin Wan Mohd Tarmizi"]}, {"code": "S03-G7", "sec": "03", "name": "Tech Titans", "case": "Formula 1", "gh": "https://github.com/amir-mujahid/industry-talk-creative-thinking/blob/main/report%2FS03-G7.pdf", "li": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7531732373785268224", "vid": "sKSmwrLoU8Y", "dur": "5:00", "vis": "Unlisted", "mem": ["Muhammad Amir Mujahid Nasrullah bin Imam Sunaryo", "Nur Amni Najiha binti Nor Hizam", "Seah Jia Xuan", "Siti Nuraishah binti Mohd Hatta"]}, {"code": "S03-G8", "sec": "03", "name": "Byte Builders", "case": "AirAsia", "gh": "https://github.com/SCST1133-2026-fall/s3-g08/blob/main/S03-G8_IndustryTalk1_Report.pdf", "li": "https://www.linkedin.com/posts/wong-yu-en-818278447_utm-scst1133-dataengineeringecosystem-ugcPost-7531958793220313088-l-X1/", "vid": "7gvSGEcU6tc", "dur": "4:51", "vis": "Public", "mem": ["Muhammad Hasif bin Sharul Lizam", "Nik Nur'ain Fasihah binti Nik Syaharuddin", "Qistina Balqis binti Muhammad Taufik", "Wong Yu En"]}, {"code": "S03-G9", "sec": "03", "name": "AI Innovators", "case": "PayNet DuitNow", "gh": "https://github.com/shaliniragunathan/SCST1133-Assignment-1/blob/main/S03-G9.pdf", "li": "https://www.linkedin.com/posts/shalini-ragunathan-887b02375_industry-talk-reflection-creative-thinking-activity-7531331830235508736-eXOB/", "vid": "Cb35gHfhuDg", "dur": "4:58", "vis": "Unlisted", "mem": ["Ainul Alia binti Mohd Zulkornal", "Muhammad Haziq bin Hamdan Nazeri", "Shalini a/p Ragunathan"]}, {"code": "S03-G10", "sec": "03", "name": "Logic Labs", "case": "UTM e-Learning", "gh": "https://github.com/khadijahhedrah/S03G10/blob/main/S03-G10.pdf", "li": "https://www.linkedin.com/posts/khadijah-hedrah-45bb23450_utm-facultyofcomputing-dataengineering-ugcPost-7531734638147502080-rSUN/", "vid": "PjJH_swJnYE", "dur": "5:00", "vis": "Unlisted", "mem": ["Khadijah Hedrah binti Rahhil @ Abd Rahim", "Muhammad Muzakkir bin Nazemi", "Siti Adriana binti Mahmud"]}, {"code": "S03-G11", "sec": "03", "name": "Digital Sparks", "case": "LinkedIn and Apache Kafka", "gh": "https://github.com/CvDark/SCST113-ASSIGNMENT-1-S03-G11", "li": "https://www.linkedin.com/posts/teo-ke-xuan-b1098b442_industry-talk-1-report-creative-thinking-ugcPost-7531883169827045377-8Dzt/", "vid": "sXBe7v8mkCc", "dur": "4:26", "vis": "Unlisted", "mem": ["Muhammad Naufal bin Mohd Radzuan", "Syaza Hazirah binti Supeno", "Teo Ke Xuan"]}, {"code": "S04-G1", "sec": "04", "name": "CyberGuard", "case": "Netflix", "gh": "https://github.com/damiaiman-hue/Assignment-1-.-Talk-1-Creative-Thinking/blob/main/S04-G1.pdf", "li": "https://www.linkedin.com/posts/damia-iman-920674442_creativethinking-metacognitivelearning-hots-ugcPost-7531759653198929920-MnKY/", "vid": "06jmbHnp0E4", "dur": "4:59", "vis": "Public", "mem": ["Irfan Hafiy bin Faris", "Ang Wei Song", "Damia Iman binti Ismail", "Rishanth Dashreth a/l K. Rajan"]}, {"code": "S04-G2", "sec": "04", "name": "DataBridge", "case": "Strava", "gh": "https://github.com/SCST1133-2026-fall/s4-g02/blob/9cc5e466658bb754ca0f14f9545e60293a070739/S04-G2-IndustryTalk1.pdf", "li": "https://www.linkedin.com/feed/update/urn:li:activity:7531865592920952832/", "vid": "cTn8fXS4wlc", "dur": "4:30", "vis": "Unlisted", "mem": ["Adam Nur Haqim bin Abdul Mutalib", "Alya Faqihah binti Ahmad Firdaus", "Beh Yi Chen", "Nurul Aliyyah Maisarah binti Zainudin"]}, {"code": "S04-G3", "sec": "04", "name": "Cloud Pioneers", "case": "Grab", "gh": "https://github.com/changhengwei/s4-g03/blob/main/S04-G3.pdf", "li": "https://www.linkedin.com/feed/update/urn:li:activity:7529373815416442880/", "vid": "WoqqpB_UNwE", "dur": "4:59", "vis": "Unlisted", "mem": ["Adib Safwan bin Mohamed Zulhaidi", "Chang Heng Wei", "Hana Khayra binti Mohd Nazir", "Omar Zharfan bin Azliyama"]}, {"code": "S04-G4", "sec": "04", "name": "Pixel Coders", "case": "Amazon", "gh": "https://github.com/SCST1133-2026-fall/s4-g04/blob/main/S04-G4.pdf", "li": "https://www.linkedin.com/posts/ammar-khumaini-taufiq-4403b8443_scst1133-s04-g4-activity-7531745193570639872-7KBm", "vid": "5VD28FKk4vI", "dur": "4:58", "vis": "Public", "mem": ["Ammar Khumaini bin Mohd Taufiq", "Izzean Zulaikha binti Norazlee", "Sanjev a/l Baskaran", "Wong Yan Kang"]}, {"code": "S04-G5", "sec": "04", "name": "Quantum Network", "case": "Waze", "gh": "https://github.com/nurainsafiyyah/Assignment1_S04-G5/blob/main/S04-G5.pdf", "li": "https://www.linkedin.com/posts/nabihah-mohd-yusri-975156443_valuable-takeaways-from-drzahari-othman-activity-7531731016604991488-3vDN", "vid": "WWrWqA6waG8", "dur": "5:00", "vis": "Public", "mem": ["Chun Wai Xiang", "Muhammad Alief Akmal Shah bin Mahzan", "Nabihah Hani Kamilia binti Mohd Yusri", "Nur Ain Safiyyah binti Mohd Badri"]}, {"code": "S04-G6", "sec": "04", "name": "Code Circuit", "case": "Touch 'n Go (RFID and eWallet)", "gh": "https://github.com/SCST1133-2026-fall/s4-g06/blob/main/poster/S04-G6.pdf", "li": "https://www.linkedin.com/posts/norinasafiyyahshahril_scst1133-computerscience-creativethinking-activity-7531525160248647680-CVlN", "vid": "fWKT8xxxreQ", "dur": "4:59", "vis": "Unlisted", "mem": ["Eu Yan Wei", "Muhammad Ameen bin Mohamed Farook", "Norina Safiyyah binti Shahril", "Shabariraj a/l Rajendran"]}, {"code": "S04-G7", "sec": "04", "name": "Tech Titans", "case": "Spotify", "gh": "https://github.com/SCST1133-2026-fall/s4-g07/blob/main/S04-G7_Industry_Talk_1.pdf", "li": "https://www.linkedin.com/posts/jing-heng-tan-690533445_scst1133-creativethinking-teamwork-ugcPost-7531660900450062337-BNf-/", "vid": "vzREu23_bTI", "dur": "4:58", "vis": "Unlisted", "mem": ["Faris Afiq bin Mohd Khairulnizam", "Muhammad Asyraf bin Hassan", "Nur Ilyana binti Saipul Bahrin", "Tan Jing Heng"]}, {"code": "S04-G8", "sec": "04", "name": "Byte Builders", "case": "Shopee", "gh": "https://github.com/SCST1133-2026-fall/s4-g08/blob/ff1bf8133f8b71ee1011a5daeebd5bc478e7c57c/S04-G8%20.pdf", "li": "https://www.linkedin.com/posts/nur-syamimi-batrisya-supriyan-269b30372_s04-g8-ugcPost-7529931628299882496-3UEQ/", "vid": "yj6uNDth-G0", "dur": "4:49", "vis": "Unlisted", "mem": ["Muhammad Azfar Hakimin bin Othman", "Muhammad Fahim bin Mohd Azman", "Nur Syamimi Batrisya binti Supriyan", "Zulbazly bin Zuhaimie"]}, {"code": "S04-G9", "sec": "04", "name": "AI Innovators", "case": "TikTok", "gh": "https://github.com/SCST1133-2026-fall/s4-g09/blob/main/ASSIGNMENT1/S04-G9.pdf", "li": "https://www.linkedin.com/feed/update/urn:li:activity:7531741321091354624/", "vid": "CTgfBVZlPh0", "dur": "4:58", "vis": "Public", "mem": ["Muhammad Haziq Naufal bin Abd Karim", "Nurul Fatin Syafiqah binti Hasan", "Yaswant a/l Balan"]}, {"code": "S04-G10", "sec": "04", "name": "Logic Labs", "case": "Lazada", "gh": "https://github.com/raniaadlyn/raniaadlyn.github.io/blob/main/artifacts/industry-talk-1.pdf", "li": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7530970334485983232", "vid": "srDxe3DwI0M", "dur": "4:25", "vis": "Unlisted", "mem": ["Khadijah Al-Bakir binti Abdul Rahim", "Muhammad Firdaus bin Amir", "Rania Adlyn Nazurah binti Mohd Ridzuwan"]}, {"code": "S04-G11", "sec": "04", "name": "Digital Sparks", "case": "Rapid KL / Prasarana", "gh": "", "li": "", "vid": "g62pr6G20fw", "dur": "4:52", "vis": "Unlisted", "mem": ["Muhammad Irfan Wafiy bin Amat Salihen", "Siti Aishah Amirah binti Pahrin", "Yong Jiar Xin"]}];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);let sec='all';
+function draw(){const q=$('q').value.trim().toLowerCase();
+const rows=DATA.filter(g=>sec==='all'||g.sec===sec).filter(g=>!q||(g.code+' '+g.name+' '+g.case+' '+g.mem.join(' ')).toLowerCase().includes(q));
+$('tbody').innerHTML=rows.map(g=>'<tr><td class="c-code">'+esc(g.code)+'</td><td class="c-name"><details><summary>'+esc(g.name)+'</summary><ol>'+g.mem.map(m=>'<li>'+esc(m)+'</li>').join('')+'</ol></details></td>'+
+'<td data-label="Report"><div>'+(g.gh||g.li?'<span class="sw-links">'+(g.gh?'<a href="'+esc(g.gh)+'" target="_blank" rel="noopener">GitHub</a>':'')+(g.li?'<a href="'+esc(g.li)+'" target="_blank" rel="noopener">LinkedIn</a>':'')+'</span>':'<span class="dash" aria-label="Not submitted">—</span>')+'</div></td>'+
+'<td data-label="Case study"><div>'+esc(g.case)+'</div></td>'+
+'<td data-label="Video"><div>'+(g.vis==='Public'?'<span class="sw-links"><a href="https://www.youtube.com/watch?v='+esc(g.vid)+'" target="_blank" rel="noopener">▶ Watch ('+esc(g.dur)+')</a></span>':'<span class="muted">Unlisted</span>')+'</div></td></tr>').join('');
+$('empty').hidden=!!rows.length;const all=DATA.filter(g=>sec==='all'||g.sec===sec);
+$('sum').textContent='Reports: '+all.filter(g=>g.gh||g.li).length+'/'+all.length+' · Videos submitted: '+all.filter(g=>g.vid).length+'/'+all.length+' (public: '+all.filter(g=>g.vis==='Public').length+') · Snapshot: 8 December 2026'}
+document.querySelectorAll('[data-sec]').forEach(b=>b.onclick=()=>{sec=b.dataset.sec;document.querySelectorAll('[data-sec]').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));draw()});
+$('q').oninput=draw;draw();
+</script>
+</body>
+</html>
