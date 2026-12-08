@@ -125,7 +125,7 @@
     <section class="panel">
       <h2>About this page</h2>
       <p>This page shows the links each group submitted for <a href="assignment-1-talk-1.html">Assignment 1: Industry Talk 1 (Creative Thinking)</a> and the <a href="video-lifecycle.html">Data Engineering Lifecycle video</a>. It is a snapshot taken on <b>8 December 2026</b>, after both deadlines had passed. It is for learning and sharing, not for assessment.</p>
-      <p>Videos set to <b>Unlisted</b> on YouTube are not linked here, to respect each group's choice. A dash (—) means nothing was submitted. Select a group name to see its members.</p>
+      <p>A dash (—) means nothing was submitted. Select a group name to see its members.</p>
       <p>For other tasks, see <a href="submitted-work.html">Submitted Work</a>.</p>
     </section>
   </main>
@@ -141,9 +141,9 @@ const rows=DATA.filter(g=>sec==='all'||g.sec===sec).filter(g=>!q||(g.code+' '+g.
 $('tbody').innerHTML=rows.map(g=>'<tr><td class="c-code">'+esc(g.code)+'</td><td class="c-name"><details><summary>'+esc(g.name)+'</summary><ol>'+g.mem.map(m=>'<li>'+esc(m)+'</li>').join('')+'</ol></details></td>'+
 '<td data-label="Report"><div>'+(g.gh||g.li?'<span class="sw-links">'+(g.gh?'<a href="'+esc(g.gh)+'" target="_blank" rel="noopener">GitHub</a>':'')+(g.li?'<a href="'+esc(g.li)+'" target="_blank" rel="noopener">LinkedIn</a>':'')+'</span>':'<span class="dash" aria-label="Not submitted">—</span>')+'</div></td>'+
 '<td data-label="Case study"><div>'+esc(g.case)+'</div></td>'+
-'<td data-label="Video"><div>'+(g.vis==='Public'?'<span class="sw-links"><a href="https://www.youtube.com/watch?v='+esc(g.vid)+'" target="_blank" rel="noopener">▶ Watch ('+esc(g.dur)+')</a></span>':'<span class="muted">Unlisted</span>')+'</div></td></tr>').join('');
+'<td data-label="Video"><div>'+(g.vid?'<span class="sw-links"><a href="https://www.youtube.com/watch?v='+esc(g.vid)+'" target="_blank" rel="noopener">▶ Watch ('+esc(g.dur)+')</a></span>':'<span class="dash" aria-label="Not submitted">—</span>')+'</div></td></tr>').join('');
 $('empty').hidden=!!rows.length;const all=DATA.filter(g=>sec==='all'||g.sec===sec);
-$('sum').textContent='Reports: '+all.filter(g=>g.gh||g.li).length+'/'+all.length+' · Videos submitted: '+all.filter(g=>g.vid).length+'/'+all.length+' (public: '+all.filter(g=>g.vis==='Public').length+') · Snapshot: 8 December 2026'}
+$('sum').textContent='Reports: '+all.filter(g=>g.gh||g.li).length+'/'+all.length+' · Videos submitted: '+all.filter(g=>g.vid).length+'/'+all.length+' · Snapshot: 8 December 2026'}
 document.querySelectorAll('[data-sec]').forEach(b=>b.onclick=()=>{sec=b.dataset.sec;document.querySelectorAll('[data-sec]').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));draw()});
 $('q').oninput=draw;draw();
 </script>
