@@ -116,7 +116,7 @@
     <section class="panel">
       <div class="sw-tools">
         <div class="sw-filters" role="group" aria-label="Section"><button class="chip" data-sec="all" aria-pressed="true">All sections</button><button class="chip" data-sec="03" aria-pressed="false">Section 03</button><button class="chip" data-sec="04" aria-pressed="false">Section 04</button></div>
-        <input class="sw-search" id="q" type="search" placeholder="Search group or case study…" aria-label="Search group or case study">
+        <input class="sw-search" id="q" type="search" placeholder="Search group or project title…" aria-label="Search group or project title">
       </div>
       <div class="table-scroll"><table class="sw-table" id="tbl"><thead id="thead"></thead><tbody id="tbody"><tr><td colspan="5">Loading…</td></tr></tbody></table></div>
       <p class="sw-empty" id="empty" hidden></p>
@@ -124,7 +124,7 @@
     </section>
     <section class="panel">
       <h2>About this page</h2>
-      <p>This page lists every group and links to the work it has submitted, so that everyone can learn from each other. It is not used for assessment. A dash (—) means nothing has been submitted yet. Videos set to <b>Unlisted</b> on YouTube are not linked here. Select a group name to see its members. To submit or update your group's work, use the <a href="submit.html">submission page</a>.</p>
+      <p>This page lists every group and links to the work it has submitted for Assignment 2 and the Design Thinking project, so that everyone can learn from each other. For Assignment 1 and the Data Engineering Lifecycle video, see the <a href="assignment-1-showcase.html">Assignment 1 Showcase</a>. It is not used for assessment. A dash (—) means nothing has been submitted yet. Select a group name to see its members. To submit or update your group's work, use the <a href="submit.html">submission page</a>.</p>
     </section>
   </main>
 <footer><div class="footer-inner"><div><b>SCST1133 · Data Engineering Ecosystem</b><p>Faculty of Computing · Universiti Teknologi Malaysia</p></div><div><p>© 2026 Dr MSO · Universiti Teknologi Malaysia.<a class="visitor-badge" href="https://visitorbadge.io/status?path=https%3A%2F%2Fgithub.com%2Fdrshahizan" target="_blank" rel="noopener"><img src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fgithub.com%2Fdrshahizan&amp;labelColor=%23697689&amp;countColor=%23555555&amp;style=plastic" alt="Site visitors"></a></p></div></div></footer>
@@ -144,15 +144,17 @@ const $=id=>document.getElementById(id);
 const short=l=>l.replace(/\s*\(.*\)$/,'');
 function cell(c,it){
   if(!it)return '<span class="dash" aria-label="Not submitted">—</span>';
-  if(c.schema==='T1')return '<span class="sw-links">'+(it.github?'<a href="'+esc(it.github)+'" target="_blank" rel="noopener">GitHub</a>':'')+(it.linkedin?'<a href="'+esc(it.linkedin)+'" target="_blank" rel="noopener">LinkedIn</a>':'')+'</span>';
+  if(c.schema==='DTTITLE')return '<b>'+esc(it.projectTitle)+'</b>'+(it.problem?'<span class="lang">'+esc(it.problem)+'</span>':'');
+  if(c.schema==='DTSLIDES')return it.link?'<span class="sw-links"><a href="'+esc(it.link)+'" target="_blank" rel="noopener">Open PDF</a></span>':'';
+  if(c.schema==='T1'||c.schema==='DTREPORT')return '<span class="sw-links">'+(it.github?'<a href="'+esc(it.github)+'" target="_blank" rel="noopener">GitHub</a>':'')+(it.linkedin?'<a href="'+esc(it.linkedin)+'" target="_blank" rel="noopener">LinkedIn</a>':'')+'</span>';
   if(c.schema==='CASE')return esc(it.caseStudy);
   if(c.schema==='T3')return (it.caseChoice?'<span class="lang" style="margin:0 0 4px">'+esc(it.caseChoice)+'</span>':'')+(it.link?'<span class="sw-links"><a href="'+esc(it.link)+'" target="_blank" rel="noopener">Open PDF</a></span>':'');
-  if(c.schema==='VIDEO')return it.videoId?'<span class="sw-links"><a href="https://www.youtube.com/watch?v='+esc(it.videoId)+'" target="_blank" rel="noopener" title="'+esc(it.title)+'">▶ Watch'+(it.duration?' ('+esc(it.duration)+')':'')+'</a></span>'+(it.language?'<span class="lang">'+esc(it.language)+'</span>':''):'<span class="muted">Unlisted</span>';
+  if(c.schema==='VIDEO'||c.schema==='DTVIDEO')return it.videoId?'<span class="sw-links"><a href="https://www.youtube.com/watch?v='+esc(it.videoId)+'" target="_blank" rel="noopener" title="'+esc(it.title)+'">▶ Watch'+(it.duration?' ('+esc(it.duration)+')':'')+'</a></span>'+(it.language?'<span class="lang">'+esc(it.language)+'</span>':''):'<span class="muted">Unlisted</span>';
   return '';
 }
 function draw(){
   const q=$('q').value.trim().toLowerCase();
-  const rows=data.groups.filter(g=>sec==='all'||g.section===sec).filter(g=>!q||(g.code+' '+g.name+' '+g.items.map(i=>i.caseStudy||'').join(' ')).toLowerCase().includes(q));
+  const rows=data.groups.filter(g=>sec==='all'||g.section===sec).filter(g=>!q||(g.code+' '+g.name+' '+g.items.map(i=>(i.caseStudy||'')+' '+(i.projectTitle||'')).join(' ')).toLowerCase().includes(q));
   $('tbody').innerHTML=rows.map(g=>{const by={};g.items.forEach(i=>by[i.type]=i);
     return '<tr><td class="c-code">'+esc(g.code)+'</td><td class="c-name"><details><summary>'+esc(g.name)+'</summary><ol>'+g.members.map(m=>'<li>'+esc(m)+'</li>').join('')+'</ol></details></td>'+
       cols.map(c=>'<td data-label="'+esc(c.head)+'"><div>'+cell(c,by[c.id])+'</div></td>').join('')+'</tr>'}).join('');
@@ -163,7 +165,7 @@ function draw(){
 document.querySelectorAll('[data-sec]').forEach(b=>b.onclick=()=>{sec=b.dataset.sec;document.querySelectorAll('[data-sec]').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));draw()});
 $('q').oninput=()=>data&&draw();
 api('sub-public').then(r=>{data=r;
-  cols=r.types.map(t=>({id:t.id,schema:t.schema,head:t.schema==='T3'?'Topic 3 case-study task':t.schema==='CASE'?'Case study':t.schema==='VIDEO'?'Video':short(t.label).replace(/^Assignment 1 · /,'Assignment 1 · ')}));
+  cols=r.types.map(t=>({id:t.id,schema:t.schema,head:t.schema==='T3'?'Topic 3 case-study task':t.schema==='CASE'?'Case study':t.schema==='VIDEO'?'Video':t.schema==='DTTITLE'?'DT · Project title':t.schema==='DTVIDEO'?'DT · Video':t.schema==='DTSLIDES'?'DT · Slides':t.schema==='DTREPORT'?'DT · Report':short(t.label)}));
   $('thead').innerHTML='<tr><th>Code</th><th>Group</th>'+cols.map(c=>'<th>'+esc(c.head)+'</th>').join('')+'</tr>';
   draw()}).catch(e=>{$('tbody').innerHTML='';$('empty').hidden=false;$('empty').textContent=e.message});
 
