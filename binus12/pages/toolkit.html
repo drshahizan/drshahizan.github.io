@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toolkit · Crafting a Robust Research Methodology Chapter</title>
+<meta name="claude:search" content="The toolkit page has tabs for a Chapter 3 template, a research framework builder, a methodology selector, a checklist with progress bar and a phrase bank with copy buttons. Part of a multi-page workshop website for postgraduate Computer Science students on writing the research methodology chapter (Chapter 3) of a thesis, with a blueprint-style blue design.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../index.html">Chapter<span>3</span> Workshop</a>
+  <nav aria-label="Main"><a href="../index.html">Home</a><a href="../pages/why.html">Why Chapter 3</a><a href="../pages/programme.html">Programme</a><a href="../pages/materials.html">Materials</a><a href="../pages/toolkit.html" aria-current="page">Toolkit</a><a href="../pages/activities.html">Activities</a><a href="../pages/ml/index.html">ML Track</a><a href="../pages/tools.html">AI Tools</a><a href="../pages/ai-prompt.html">AI Prompt</a><a href="../pages/resources.html">Resources</a></nav>
+</div></header>
+<main id="main">
+<section class="phead band"><div class="wrap"><p class="crumb"><a href="../index.html">Home</a> / Toolkit</p><h1>Toolkit</h1><p>Interactive tools to plan and check your chapter. Your inputs are saved in this browser only.</p></div></section>
+<section class="band" id="toolkit">
+  <div class="wrap">
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-t="t-struct">Chapter 3 template</button>
+      <button role="tab" aria-selected="false" data-t="t-fw">Framework builder</button>
+      <button role="tab" aria-selected="false" data-t="t-sel">Methodology selector</button>
+      <button role="tab" aria-selected="false" data-t="t-chk">Checklist</button>
+      <button role="tab" aria-selected="false" data-t="t-phr">Phrase bank</button>
+    </div>
+
+    <div class="panel" id="t-struct" role="tabpanel">
+      <h3>A typical Chapter 3 structure</h3>
+      <p class="lead">Adapt the headings to your study and your faculty's guidelines. Open each section to see what it should contain.</p>
+      <div id="structList"></div>
+    </div>
+
+    <div class="panel" id="t-fw" role="tabpanel" hidden>
+      <h3>Research framework builder</h3>
+      <p class="lead">Enter one row per research objective. Each objective needs a phase, the methods or tools used, and a concrete deliverable. The diagram below updates as you type.</p>
+      <p class="small">Sample rows from a phishing-detection study are loaded to start with; replace them with your own.</p>
+      <div id="fwRows"></div>
+      <div class="fwbar">
+        <button class="btn ghost" id="fwAdd">+ Add objective</button>
+        <button class="btn ghost" id="fwCopy">Copy as text</button>
+        <button class="btn ghost" id="fwReset">Load sample</button>
+        <span id="fwMsg" class="small" role="status" style="align-self:center"></span>
+      </div>
+      <div class="fwout" id="fwOut"></div>
+    </div>
+
+    <div class="panel" id="t-sel" role="tabpanel" hidden>
+      <h3>Methodology selector</h3>
+      <p class="lead">Answer three questions to see which research approach usually fits your study. Treat the result as a starting point to discuss with your supervisor.</p>
+      <div id="selQs"></div>
+      <div id="selRes" aria-live="polite"></div>
+    </div>
+
+    <div class="panel" id="t-chk" role="tabpanel" hidden>
+      <h3>Chapter 3 checklist</h3>
+      <p class="lead">Tick each item your current draft already covers.</p>
+      <div style="display:flex;justify-content:space-between;font-weight:600"><span>Progress</span><span id="chkPct">0%</span></div>
+      <div class="prog"><i id="chkBar"></i></div>
+      <div id="chkList"></div>
+      <button class="btn ghost" id="chkClear" style="margin-top:16px">Clear all</button>
+    </div>
+
+    <div class="panel" id="t-phr" role="tabpanel" hidden>
+      <h3>Phrase bank</h3>
+      <p class="lead">Sentence starters for common Chapter 3 moves. Replace the words in square brackets with your own details.</p>
+      <div id="phrList"></div>
+    </div>
+  </div>
+</section>
+<div class="band" style="padding-top:0"><div class="wrap next"><a class="btn ghost" href="../pages/materials.html">← Materials</a><a class="btn pri" href="../pages/activities.html">Activities →</a></div></div>
+</main>
+<footer class="band" style="padding-block:32px">
+  <div class="wrap fgrid">
+    <div><b>Crafting a Robust Research Methodology Chapter</b><p>Workshop for postgraduate students in Computer Science<br>Thursday, 17 December 2026 · 6:30–9:00 PM WIB</p></div>
+    <div><b>Explore</b><ul class="flinks"><li><a href="../pages/why.html">Why Chapter 3</a></li><li><a href="../pages/programme.html">Programme</a></li><li><a href="../pages/materials.html">Materials</a></li><li><a href="../pages/toolkit.html">Toolkit</a></li><li><a href="../pages/activities.html">Activities</a></li><li><a href="../pages/ml/index.html">ML Track</a></li><li><a href="../pages/tools.html">AI Tools</a></li><li><a href="../pages/ai-prompt.html">AI Prompt</a></li><li><a href="../pages/prompt-builder.html">Prompt Builder</a></li><li><a href="../pages/resources.html">Resources</a></li></ul></div>
+    <div><b>Visitors</b><p><a class="badge" href="https://visitorbadge.io/status?path=https%3A%2F%2Fgithub.com%2Fdrshahizan"><img src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fgithub.com%2Fdrshahizan&labelColor=%23697689&countColor=%23555555&style=plastic" alt="Visitor count"></a></p><p class="fsmall">© 2026 Assoc. Prof. Dr Mohd Shahizan Othman<br>Universiti Teknologi Malaysia</p></div>
+  </div>
+</footer>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>
