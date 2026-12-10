@@ -205,4 +205,71 @@ function apply(k){chips.forEach(c=>c.setAttribute('aria-pressed',c.dataset.chip=
 document.querySelectorAll('.grouph').forEach(h=>{const grid=h.nextElementSibling;const any=[...grid.children].some(c=>!c.hidden);h.hidden=!any;grid.hidden=!any});$('#anone').hidden=n>0}
 chips.forEach(c=>c.addEventListener('click',()=>{apply(c.dataset.chip);try{history.replaceState(null,'','#'+c.dataset.chip)}catch(e){}}));
 const h0=location.hash.slice(1);apply(chips.some(c=>c.dataset.chip===h0)?h0:'all');}
+/* case study framework explorer */
+if($('#fxd')){
+const bs=[...document.querySelectorAll('.fxb')];
+const show=k=>{bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));const t=document.querySelector(`template[data-k="${k}"]`);$('#fxd').innerHTML=t?t.innerHTML:''};
+bs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.k)));show('p3');}
+/* lightbox */
+if($('#lb')){
+const lb=$('#lb');let last=null;
+const close=()=>{lb.hidden=true;if(last)last.focus()};
+document.querySelectorAll('.gimg').forEach(b=>b.addEventListener('click',()=>{last=b;$('#lbimg').src=b.dataset.src;$('#lbimg').alt=b.dataset.cap;$('#lbcap').textContent=b.dataset.cap;lb.hidden=false;$('#lbx').focus()}));
+$('#lbx').addEventListener('click',close);lb.addEventListener('click',e=>{if(e.target===lb)close()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!lb.hidden)close()});}
+/* grouped menu */
+if($('.menubtn')){
+const mb=$('.menubtn'),mn=$('#mnav'),gs=[...document.querySelectorAll('.ngrp')];
+mb.addEventListener('click',()=>{const o=mn.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.textContent=o?'Close':'Menu'});
+gs.forEach(g=>{const b=g.querySelector('.gbtn');b.addEventListener('click',e=>{if(matchMedia('(max-width:960px)').matches)return;const o=!g.classList.contains('open');gs.forEach(x=>{x.classList.remove('open');x.querySelector('.gbtn').setAttribute('aria-expanded','false')});if(o){g.classList.add('open');b.setAttribute('aria-expanded','true')}e.stopPropagation()})});
+document.addEventListener('click',e=>{if(!e.target.closest('.ngrp'))gs.forEach(x=>{x.classList.remove('open');x.querySelector('.gbtn').setAttribute('aria-expanded','false')})});
+addEventListener('keydown',e=>{if(e.key==='Escape'){gs.forEach(x=>x.classList.remove('open'))}});}
+/* start path */
+if($('#stPct')){
+let d=store.get('c3-path',[]);const boxes=[...document.querySelectorAll('[data-s]')];
+const tr=store.get('c3-track','');if(tr){const r=document.querySelector(`input[name=track][value=${tr}]`);if(r)r.checked=true;document.body.classList.add('track-'+tr)}
+document.querySelectorAll('input[name=track]').forEach(r=>r.addEventListener('change',()=>{document.body.classList.remove('track-ml','track-oth');document.body.classList.add('track-'+r.value);store.set('c3-track',r.value)}));
+const T=[...document.querySelectorAll('.step h3')].map(h=>h.textContent);
+const ren=()=>{boxes.forEach(b=>{const n=+b.dataset.s;b.checked=d.includes(n);b.closest('.step').classList.toggle('done',b.checked)});const p=Math.round(d.length/10*100);$('#stPct').textContent=p;$('#stBar').style.width=p+'%';
+ const nx=[1,2,3,4,5,6,7,8,9,10].find(n=>!d.includes(n));$('#stNext').innerHTML=nx?`Next: <a href="#step${nx}">Step ${nx}, ${T[nx-1].toLowerCase()}</a>`:'All ten steps done. Send your chapter to your supervisor.';store.set('c3-path',d)};
+boxes.forEach(b=>b.addEventListener('change',()=>{const n=+b.dataset.s;d=b.checked?[...d,n]:d.filter(x=>x!==n);ren()}));
+$('#stClear').addEventListener('click',()=>{d=[];ren()});ren();}
+/* dataset scorecard */
+if($('#scTbl')){
+const CR=[...document.querySelectorAll('#scCrit span')].map(s=>s.textContent);
+const blank=()=>({names:['Dataset A','Dataset B','Dataset C'],sc:[[3,3,3,3,3,3],[3,3,3,3,3,3],[3,3,3,3,3,3]],on:[1,1,1,1,1,1]});
+let S=store.get('c3-sc',null)||blank();
+const tot=r=>S.sc[r].reduce((a,v,i)=>a+(S.on[i]?+v:0),0),max=()=>S.on.filter(Boolean).length*5;
+function draw(){document.querySelectorAll('#scCrit input').forEach(c=>c.checked=!!S.on[+c.dataset.ci]);
+ const cols=CR.map((c,i)=>S.on[i]?i:-1).filter(i=>i>=0);
+ const best=S.names.length?S.names.map((_,r)=>tot(r)).indexOf(Math.max(...S.names.map((_,r)=>tot(r)))):-1;
+ $('#scTbl').innerHTML=`<thead><tr><th>Dataset</th>${cols.map(i=>`<th>${esc(CR[i])}</th>`).join('')}<th>Total</th><th></th></tr></thead><tbody>${S.names.map((n,r)=>`<tr${r===best?' class="best"':''}><td><input data-n="${r}" value="${esc(n)}" aria-label="Dataset ${r+1} name"></td>${cols.map(i=>`<td><select data-r="${r}" data-c="${i}" aria-label="${esc(CR[i])} score for dataset ${r+1}">${[1,2,3,4,5].map(v=>`<option${v==S.sc[r][i]?' selected':''}>${v}</option>`).join('')}</select></td>`).join('')}<td class="tot">${tot(r)}/${max()}</td><td><button class="rm" data-rm="${r}" aria-label="Remove dataset ${r+1}">×</button></td></tr>`).join('')}</tbody>`;
+ $('#scRes').innerHTML=S.names.length?`<div class="result"><span class="small">Highest score</span><h4>${esc(S.names[best])} · ${tot(best)}/${max()}</h4><p class="small">A score supports your choice but does not replace your reasoning. In Chapter 3, explain each criterion and why the chosen dataset meets it.</p></div>`:'';
+ store.set('c3-sc',S)}
+$('#scTbl').addEventListener('change',e=>{const t=e.target;if(t.dataset.r){S.sc[+t.dataset.r][+t.dataset.c]=+t.value;draw()}});
+$('#scTbl').addEventListener('input',e=>{const t=e.target;if(t.dataset.n){S.names[+t.dataset.n]=t.value;store.set('c3-sc',S)}});
+$('#scTbl').addEventListener('focusout',e=>{if(e.target.dataset.n)draw()});
+$('#scTbl').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(b){S.names.splice(+b.dataset.rm,1);S.sc.splice(+b.dataset.rm,1);draw()}});
+$('#scCrit').addEventListener('change',e=>{S.on[+e.target.dataset.ci]=e.target.checked?1:0;draw()});
+$('#scAdd').addEventListener('click',()=>{if(S.names.length>=5){$('#scMsg').textContent='Up to five datasets';return}S.names.push('Dataset '+String.fromCharCode(65+S.names.length));S.sc.push([3,3,3,3,3,3]);draw()});
+$('#scReset').addEventListener('click',()=>{S=blank();draw()});
+$('#scCopy').addEventListener('click',async()=>{const cols=CR.map((c,i)=>S.on[i]?i:-1).filter(i=>i>=0);const t=[['Dataset',...cols.map(i=>CR[i]),'Total'].join('\t'),...S.names.map((n,r)=>[n,...cols.map(i=>S.sc[r][i]),tot(r)+'/'+max()].join('\t'))].join('\n');try{await navigator.clipboard.writeText(t);$('#scMsg').textContent='Copied; paste into Word or Excel'}catch(x){$('#scMsg').textContent='Copy not allowed here'}setTimeout(()=>$('#scMsg').textContent='',3000)});
+draw();}
+/* dataset description generator */
+if($('#dgForm')){
+const F=[['name','Dataset name','CIC-IDS2017'],['ver','Version','1.0 (MachineLearningCSV files)'],['src','Source (URL or DOI)','Canadian Institute for Cybersecurity, University of New Brunswick'],['acc','Date accessed','March 2026'],['lic','Licence or terms','free for research use with citation'],['n','Number of instances','2,830,743'],['f','Number of features','78'],['cls','Target and classes','benign traffic and 14 attack types'],['dist','Class distribution','approximately 80% benign and 20% attack'],['coll','How it was collected','five days of network traffic generated in a controlled testbed with simulated user behaviour'],['span','Time span','July 2017'],['iss','Known quality issues','missing and infinite values, and duplicate records']];
+const sample=Object.fromEntries(F.map(f=>[f[0],f[2]]));let v=Object.assign({},sample,store.get('c3-dg',{}));
+$('#dgForm').innerHTML=F.map(([k,l])=>`<div class="fld"><label for="dg-${k}">${l}</label><input id="dg-${k}" data-k="${k}" value="${esc(v[k]||'')}"></div>`).join('')+'<p class="small" style="grid-column:1/-1;margin:0">Sample values describe a well-known public dataset; replace them with your own and check each fact against the dataset\'s documentation.</p>';
+const para=()=>`This study used the ${v.name} dataset (version ${v.ver}), obtained from ${v.src} and accessed in ${v.acc}. The dataset is ${v.lic}. It contains ${v.n} instances described by ${v.f} features, with ${v.cls} as the target. The class distribution is ${v.dist}. The data was collected through ${v.coll}, covering ${v.span}. Known quality issues include ${v.iss}, which were addressed during pre-processing as described in Section 3.x.`;
+const ren=()=>{$('#dgOut').innerHTML=`<h3 style="margin-top:20px">Table 3.x Dataset summary</h3><div class="tblwrap"><table class="tbl"><tbody>${F.map(([k,l])=>`<tr><td>${l}</td><td>${esc(v[k]||'—')}</td></tr>`).join('')}</tbody></table></div><h3 style="margin-top:20px">Paragraph</h3><div class="excerpt good"><p>${esc(para())}</p></div>`;store.set('c3-dg',v)};
+$('#dgForm').addEventListener('input',e=>{if(e.target.dataset.k){v[e.target.dataset.k]=e.target.value;ren()}});
+$('#dgReset').addEventListener('click',()=>{v=Object.assign({},sample);F.forEach(([k])=>$('#dg-'+k).value=v[k]);ren()});
+$('#dgCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(para());$('#dgMsg').textContent='Copied'}catch(x){$('#dgMsg').textContent='Select the text to copy'}setTimeout(()=>$('#dgMsg').textContent='',2500)});ren();}
+/* dataset readiness */
+if($('#rdRes')){
+const items=[...document.querySelectorAll('#ready .leakq li')];
+const r=()=>{let y=0,a=0;const miss=[];items.forEach(li=>{const x=li.querySelector('input:checked');if(x){a++;if(x.value==='yes')y++;else miss.push(li.querySelector('p').textContent)}});
+ const p=Math.round(y/items.length*100);const lvl=p>=90?['Ready for your supervisor','#1e8449']:p>=60?['Nearly there','#d35400']:['Needs work','#c0392b'];
+ $('#rdRes').innerHTML=`<h4>${y} of ${items.length} · ${p}%</h4><p>${a?`<span class="lvl" style="background:${lvl[1]}">${lvl[0]}</span>`:''} ${a<items.length?`${items.length-a} question(s) left.`:''}</p>${miss.length?`<p><b>Add to your draft:</b></p><ul>${miss.map(m=>`<li>${esc(m)}</li>`).join('')}</ul>`:''}`};
+$('#ready').addEventListener('change',r);$('#rdClear').addEventListener('click',()=>{document.querySelectorAll('#ready input').forEach(x=>x.checked=false);r()});r();}
 }
