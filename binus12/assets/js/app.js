@@ -198,4 +198,11 @@ const ren=()=>{$('#sOut').innerHTML=`<h3 style="margin-top:20px">Table 3.x Exper
 $('#sForm').addEventListener('input',e=>{if(e.target.dataset.k){v[e.target.dataset.k]=e.target.value;ren()}});
 $('#sReset').addEventListener('click',()=>{v=Object.assign({},sample);F.forEach(([k])=>$('#s-'+k).value=v[k]);ren()});
 $('#sCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(para());$('#sMsg').textContent='Copied'}catch(e){$('#sMsg').textContent='Select the text to copy'}setTimeout(()=>$('#sMsg').textContent='',2500)});ren();}
+/* alumni filter */
+if(document.querySelector('[data-chip]')){
+const chips=[...document.querySelectorAll('[data-chip]')],cards=[...document.querySelectorAll('.acard')];
+function apply(k){chips.forEach(c=>c.setAttribute('aria-pressed',c.dataset.chip===k));let n=0;cards.forEach(c=>{const on=k==='all'||c.dataset.f.split(' ').includes(k);c.hidden=!on;if(on)n++});
+document.querySelectorAll('.grouph').forEach(h=>{const grid=h.nextElementSibling;const any=[...grid.children].some(c=>!c.hidden);h.hidden=!any;grid.hidden=!any});$('#anone').hidden=n>0}
+chips.forEach(c=>c.addEventListener('click',()=>{apply(c.dataset.chip);try{history.replaceState(null,'','#'+c.dataset.chip)}catch(e){}}));
+const h0=location.hash.slice(1);apply(chips.some(c=>c.dataset.chip===h0)?h0:'all');}
 }
