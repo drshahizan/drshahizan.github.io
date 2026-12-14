@@ -1,0 +1,15 @@
+/* Stage 3 explanatory figures */
+.s3fig{margin:18px 0 22px;padding:16px 16px 12px;background:#fff;border:1px solid #e7e1e3;border-radius:14px}
+.s3fig figcaption{margin:0 0 10px;font-weight:800;font-size:1rem;color:#1e2430;line-height:1.35}
+.s3fig-num{display:inline-block;margin-right:8px;padding:2px 9px;border-radius:99px;background:#7a1730;color:#fff;font-size:.72rem;letter-spacing:.04em;vertical-align:2px}
+.s3fig-art svg{display:block;width:100%;height:auto}
+.s3fig-art.is-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.s3fig-v{display:none}
+.s3fig-note{margin:10px 0 0;font-size:.9rem;color:#5d6268;line-height:1.55}
+.s3fig-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-top:8px}
+.s3fig-hint{display:none;font-size:.8rem;color:#8a8f98}
+.s3fig-tools{display:flex;gap:6px;margin-left:auto}
+.s3fig-tools button{border:1px solid #e0cfd5;background:#fff;color:#7a1730;border-radius:8px;padding:4px 10px;font:inherit;font-size:.8rem;font-weight:700;cursor:pointer}
+.s3fig-tools button:hover{background:#f8eef1}
+@media(max-width:700px){.s3fig{padding:12px 10px 10px}.s3fig-art.has-v .s3fig-h{display:none}.s3fig-art.has-v .s3fig-v{display:block}.s3fig-art.is-scroll+.s3fig-note+.s3fig-foot .s3fig-hint{display:inline}}
+@media print{.s3fig-tools{display:none}}
