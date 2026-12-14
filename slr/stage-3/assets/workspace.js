@@ -32,7 +32,8 @@
     if (link.tagName === 'A' && Number(link.dataset.stageStep) === currentStep) link.dataset.active = 'true';
   });
   const bar = $('#stageProgressBar');
-  if (bar && currentStep) bar.style.width = `${currentStep >= 8 ? 100 : Math.round(currentStep / 7 * 100)}%`;
+  const pos = Array.isArray(CFG.order) && CFG.order.includes(currentStep) ? CFG.order.indexOf(currentStep) + 1 : currentStep;
+  if (bar && currentStep) bar.style.width = `${currentStep >= 8 ? 100 : Math.round(pos / 7 * 100)}%`;
 
   // Checklist counters
   function updateCounters() {

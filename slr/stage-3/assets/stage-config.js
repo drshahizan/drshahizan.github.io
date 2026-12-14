@@ -1,6 +1,7 @@
 window.SLR_STAGE = {
  "key": "slr_stage3_guided_v1",
  "stage": 3,
+ "order": [1, 2, 3, 6, 4, 5, 7],
  "steps": [
   {
    "title": "1. Prepare the Evidence Base",

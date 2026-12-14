@@ -50,3 +50,21 @@
 .sx-prose label{display:block;font-weight:600;margin:12px 0 4px;color:#45454d}
 @media(max-width:760px){.sx-example,.sx-check-grid{grid-template-columns:1fr}.sx-learn,.sx-checklist{padding:15px}}
 @media print{.s2-sidebar,.topbar,.site-footer,.s2-actions,.s2-bottom{display:none!important}.s2-layout{display:block}}
+
+/* Step at a glance + session navigation */
+.sx-glance{margin:0 0 16px;padding:16px 18px;border:1px solid #ecd3da;border-left:5px solid #7a1730;border-radius:12px;background:#fff}
+.sx-glance-head{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-bottom:10px;font-size:13px;color:#5d6268}
+.sx-session{display:inline-block;padding:4px 10px;border-radius:99px;background:#7a1730;color:#fff;font-weight:700;font-size:12px;letter-spacing:.02em}
+.sx-glance dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;margin:0}
+.sx-glance dt{font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#7a1730;margin-bottom:2px}
+.sx-glance dd{margin:0;font-size:14px;line-height:1.5;color:#2c2f36}
+.sx-glance dd a,.sx-glance-next a{color:#7a1730;font-weight:700}
+.sx-glance-next{margin:12px 0 0;padding-top:10px;border-top:1px dashed #eadce1;font-size:13px;color:#5d6268}
+.sx-nav-group{display:block;margin:12px 0 4px;font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#8a8f98}
+#stepNav .sx-nav-group:first-child{margin-top:4px}
+.s2-tool-links details summary{cursor:pointer;list-style:none}
+.s2-tool-links details summary::-webkit-details-marker{display:none}
+.s2-tool-links details summary strong::after{content:" ▾";color:#7a1730}
+.s2-tool-links details[open] summary strong::after{content:" ▴"}
+.s2-tool-links details>div{margin-top:8px}
+@media(max-width:720px){.sx-glance dl{grid-template-columns:1fr}}
