@@ -272,4 +272,49 @@ const r=()=>{let y=0,a=0;const miss=[];items.forEach(li=>{const x=li.querySelect
  const p=Math.round(y/items.length*100);const lvl=p>=90?['Ready for your supervisor','#1e8449']:p>=60?['Nearly there','#d35400']:['Needs work','#c0392b'];
  $('#rdRes').innerHTML=`<h4>${y} of ${items.length} · ${p}%</h4><p>${a?`<span class="lvl" style="background:${lvl[1]}">${lvl[0]}</span>`:''} ${a<items.length?`${items.length-a} question(s) left.`:''}</p>${miss.length?`<p><b>Add to your draft:</b></p><ul>${miss.map(m=>`<li>${esc(m)}</li>`).join('')}</ul>`:''}`};
 $('#ready').addEventListener('change',r);$('#rdClear').addEventListener('click',()=>{document.querySelectorAll('#ready input').forEach(x=>x.checked=false);r()});r();}
+/* framework elements */
+if($('#elList')){let d=store.get('c3-el',[]);const bx=[...document.querySelectorAll('#elList input')];
+const r=()=>{bx.forEach(b=>b.checked=d.includes(+b.dataset.e));$('#elPct').textContent=`${d.length} of 7`;$('#elBar').style.width=(d.length/7*100)+'%';store.set('c3-el',d)};
+$('#elList').addEventListener('change',e=>{const i=+e.target.dataset.e;d=e.target.checked?[...d,i]:d.filter(x=>x!==i);r()});r();}
+/* quizzes (framework quiz, activity 6) */
+document.querySelectorAll('.quizq').forEach(list=>{const res=list.parentElement.querySelector('.result');const items=[...list.children];
+const r=()=>{let a=0,c=0;items.forEach(li=>{const x=li.querySelector('input:checked');const f=li.querySelector('.fix');if(!x){f.hidden=true;return}a++;const ok=x.value===li.dataset.a;if(ok)c++;f.hidden=false;f.classList.toggle('ok',ok);const lab=li.querySelector(`input[value="${li.dataset.a}"]`).nextElementSibling.textContent;f.textContent=(ok?'Correct. ':`Suggested answer: ${lab}. `)+f.dataset.why});
+ res.innerHTML=`<h4>${a} of ${items.length} answered${a?` · ${c} correct`:''}</h4>${a===items.length?`<p>${c===items.length?'Excellent. You can tell them apart.':'Review the explanations above, then discuss any you disagree with.'}</p>`:''}`};
+list.addEventListener('change',r);r();});
+/* mapping template copy */
+if($('#mapCopy')){$('#mapCopy').addEventListener('click',async()=>{const t=['Phase\tResearch question\tObjective\tActivities and methods\tDeliverable\tChapter',...[1,2,3,4,5].map(n=>`Phase ${n}: \t\t\t\t\t`)].join('\n');try{await navigator.clipboard.writeText(t);$('#mapMsg').textContent='Copied; paste into Word or Excel'}catch(e){$('#mapMsg').textContent='Copy not allowed here'}setTimeout(()=>$('#mapMsg').textContent='',3000)})}
+/* V&V planner */
+if($('#vvTbl')){
+const VER=['Unit testing','Code review','Known-answer test on small data','Reproducibility check (same seed)','Requirements traceability','Not applicable'];
+const VAL=['Statistical test','Comparison with state of the art','Cross-validation or external dataset','Ablation study','Expert review','User testing (SUS/UAT)','Case study or demonstration'];
+const sample=[{o:'RO1: Data pre-processing module',ver:'Known-answer test on small data',val:'Comparison with state of the art',c:'Cleaned data has no missing values or duplicates; results comparable with published pre-processing'},{o:'RO2: Feature selection',ver:'Reproducibility check (same seed)',val:'Ablation study',c:'Selected features match or beat full features on F1 with fewer features'},{o:'RO3: Proposed classifier',ver:'Unit testing',val:'Statistical test',c:'Improvement over baselines significant at p < 0.05; S-CVI/Ave ≥ 0.90 from expert review'}];
+let R=store.get('c3-vv',null)||JSON.parse(JSON.stringify(sample));
+const opts=(L,v)=>L.map(x=>`<option${x===v?' selected':''}>${esc(x)}</option>`).join('');
+function draw(){$('#vvTbl').innerHTML=`<thead><tr><th>Objective or module</th><th>Verification</th><th>Validation</th><th>Success criterion</th><th></th></tr></thead><tbody>${R.map((r,i)=>`<tr><td><input data-i="${i}" data-k="o" value="${esc(r.o)}" aria-label="Objective ${i+1}"></td><td><select data-i="${i}" data-k="ver" aria-label="Verification for row ${i+1}">${opts(VER,r.ver)}</select></td><td><select data-i="${i}" data-k="val" aria-label="Validation for row ${i+1}">${opts(VAL,r.val)}</select></td><td><textarea data-i="${i}" data-k="c" aria-label="Success criterion for row ${i+1}">${esc(r.c)}</textarea></td><td><button class="rm" data-rm="${i}" aria-label="Remove row ${i+1}">×</button></td></tr>`).join('')}</tbody>`;check()}
+function check(){const vals=new Set(R.map(r=>r.val));const noC=R.filter(r=>!r.c.trim()).length;const tips=[];if(vals.size<2&&R.length>1)tips.push('Consider triangulation: use at least two different validation methods across the study.');if(noC)tips.push(`${noC} row(s) have no success criterion.`);if(R.some(r=>r.ver==='Not applicable'))tips.push('Explain in Chapter 3 why verification is not applicable for that row.');$('#vvRes').innerHTML=tips.length?`<div class="callout"><b>Check:</b><ul style="margin:6px 0 0">${tips.map(t=>`<li>${t}</li>`).join('')}</ul></div>`:'<div class="callout"><b>Looks complete.</b> Every row has methods and a success criterion.</div>';store.set('c3-vv',R)}
+$('#vvTbl').addEventListener('input',e=>{const t=e.target;if(t.dataset.k){R[+t.dataset.i][t.dataset.k]=t.value;check()}});
+$('#vvTbl').addEventListener('change',e=>{const t=e.target;if(t.dataset.k){R[+t.dataset.i][t.dataset.k]=t.value;check()}});
+$('#vvTbl').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(b){R.splice(+b.dataset.rm,1);draw()}});
+$('#vvAdd').addEventListener('click',()=>{R.push({o:`RO${R.length+1}: `,ver:VER[0],val:VAL[0],c:''});draw()});
+$('#vvReset').addEventListener('click',()=>{R=JSON.parse(JSON.stringify(sample));draw()});
+$('#vvCopy').addEventListener('click',async()=>{const t=['Objective or module\tVerification\tValidation\tSuccess criterion',...R.map(r=>[r.o,r.ver,r.val,r.c].join('\t'))].join('\n');try{await navigator.clipboard.writeText(t);$('#vvMsg').textContent='Copied; paste into Word or Excel'}catch(e){$('#vvMsg').textContent='Copy not allowed here'}setTimeout(()=>$('#vvMsg').textContent='',3000)});
+draw();}
+/* CVI calculator */
+if($('#cviTbl')){let C=store.get('c3-cvi',{n:3,items:[3,3,2,3,3]});
+function draw(){$('#cviN').value=C.n;$('#cviTbl').innerHTML=`<thead><tr><th>Item</th><th>Experts rating 3 or 4</th><th>I-CVI</th><th></th></tr></thead><tbody>${C.items.map((v,i)=>{const c=Math.min(v,C.n)/C.n;return `<tr><td>Q${i+1}</td><td><input type="number" min="0" max="${C.n}" data-i="${i}" value="${v}" aria-label="Experts rating item ${i+1} relevant"></td><td class="tot">${c.toFixed(2)}</td><td><button class="rm" data-rm="${i}" aria-label="Remove item ${i+1}">×</button></td></tr>`}).join('')}</tbody>`;res()}
+function res(){const ic=C.items.map(v=>Math.min(v,C.n)/C.n);const s=ic.length?ic.reduce((a,b)=>a+b,0)/ic.length:0;const th=C.n<=5?1:0.78;const low=ic.map((c,i)=>c<th?`Q${i+1}`:null).filter(Boolean);
+ document.querySelectorAll('#cviTbl .tot').forEach((td,i)=>td.textContent=ic[i].toFixed(2));
+ $('#cviRes').innerHTML=`<div class="result"><span class="small">Scale-level content validity</span><h4>S-CVI/Ave = ${s.toFixed(2)}</h4><p>${s>=0.9?'Meets the commonly recommended 0.90.':'Below the commonly recommended 0.90.'} ${low.length?`Items below the I-CVI threshold of ${th.toFixed(2)} for ${C.n} expert(s): ${low.join(', ')}. Revise or justify them.`:`All items meet the I-CVI threshold of ${th.toFixed(2)}.`}</p><p class="small">With five or fewer experts, every expert should agree (I-CVI = 1.00); with six or more, I-CVI ≥ 0.78 is acceptable (Lynn, 1986).</p></div>`;store.set('c3-cvi',C)}
+$('#cviN').addEventListener('input',e=>{const n=Math.max(1,Math.min(20,+e.target.value||1));C.n=n;C.items=C.items.map(v=>Math.min(v,n));draw()});
+$('#cviTbl').addEventListener('input',e=>{const t=e.target;if(t.dataset.i){C.items[+t.dataset.i]=Math.max(0,Math.min(C.n,+t.value||0));res()}});
+$('#cviTbl').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(b){C.items.splice(+b.dataset.rm,1);draw()}});
+$('#cviAdd').addEventListener('click',()=>{C.items.push(C.n);draw()});draw();}
+/* poster button and countdown */
+document.querySelectorAll('[data-open-poster]').forEach(b=>b.addEventListener('click',()=>{const g=document.querySelector('.poster .gimg');if(g)g.click()}));
+if($('#cdown')){const el=$('#cdown'),st=new Date(el.dataset.start),en=new Date(el.dataset.end);
+const tick=()=>{const n=new Date();if(n<st){let s=Math.floor((st-n)/1000);const d=Math.floor(s/86400);s%=86400;const h=Math.floor(s/3600);s%=3600;const m=Math.floor(s/60);
+ el.innerHTML='<span>Starts in</span>'+[[d,'days'],[h,'hours'],[m,'min']].map(([v,l])=>`<span class="u"><b>${v}</b><small>${l}</small></span>`).join('')}
+ else if(n<en){el.innerHTML='<span class="live">● Live now</span> <a class="btn zoom" href="https://bit.ly/4tWGgQm">Join on Zoom</a>'}
+ else{el.innerHTML='The lecture has ended. Thank you for joining. Slides will be posted on the <a href="pages/materials.html" style="color:#fff">materials page</a>.'}};
+tick();setInterval(tick,30000);}
 }

@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Chapter 3 Guest Lecture//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:chapter3-guest-lecture-20261217@binus
+DTSTAMP:20261215T000000Z
+DTSTART:20261217T120000Z
+DTEND:20261217T140000Z
+SUMMARY:Guest Lecture: Crafting a Robust Research Methodology Chapter for Computer Science Theses
+LOCATION:Room 825\, Anggrek Campus\, BINUS University\, Jakarta and Zoom
+DESCRIPTION:Speaker: Assoc. Prof. Mohd Shahizan Othman (UTM). Moderator: Dr.Eng. Antoni Wibowo (BINUS). Zoom: https://bit.ly/4tWGgQm
+URL:https://bit.ly/4tWGgQm
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Guest lecture starts in 30 minutes
+END:VALARM
+END:VEVENT
+END:VCALENDAR
