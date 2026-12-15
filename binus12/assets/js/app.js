@@ -317,4 +317,144 @@ const tick=()=>{const n=new Date();if(n<st){let s=Math.floor((st-n)/1000);const 
  else if(n<en){el.innerHTML='<span class="live">● Live now</span> <a class="btn zoom" href="https://bit.ly/4tWGgQm">Join on Zoom</a>'}
  else{el.innerHTML='The lecture has ended. Thank you for joining. Slides will be posted on the <a href="pages/materials.html" style="color:#fff">materials page</a>.'}};
 tick();setInterval(tick,30000);}
+/* site search */
+if($('#srch')&&window.C3IDX){
+const R=document.body.dataset.root||'',ov=$('#srch'),q=$('#srq'),list=$('#srr');let sel=0,last=null;
+const open=()=>{last=document.activeElement;ov.hidden=false;q.value='';draw();q.focus()};const close=()=>{ov.hidden=true;if(last)last.focus()};
+document.querySelectorAll('[data-search]').forEach(b=>b.addEventListener('click',open));
+$('#srx').addEventListener('click',close);ov.addEventListener('click',e=>{if(e.target===ov)close()});
+addEventListener('keydown',e=>{if((e.key==='/'&&!/input|textarea|select/i.test(document.activeElement.tagName))||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k')){e.preventDefault();open()}else if(!ov.hidden&&e.key==='Escape')close()});
+const hi=(t,ws)=>{let s=esc(t);ws.forEach(w=>{if(w.length>1)s=s.replace(new RegExp('('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'),'<mark>$1</mark>')});return s};
+function draw(){const v=q.value.trim().toLowerCase();const ws=v.split(/\s+/).filter(Boolean);
+ if(!ws.length){list.innerHTML='<li class="empty">Try "leakage", "dataset", "CVI", "framework" or "viva".</li>';return}
+ const r=C3IDX.map(e=>{const T=e.t.toLowerCase(),X=(e.x+' '+e.p).toLowerCase();let sc=0;for(const w of ws){if(T.includes(w))sc+=T.startsWith(w)?6:(new RegExp('\\b'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).test(T)?5:4);else if(X.includes(w))sc+=1;else return null}if(T===v)sc+=10;if(e.p==='Glossary'||e.p==='Tool')sc+=1;return [sc-T.length/200,e]}).filter(Boolean).sort((a,b)=>b[0]-a[0]).slice(0,12);
+ sel=0;list.innerHTML=r.length?r.map(([s,e],i)=>`<li><a href="${R}${e.u}"${i===0?' class="sel"':''}><span class="sp">${esc(e.p)}</span><b>${hi(e.t,ws)}</b>${e.x?`<span class="sx">${hi(e.x.slice(0,120),ws)}</span>`:''}</a></li>`).join(''):'<li class="empty">No results. Try a shorter word.</li>'}
+q.addEventListener('input',draw);
+q.addEventListener('keydown',e=>{const as=[...list.querySelectorAll('a')];if(!as.length)return;if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();as[sel].classList.remove('sel');sel=(sel+(e.key==='ArrowDown'?1:-1)+as.length)%as.length;as[sel].classList.add('sel');as[sel].scrollIntoView({block:'nearest'})}else if(e.key==='Enter'){e.preventDefault();as[sel].click()}});
+list.addEventListener('click',e=>{if(e.target.closest('a'))setTimeout(close,0)});}
+/* QR codes */
+document.querySelectorAll('[data-qr]').forEach(el=>{try{const R=document.body.dataset.root||'';const u=new URL(R||'./',location.href).href;if(window.qrcode){const q=qrcode(0,'M');q.addData(u);q.make();el.innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true});el.title=u}}catch(e){}});
+/* print */
+if($('#printBtn'))$('#printBtn').addEventListener('click',()=>{try{window.print()}catch(e){}});
+/* live session */
+if($('#cdown')&&$('#cdown').dataset.sched){const el=$('#cdown');const S=JSON.parse(el.dataset.sched);
+const upd=()=>{const n=new Date(),st=new Date(el.dataset.start),en=new Date(el.dataset.end);if(n<st||n>=en)return;let cur=S[0];for(const s of S){if(new Date(`2026-12-17T${s[0]}:00+07:00`)<=n)cur=s}if(!el.querySelector('.now')){const p=document.createElement('span');p.className='now';el.appendChild(p)}el.querySelector('.now').textContent=`Now (${cur[0]} WIB): ${cur[1]}`};upd();setInterval(upd,30000);}
+/* glossary filter */
+if($('#glq')){const cs=[...document.querySelectorAll('.glc')];$('#glq').addEventListener('input',e=>{const v=e.target.value.trim().toLowerCase();let n=0;cs.forEach(c=>{const on=!v||c.dataset.t.includes(v);c.hidden=!on;if(on)n++});$('#glnone').hidden=n>0})}
+/* My Chapter 3 */
+if($('#myCards')){
+const K=['c3-path','c3-track','c3-fw','c3-sel','c3-chk','c3-mlchk','c3-el','c3-sc','c3-dg','c3-vv','c3-cvi','c3-setup','c3-gt','c3-tl','c3-chch','c3-wf'];
+const get=k=>store.get(k,null);const R=document.body.dataset.root||'';
+const AP={exp:'Experimental research',dev:'System development research',dsr:'Design science research',emp:'Empirical research'};
+function approach(){const a=get('c3-sel');if(!a)return null;const v=Object.values(a);if(v.length<3)return null;const c={};v.forEach(k=>c[k]=(c[k]||0)+1);return AP[Object.keys(c).sort((x,y)=>c[y]-c[x])[0]]}
+function cards(){const path=get('c3-path')||[],fw=get('c3-fw'),chk=get('c3-chk')||[],ml=get('c3-mlchk')||[],el=get('c3-el')||[],sc=get('c3-sc'),dg=get('c3-dg'),vv=get('c3-vv'),cvi=get('c3-cvi'),su=get('c3-setup'),ap=approach();
+ const C=[
+ ['Start here path',path.length/10,`${path.length} of 10 steps done`,'start.html'],
+ ['Research approach',ap?1:0,ap||'Not chosen yet','toolkit.html#t-sel'],
+ ['Research framework',fw&&fw.length?Math.min(1,fw.filter(r=>r.o&&r.p&&r.m&&r.d).length/Math.max(fw.length,1)):0,fw?`${fw.length} objective(s) mapped`:'Not started','toolkit.html#t-fw'],
+ ['Framework figure',el.length/7,`${el.length} of 7 elements`,'framework-guide.html#elements'],
+ ['Dataset choice',sc?1:0,sc?`${sc.names.length} dataset(s) scored`:'Not started','dataset.html#scorecard'],
+ ['Dataset description',dg?1:0,dg&&dg.name?dg.name:'Not started','dataset.html#describe'],
+ ['Experimental setup',su?1:0,su?'Setup recorded':'Not started (ML studies)','ml/tools.html#ml-setup'],
+ ['Validation plan',vv&&vv.length?vv.filter(r=>r.c).length/vv.length:0,vv?`${vv.length} row(s) planned`:'Not started','validation.html#planner'],
+ ['Chapter 3 checklist',chk.length/16,`${chk.length} of 16 items`,'toolkit.html#t-chk'],
+ ['ML checklist',ml.length/21,`${ml.length} of 21 items (ML studies)`,'ml/tools.html#ml-chk'],
+ ['Golden thread',(()=>{const g=get('c3-gt');if(!g||!g.length)return 0;const f=g.reduce((a,r)=>a+['rq','ro','ph','me','r4','a5'].filter(k=>(r[k]||'').trim()).length,0);return f/(g.length*6)})(),(()=>{const g=get('c3-gt');return g?`${g.length} question(s) traced`:'Not started'})(),'workflow.html#thread'],
+ ['Chapter checklists',(()=>{const c=get('c3-chch')||{};const n=Object.values(c).reduce((a,v)=>a+v.length,0);return n/28})(),(()=>{const c=get('c3-chch')||{};return `${Object.values(c).reduce((a,v)=>a+v.length,0)} items ticked`})(),'workflow.html#checklists']];
+ return C}
+function render(){const C=cards();const p=Math.round(C.reduce((a,c)=>a+Math.min(1,c[1]),0)/C.length*100);$('#myPct').textContent=p;$('#myBar').style.width=p+'%';
+ const nx=C.find(c=>c[1]<1);$('#myHint').innerHTML=nx?`Next: <a href="${R}pages/${nx[3]}">${nx[0]}</a>`:'Everything is filled in. Export your outline below.';
+ $('#myCards').innerHTML=C.map(([t,f,d,u])=>{const s=f>=1?['done','Done']:f>0?['part','In progress']:['none','Not started'];return `<div class="myc"><span class="st ${s[0]}">${s[1]}</span><h3>${t}</h3><p>${esc(d)}</p><div class="mini"><i style="width:${Math.round(Math.min(1,f)*100)}%"></i></div><a href="${R}pages/${u}">Open →</a></div>`}).join('');
+ $('#myOut').textContent=outline()}
+function outline(){const fw=get('c3-fw')||[],dg=get('c3-dg'),su=get('c3-setup'),vv=get('c3-vv')||[],ap=approach(),chk=get('c3-chk')||[];const L=[];
+ L.push('# Chapter 3: Research Methodology','','## 3.1 Introduction','[Purpose of the chapter and how it links to the research objectives.]','');
+ L.push('## 3.2 Research design',ap?`This study adopts ${ap.toLowerCase().replace('research','research')} because [justification].`:'[Name and justify your research approach.]','');
+ L.push('## 3.3 Research framework','[Insert Figure 3.1: research framework.]','');
+ if(fw.length){L.push('| Objective | Phase | Activities and methods | Deliverable |','|---|---|---|---|');fw.forEach(r=>L.push(`| ${r.o||''} | ${r.p||''} | ${(r.m||'').replace(/\n/g,' ')} | ${r.d||''} |`));L.push('')}
+ L.push('## 3.4 Phase-by-phase description');(fw.length?fw:[{p:'Phase 1'}]).forEach((r,i)=>L.push(`### 3.4.${i+1} ${r.p||'Phase '+(i+1)}`,'[Purpose, activities, methods and deliverable.]'));L.push('');
+ L.push('## 3.5 Dataset');if(dg&&dg.name)L.push(`This study used the ${dg.name} dataset (version ${dg.ver}), obtained from ${dg.src} and accessed in ${dg.acc}. The dataset is ${dg.lic}. It contains ${dg.n} instances described by ${dg.f} features, with ${dg.cls} as the target. The class distribution is ${dg.dist}.`);else L.push('[Dataset selection criteria, description, quality issues, pre-processing and splitting.]');L.push('');
+ L.push('## 3.6 Proposed method or system','[Architecture, algorithm or development model, with justification.]','');
+ L.push('## 3.7 Experimental setup');if(su)L.push(`All experiments were conducted on a workstation equipped with ${su.cpu}, ${su.ram} of RAM and ${su.gpu}, running ${su.os}. The models were implemented in ${su.lang} using ${su.libs}.`);else L.push('[Hardware, software, parameters, seeds and runs.]');L.push('');
+ L.push('## 3.8 Evaluation, verification and validation');if(vv.length){L.push('| Objective or module | Verification | Validation | Success criterion |','|---|---|---|---|');vv.forEach(r=>L.push(`| ${r.o} | ${r.ver} | ${r.val} | ${r.c} |`))}else L.push('[Metrics, baselines, statistical tests, and the verification and validation plan.]');L.push('');
+ L.push('## 3.9 Threats to validity and ethical considerations','[Internal, external, construct and conclusion validity; ethics approval and data protection.]','');
+ L.push('## 3.10 Summary','[Recap and link to Chapter 4.]');
+ const gt=get('c3-gt')||[];if(gt.length){L.push('','---','Golden thread (for your own checking):','| Research question | Objective | Chapter 3 phase | Method and metric | Result | Answer |','|---|---|---|---|---|---|');gt.forEach(r=>L.push(`| ${r.rq||''} | ${r.ro||''} | ${r.ph||''} | ${r.me||''} | ${r.r4||''} | ${r.a5||''} |`))}
+ if(chk.length<16)L.push('','---',`Checklist: ${chk.length} of 16 items covered. Run the Chapter 3 checklist before sending this to your supervisor.`);
+ return L.join('\n')}
+const msg=(id,t)=>{$(id).textContent=t;setTimeout(()=>$(id).textContent='',3000)};
+const dl=(name,text,type)=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove()}catch(e){}};
+$('#myCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(outline());msg('#myMsg','Outline copied')}catch(e){msg('#myMsg','Select the text to copy')}});
+$('#myDl').addEventListener('click',()=>{dl('chapter3-outline.md',outline(),'text/markdown');msg('#myMsg','If nothing downloaded, use Copy outline instead')});
+const backup=()=>JSON.stringify({site:'chapter3-guest-lecture',saved:new Date().toISOString(),data:Object.fromEntries(K.map(k=>[k,get(k)]).filter(x=>x[1]!==null))});
+$('#bkDl').addEventListener('click',()=>{dl('my-chapter3-backup.json',backup(),'application/json');msg('#bkMsg','If nothing downloaded, use Copy backup text instead')});
+$('#bkCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(backup());msg('#bkMsg','Backup text copied; keep it somewhere safe')}catch(e){$('#bkText').value=backup();msg('#bkMsg','Copy the text from the box below')}});
+const restore=t=>{try{const o=JSON.parse(t);if(!o.data)throw 0;Object.entries(o.data).forEach(([k,v])=>{if(K.includes(k))store.set(k,v)});render();msg('#bkMsg','Restored. Your tools now show the restored work.')}catch(e){msg('#bkMsg','That does not look like a valid backup.')}};
+$('#bkRestore').addEventListener('click',()=>restore($('#bkText').value));
+$('#bkFile').addEventListener('change',e=>{const f=e.target.files[0];if(f)f.text().then(restore)});
+let armed=false;$('#bkClear').addEventListener('click',e=>{if(!armed){armed=true;e.target.textContent='Click again to confirm';setTimeout(()=>{armed=false;e.target.textContent='Clear all my work'},4000);return}K.forEach(k=>{try{localStorage.removeItem(k)}catch(x){}});armed=false;e.target.textContent='Clear all my work';render();msg('#bkMsg','All saved work cleared from this browser.')});
+render();}
+/* workflow */
+if($('#chmap')){
+const bs=[...document.querySelectorAll('.chb')];let six=store.get('c3-wf','5')==='6';
+const radios=[...document.querySelectorAll('input[name=wfn]')];radios.forEach(r=>r.checked=(r.value==='6')===six);
+const show=r=>{bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===r));const t=document.querySelector(`template[data-r="${r}"]`);$('#chd').innerHTML=t?t.innerHTML:''};
+const num=()=>{let n=1;bs.forEach(b=>{const hide=b.dataset.six&&!six;b.hidden=!!hide;if(!hide){b.querySelector('.chn').textContent='Chapter '+n;n++}});document.querySelectorAll('.chkc[data-r="design"]').forEach(c=>c.hidden=!six);const cur=bs.find(b=>b.getAttribute('aria-pressed')==='true');if(!cur||cur.hidden)show('method')};
+bs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.r)));
+radios.forEach(r=>r.addEventListener('change',()=>{six=r.value==='6';store.set('c3-wf',r.value);num()}));
+show('method');num();
+/* chapter checklists */
+let C=store.get('c3-chch',{});
+const upd=()=>{document.querySelectorAll('.chkn').forEach(s=>{const r=s.dataset.r;const tot=document.querySelectorAll(`.chkc[data-r="${r}"] input`).length;s.textContent=`${(C[r]||[]).length} of ${tot}`});store.set('c3-chch',C)};
+document.querySelectorAll('#chkWrap input').forEach(i=>{i.checked=(C[i.dataset.r]||[]).includes(+i.dataset.i);i.addEventListener('change',()=>{const r=i.dataset.r,n=+i.dataset.i;C[r]=C[r]||[];C[r]=i.checked?[...new Set([...C[r],n])]:C[r].filter(x=>x!==n);upd()})});upd();}
+/* golden thread */
+if($('#gtTbl')){
+const F=[['rq','Research question'],['ro','Objective'],['ph','Chapter 3 phase'],['me','Method and metric'],['r4','Result location (Ch 4)'],['a5','Answered in (Ch 5)']];
+const sample=[{rq:'RQ1: Which features distinguish phishing URLs?',ro:'RO1: To identify discriminative features',ph:'Phase 1: Preliminary study',me:'SLR; feature analysis',r4:'Table 4.2',a5:'Section 5.2'},{rq:'RQ2: How can a hybrid model improve detection?',ro:'RO2: To develop a CNN-LSTM model',ph:'Phase 3: Model development',me:'CNN-LSTM; F1, MCC',r4:'Tables 4.5–4.7',a5:'Section 5.3'},{rq:'RQ3: Does it outperform existing approaches?',ro:'RO3: To evaluate against baselines',ph:'Phase 4: Evaluation',me:'Wilcoxon test vs 4 baselines',r4:'',a5:''}];
+let R=store.get('c3-gt',null)||JSON.parse(JSON.stringify(sample));
+const draw=()=>{$('#gtTbl').innerHTML=`<thead><tr>${F.map(f=>`<th>${f[1]}</th>`).join('')}<th></th></tr></thead><tbody>${R.map((r,i)=>`<tr>${F.map(([k,l])=>`<td data-l="${l}"><input data-i="${i}" data-k="${k}" value="${esc(r[k]||'')}" aria-label="${l}, row ${i+1}"${(r[k]||'').trim()?'':' class="empty"'}></td>`).join('')}<td><button class="rm" data-rm="${i}" aria-label="Remove row ${i+1}">×</button></td></tr>`).join('')}</tbody>`;pct()};
+const pct=()=>{const tot=R.length*F.length,f=R.reduce((a,r)=>a+F.filter(([k])=>(r[k]||'').trim()).length,0);const p=tot?Math.round(f/tot*100):0;$('#gtBar').style.width=p+'%';$('#gtPct').textContent=tot?`${p}% aligned · ${tot-f} empty cell(s)`:'Add a research question to start.';store.set('c3-gt',R)};
+$('#gtTbl').addEventListener('input',e=>{const t=e.target;if(t.dataset.k){R[+t.dataset.i][t.dataset.k]=t.value;t.classList.toggle('empty',!t.value.trim());pct()}});
+$('#gtTbl').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(b){R.splice(+b.dataset.rm,1);draw()}});
+$('#gtAdd').addEventListener('click',()=>{R.push({rq:`RQ${R.length+1}: `});draw()});
+$('#gtReset').addEventListener('click',()=>{R=JSON.parse(JSON.stringify(sample));draw()});
+const m=(t)=>{$('#gtMsg').textContent=t;setTimeout(()=>$('#gtMsg').textContent='',3000)};
+$('#gtImport').addEventListener('click',()=>{const fw=store.get('c3-fw',null);if(!fw||!fw.length){m('Nothing saved in the framework builder yet');return}R=fw.map((r,i)=>({rq:(R[i]&&R[i].rq)||`RQ${i+1}: `,ro:r.o||'',ph:r.p||'',me:(r.m||'').replace(/\n/g,' '),r4:(R[i]&&R[i].r4)||'',a5:(R[i]&&R[i].a5)||''}));draw();m(`Imported ${fw.length} objective(s)`)});
+$('#gtCopy').addEventListener('click',async()=>{const t=[F.map(f=>f[1]).join('\t'),...R.map(r=>F.map(([k])=>r[k]||'').join('\t'))].join('\n');try{await navigator.clipboard.writeText(t);m('Copied; paste into Word or Excel')}catch(e){m('Copy not allowed here')}});
+draw();}
+/* timeline planner */
+if($('#tlOut')){
+const ST=[['Draft Chapter 1',0,.08,0],['Write Chapter 2',.05,.25,0],['Chapter 3, proposal version',.2,.3,1],['Proposal defence',.3,.32,0],['Carry out the research',.32,.72,0],['Write the results chapter',.55,.78,0],['Chapter 3, final version',.75,.8,1],['Write the conclusion',.78,.85,0],['Rewrite Chapter 1 and abstract',.85,.9,0],['Supervisor review and revisions',.88,.98,0],['Submit',1,1,0]];
+const ST_P=ST.map(s=>s[0]==='Carry out the research'?[s[0],.32,.75,0]:s).concat([['Publish at least one paper',.5,.85,0]]);
+let v=store.get('c3-tl',{});const fmt=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+if(!v.s){const t=new Date();v.s=iso(t);const e=new Date(t);e.setMonth(e.getMonth()+18);v.e=iso(e);v.l='m'}
+$('#tlS').value=v.s;$('#tlE').value=v.e;$('#tlL').value=v.l;
+const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+let rows=[];
+const ren=()=>{v={s:$('#tlS').value,e:$('#tlE').value,l:$('#tlL').value};store.set('c3-tl',v);$('#tlErr').textContent='';
+ if(!v.s||!v.e){$('#tlErr').textContent='Enter both dates.';$('#tlOut').innerHTML='';return}
+ const a=parse(v.s),b=parse(v.e),span=b-a;if(span<=0){$('#tlErr').textContent='The submission date must be after the start date.';$('#tlOut').innerHTML='';return}
+ const L=(v.l==='p'?ST_P:ST).slice().sort((x,y)=>x[1]-y[1]);const at=f=>new Date(a.getTime()+span*f);
+ rows=L.map(([t,s,e,m3])=>[t,at(s),at(e),m3,s,e]);
+ const months=Math.round(span/2629800000);
+ $('#tlOut').innerHTML=`<p class="small">${months} month(s) in total.${months<12&&v.l==='p'?' This is very short for a PhD; check with your supervisor.':''}</p>`+rows.map(([t,s,e,m3,fs,fe])=>`<div class="tlrow${m3?' m3':''}"><b>${t}</b><div class="tlbar"><i style="left:${fs*100}%;width:${Math.max(0.8,(fe-fs)*100)}%"></i></div><span class="d">${fs===fe?fmt(e):`${fmt(s)} – ${fmt(e)}`}</span></div>`).join('')};
+['tlS','tlE','tlL'].forEach(id=>$('#'+id).addEventListener('change',ren));
+$('#tlCopy').addEventListener('click',async()=>{const t=['Step\tStart\tEnd',...rows.map(([n,s,e])=>`${n}\t${fmt(s)}\t${fmt(e)}`)].join('\n');try{await navigator.clipboard.writeText(t);$('#tlMsg').textContent='Copied'}catch(e){$('#tlMsg').textContent='Copy not allowed here'}setTimeout(()=>$('#tlMsg').textContent='',2500)});
+ren();}
+
+/* slide viewer */
+if($('#deck')){const dk=$('#deck'),N=+dk.dataset.n,src=dk.dataset.src,T=JSON.parse(dk.dataset.titles),img=$('#dImg'),th=[...dk.querySelectorAll('.dthumb')],sec=$('#dSec'),secs=[...sec.options].map(o=>+o.value);
+const pad=i=>String(i+1).padStart(2,'0');let cur=0;
+const go=(i,push=true)=>{i=Math.max(0,Math.min(N-1,i));cur=i;img.src=src+'slide-'+pad(i)+'.webp';img.alt='Slide '+(i+1)+': '+T[i];$('#dCount').textContent=(i+1)+' / '+N;$('#dTitle').textContent=T[i];$('#dPrev').disabled=i===0;$('#dNext').disabled=i===N-1;
+th.forEach((b,k)=>b.setAttribute('aria-current',k===i));const b=th[i];if(b){const w=$('#dThumbs');w.scrollTo({left:b.offsetLeft-w.clientWidth/2+b.clientWidth/2,behavior:'smooth'})}
+let s=0;secs.forEach((v,k)=>{if(i>=v)s=k});sec.selectedIndex=s;
+if(push)try{history.replaceState(null,'','#slide-'+(i+1))}catch(e){}
+[i-1,i+1].forEach(j=>{if(j>=0&&j<N){const p=new Image();p.src=src+'slide-'+pad(j)+'.webp'}})};
+$('#dPrev').onclick=()=>go(cur-1);$('#dNext').onclick=()=>go(cur+1);
+th.forEach(b=>b.onclick=()=>go(+b.dataset.i));sec.onchange=()=>go(+sec.value);
+document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;const r=dk.getBoundingClientRect();if(!document.fullscreenElement&&(r.bottom<0||r.top>innerHeight))return;
+if(e.key==='ArrowRight'||e.key==='PageDown'||(e.key===' '&&document.fullscreenElement)){e.preventDefault();go(cur+1)}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1)}else if(e.key==='Home'){go(0)}else if(e.key==='End'){go(N-1)}});
+let x0=null;const st=dk.querySelector('.dstage');st.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});st.addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40)go(cur+(d<0?1:-1));x0=null});
+const fb=$('#dFull');if(!dk.requestFullscreen)fb.hidden=true;else{fb.onclick=()=>{document.fullscreenElement?document.exitFullscreen():dk.requestFullscreen().catch(()=>{})};document.addEventListener('fullscreenchange',()=>{fb.textContent=document.fullscreenElement?'Exit full screen':'Full screen'})}
+const m=location.hash.match(/^#slide-(\d+)$/);go(m?+m[1]-1:0,false);if(m)dk.scrollIntoView()}
 }
