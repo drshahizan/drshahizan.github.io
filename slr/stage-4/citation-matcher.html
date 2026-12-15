@@ -1,0 +1,182 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Check that every in-text citation appears in the reference list and every reference is cited, for author–year and numbered styles."><meta name="theme-color" content="#7a1730"><title>Citation ↔ Reference List Matcher | UTM SLR</title><link rel="canonical" href="https://drshahizan.github.io/slr/stage-4/citation-matcher.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Systematic Literature Review · UTM"><meta property="og:title" content="Citation ↔ Reference List Matcher"><meta property="og:description" content="Check that every in-text citation appears in the reference list and every reference is cited, for author–year and numbered styles."><meta property="og:url" content="https://drshahizan.github.io/slr/stage-4/citation-matcher.html"><meta property="og:image" content="https://drshahizan.github.io/slr/images/og/og-stage-4.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Franklin:wght@600;700&display=swap" rel="stylesheet"><link href="../assets/styles.css" rel="stylesheet"><link href="../assets/writing-toolkit.css" rel="stylesheet"><link rel="stylesheet" href="../assets/footer.css"></head><body><a class="skip-link" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="../index.html"><span class="brand-mark">SLR</span><span><strong>Systematic Literature Review</strong><small>From Literature Discovery to Publication</small></span></a><button aria-expanded="false" aria-label="Open navigation" class="menu-button" id="menuButton">☰</button><nav id="mainNav"><a class="nav-link" href="../index.html">Home</a><a class="nav-link" href="../programme/index.html">Programme</a><a class="nav-link" href="../stages/stage-1.html">Stage 1</a><a class="nav-link" href="../stages/stage-2.html">Stage 2</a><a class="nav-link" href="../stages/stage-3.html">Stage 3</a><a class="nav-link active" href="../stages/stage-4.html">Stage 4</a><a class="nav-link" href="../workspace/index.html">SLR Workspace</a><a class="nav-link" href="../tools.html">Research Tools</a><a class="nav-link" href="../resources/index.html">Resources</a><a class="nav-link" href="../site-index.html">Site Index</a></nav></header><main id="main" class="wt"><nav class="wt-crumb" aria-label="Breadcrumb"><a href="../stages/stage-4.html">Stage 4</a> / <a href="step-03-references.html">Step 3 · References</a> / Citation ↔ Reference List Matcher</nav><div class="wt-hero"><p class="eyebrow">STAGE 4 · REFINE · TOOL</p><h1>Citation ↔ Reference List Matcher</h1><p>Does every citation in your text appear in the reference list, and is every reference actually cited? Paste both and see each mismatch in seconds.</p></div>
+<div class="wt-note">Works with <b>author–year</b> styles (APA, Harvard) and <b>numbered</b> styles (IEEE, Vancouver). Everything runs in this browser; nothing is sent or stored. Use it together with the <a href="reference-checker.html">Reference Checker</a>, which checks that each DOI exists and is not retracted.</div>
+
+<section class="wt-sec"><h2>1. Paste your manuscript and reference list</h2><div class="wt-card"><div class="wt-form">
+<div class="wide"><label for="cmText">Manuscript text <span class="cm-hint">(Introduction to Conclusion; tables too if they cite studies)</span><textarea id="cmText" rows="9" placeholder="Earlier reviews focused on AI tutors in general (Ahmad &amp; Lim, 2021; Wang et al., 2020). Chen (2022) reported …"></textarea></label></div>
+<div class="wide"><label for="cmRefs">Reference list <span class="cm-hint">(one reference per line, or separated by a blank line)</span><textarea id="cmRefs" rows="9" placeholder="Ahmad, N., &amp; Lim, K. (2021). Title … Journal, 12(3), 45–60. https://doi.org/…"></textarea></label></div>
+<div><label for="cmStyle">Citation style<select id="cmStyle"><option value="auto">Detect automatically</option><option value="ay">Author–year (APA, Harvard)</option><option value="num">Numbered [1], [2–4]</option></select></label></div>
+</div>
+<div class="wt-tools"><button type="button" class="button primary" id="cmRun">Match citations</button><button type="button" class="button secondary" id="cmDemo">Load practice example</button><button type="button" class="button ghost" id="cmCsv" disabled>Download results (CSV)</button><button type="button" class="button ghost" id="cmClear">Clear</button></div>
+</div></section>
+
+<section class="wt-sec" id="cmOut" hidden><h2>2. Results</h2>
+<div class="cm-tiles" id="cmTiles"></div>
+<div id="cmLists"></div>
+</section>
+
+<section class="wt-sec"><h2>What the results mean</h2><div class="wt-card"><div class="wt-tw"><table class="wt-table"><thead><tr><th>Result</th><th>Meaning</th><th>What to do</th></tr></thead><tbody>
+<tr><td><span class="wt-status st-bad">Not in reference list</span></td><td>The text cites a work that the list does not contain.</td><td>Add the reference, or correct the author or year in the text. If you cannot find the source, remove the citation.</td></tr>
+<tr><td><span class="wt-status st-warn">Check year</span></td><td>The author is in the list, but with a different year.</td><td>One of the two years is wrong. Check the original source.</td></tr>
+<tr><td><span class="wt-status st-warn">Never cited</span></td><td>A reference appears in the list but not in the text.</td><td>Cite it where it is used, or delete it. Included studies listed only in a table still count as cited if the table is pasted in.</td></tr>
+<tr><td><span class="wt-status st-warn">Needs a / b</span></td><td>Two references share the same first author and year.</td><td>Add 2021a and 2021b (APA, Harvard) and use the same letters in the text.</td></tr>
+<tr><td><span class="wt-status st-info">Order</span></td><td>Numbered styles only: references are not numbered in order of first citation.</td><td>IEEE and Vancouver number references in the order they are first cited. Let your reference manager renumber them.</td></tr>
+</tbody></table></div>
+<p class="cm-hint" style="margin-top:12px"><b>Limits.</b> Matching uses the first author’s surname and the year, so it cannot tell whether the reference is the right paper or supports your sentence. Unusual formats (group authors with abbreviations, names without capitals, citations inside footnotes) may be missed: treat the results as a checklist, not a verdict. A reference manager (Zotero, EndNote, Mendeley) prevents most of these errors in the first place.</p></div></section>
+
+<section class="wt-sec"><h2>Related</h2><div class="wt-card"><ul class="wt-why" style="margin:0">
+<li><a href="reference-checker.html">Reference Checker</a> — DOIs, titles and retractions via Crossref and DataCite</li>
+<li><a href="step-03-references.html">Stage 4 Step 3 · References and citation integrity</a> · <a href="../writing/w07-references.html">W7 · References and citation integrity</a></li>
+<li><a href="../stage-1/tools/zotero.html#retractions">Zotero retraction alerts</a></li>
+</ul></div></section>
+<style>.cm-hint{font-weight:400;color:#5d6268;font-size:.86rem}.cm-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}.cm-tile{padding:14px 16px;border:1px solid #e6e1e2;border-radius:14px;background:#fff}.cm-tile b{display:block;font-size:1.6rem;line-height:1.1;color:#1e2430}.cm-tile span{font-size:.84rem;color:#5d6268}.cm-tile.bad b{color:#9c1c1c}.cm-tile.warn b{color:#7a5413}.cm-tile.ok b{color:#2f6b4c}.cm-block{margin:0 0 14px}.cm-block h3{margin:0 0 8px;font-size:1rem}.cm-ctx{color:#596171;font-size:.84rem}.cm-ctx mark{background:#fff0b8;padding:0 2px;border-radius:3px}.cm-none{padding:12px 14px;border-radius:12px;background:#eef7ef;color:#2f6b4c;font-weight:600}.wt-form select{margin-top:6px}@media print{.topbar,.site-footer,.wt-tools,.wt-note{display:none}}</style>
+</main><footer class="site-footer"><div class="footer-inner"><div class="footer-brand"><strong>SYSTEMATIC LITERATURE REVIEW</strong><p class="footer-gold">FROM LITERATURE DISCOVERY TO PUBLICATION</p><p>Faculty of Computing · Universiti Teknologi Malaysia</p></div><div class="footer-links"><a href="../index.html">Home</a><a href="../programme/index.html">Programme</a><a href="../stages/stage-1.html">Stage 1</a><a href="../stages/stage-2.html">Stage 2</a><a href="../stages/stage-3.html">Stage 3</a><a href="../stages/stage-4.html">Stage 4</a><a href="../workspace/index.html">SLR Workspace</a><a href="../resources/index.html">Resources</a><a href="../programme/stage-3-4-agenda.html">Stage 3 &amp; 4 Schedule</a></div></div><div class="footer-rule"></div><div class="footer-bottom"><span>© 2026 Dr MSO · Universiti Teknologi Malaysia. All rights reserved.</span><a class="visitor-badge" href="https://visitorbadge.io/status?path=https%3A%2F%2Fgithub.com%2Fdrshahizan" rel="noopener noreferrer" target="_blank"><img alt="Visitor count" src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fgithub.com%2Fdrshahizan&amp;labelColor=%23697689&amp;countColor=%23555555&amp;style=plastic"/></a></div></footer><script src="../assets/writing-toolkit.js"></script><script>
+(()=>{'use strict';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const PARTICLES=new Set(['van','von','de','der','den','da','del','della','di','du','la','le','al','el','bin','binti','ibn','dos','das','ter','ten']);
+const STOP=new Set(['In','The','From','Since','During','Table','Figure','Fig','Year','Between','Until','After','Before','Section','Appendix','Step','Stage','RQ','And','Of','See','For','By','On','At','As','Also','Published','Accessed','Retrieved','Version','Vol','No']);
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[’']/g,'').replace(/[^a-z\-]/g,'');
+const YEAR='(?:19|20)\\d{2}[a-z]?|n\\.d\\.|in press|forthcoming';
+const yearNorm=y=>y.toLowerCase().replace(/\s+/g,' ');
+function firstSurname(namePart){
+  const words=namePart.replace(/^(?:e\.g\.,?|i\.e\.,?|see also|see|cf\.|for example,?|for a review,? see)\s+/i,'').split(/[\s,]+/).filter(Boolean);
+  for(const w of words){const n=norm(w);if(!n||PARTICLES.has(n))continue;if(/^[A-ZÀ-ɏ]/.test(w))return n}
+  return words.length?norm(words[0]):'';
+}
+function ctx(text,i,len){const a=Math.max(0,i-60),b=Math.min(text.length,i+len+60);return (a>0?'…':'')+esc(text.slice(a,i))+'<mark>'+esc(text.slice(i,i+len))+'</mark>'+esc(text.slice(i+len,b))+(b<text.length?'…':'')}
+
+/* ---------- author–year ---------- */
+function parseAYText(text){
+  const out=[];
+  // parenthetical (… 2020 …)
+  const reParen=/\(([^()]*?(?:19|20)\d{2}[a-z]?[^()]*?|[^()]*?n\.d\.[^()]*?|[^()]*?in press[^()]*?)\)/gi;
+  let m;
+  while((m=reParen.exec(text))){
+    const inner=m[1];
+    // skip pure year "(2020)" → handled by narrative
+    if(/^\s*(?:(?:19|20)\d{2}[a-z]?|n\.d\.|in press)(?:\s*,\s*(?:(?:19|20)\d{2}[a-z]?|n\.d\.))*(?:,\s*pp?\.\s*[\d–-]+)?\s*$/i.test(inner))continue;
+    for(const seg of inner.split(';')){
+      const sm=seg.match(new RegExp('^(.*?[A-Za-z\\u00C0-\\u024F].*?)[,\\s]+((?:'+YEAR+')(?:\\s*,\\s*(?:'+YEAR+'))*)','i'));
+      if(!sm)continue;
+      const name=sm[1].replace(/\s+(?:et al\.?|and|&).*$/i,'').trim();
+      const sur=firstSurname(name);if(!sur||sur.length<2)continue;
+      const raw=name.split(/[\s,]+/).find(w=>/^[A-ZÀ-ɏ]/.test(w))||name;
+      if(STOP.has(raw))continue;
+      for(const y of sm[2].split(/\s*,\s*/))out.push({sur,year:yearNorm(y),label:sm[1].trim()+', '+y,pos:m.index,len:m[0].length});
+    }
+  }
+  // narrative Name (2020) / Name et al. (2020) / Name and Name (2020a, 2021)
+  const reNar=new RegExp("((?:(?:van|von|de|der|den|da|del|di|du|la|le|al|el)\\s)*[A-Z\\u00C0-\\u024F][\\p{L}’'\\-]+)(?:\\s(?:et al\\.?|and|&)(?:\\s(?:(?:van|von|de|der|da|del|di)\\s)*[A-Z\\u00C0-\\u024F][\\p{L}’'\\-]+)?)?(?:’s|'s)?\\s\\(((?:"+YEAR+")(?:\\s*,\\s*(?:"+YEAR+"))*)(?:,\\s*pp?\\.\\s*[\\d–-]+)?\\)",'gu');
+  while((m=reNar.exec(text))){
+    const first=m[1].split(/\s/).pop();
+    if(STOP.has(first))continue;
+    const sur=firstSurname(m[1]);
+    for(const y of m[2].split(/\s*,\s*/))out.push({sur,year:yearNorm(y),label:m[0].replace(/\s+/g,' '),pos:m.index,len:m[0].length});
+  }
+  return out;
+}
+function splitRefs(raw){
+  const t=raw.replace(/\r/g,'').trim();if(!t)return[];
+  const parts=/\n\s*\n/.test(t)?t.split(/\n\s*\n/):t.split('\n');
+  return parts.map(s=>s.replace(/\s*\n\s*/g,' ').trim()).filter(s=>s.length>3);
+}
+function parseAYRefs(list){
+  return list.map((line,i)=>{
+    const ym=line.match(new RegExp('\\(?\\s*('+YEAR+')\\s*[\\),.]','i'))||line.match(new RegExp('\\b('+YEAR+')\\b','i'));
+    const before=ym?line.slice(0,ym.index):line;
+    const firstAuthor=before.split(/,|\.\s|\(/)[0];
+    return {i:i+1,line,sur:firstSurname(firstAuthor||before),year:ym?yearNorm(ym[1]):''};
+  });
+}
+function runAY(text,refsRaw){
+  const cites=parseAYText(text);const refs=parseAYRefs(splitRefs(refsRaw));
+  const key=(s,y)=>s+'|'+y;
+  const refKeys=new Map();refs.forEach(r=>{const k=key(r.sur,r.year);if(!refKeys.has(k))refKeys.set(k,[]);refKeys.get(k).push(r)});
+  const citedKeys=new Map();cites.forEach(c=>{const k=key(c.sur,c.year);if(!citedKeys.has(k))citedKeys.set(k,[]);citedKeys.get(k).push(c)});
+  // tolerate missing suffix: cited "2021" matches "2021a" only if unique
+  const missing=[],yearWrong=[],matched=new Set();
+  for(const [k,cs] of citedKeys){
+    if(refKeys.has(k)){matched.add(k);continue}
+    const [sur,year]=k.split('|');const base=year.replace(/[a-z]$/,'');
+    if(base!==year&&refKeys.has(sur+'|'+base)){matched.add(sur+'|'+base);continue}
+    const suff=[...refKeys.keys()].filter(x=>x.startsWith(sur+'|')&&x.split('|')[1].replace(/[a-z]$/,'')===base&&x.split('|')[1]!==base);
+    if(base===year&&suff.length===1){matched.add(suff[0]);continue}
+    const same=[...refKeys.values()].flat().filter(r=>r.sur===sur);
+    if(same.length)yearWrong.push({c:cs[0],n:cs.length,alt:same.map(r=>r.year).join(', ')});else missing.push({c:cs[0],n:cs.length});
+  }
+  const uncited=refs.filter(r=>!matched.has(key(r.sur,r.year))&&!yearWrong.some(y=>y.c.sur===r.sur));
+  const dupes=[...refKeys.entries()].filter(([k,v])=>v.length>1&&!/[a-z]$/.test(k.split('|')[1]));
+  const noYear=refs.filter(r=>!r.year);
+  return {mode:'Author–year',nCites:cites.length,nUnique:citedKeys.size,nRefs:refs.length,matched:matched.size,missing,yearWrong,uncited,dupes,noYear,order:null,text};
+}
+
+/* ---------- numbered ---------- */
+function expand(s){const out=[];for(const p of s.split(/\s*,\s*/)){const r=p.split(/\s*[–\-—]\s*/).map(Number);if(r.length===2&&r[1]>=r[0]&&r[1]-r[0]<200){for(let k=r[0];k<=r[1];k++)out.push(k)}else if(!isNaN(r[0]))out.push(r[0])}return out}
+function runNum(text,refsRaw){
+  const re=/\[(\d+(?:\s*[–\-—,]\s*\d+)*)\]/g;let m;const first=new Map();const cites=[];
+  while((m=re.exec(text))){for(const n of expand(m[1])){cites.push({n,pos:m.index,len:m[0].length});if(!first.has(n))first.set(n,{pos:m.index,len:m[0].length})}}
+  const list=splitRefs(refsRaw).map((line,i)=>{const nm=line.match(/^\s*\[?(\d+)[\].)]\s*/);return {n:nm?+nm[1]:i+1,line:nm?line.slice(nm[0].length):line}});
+  const refNums=new Set(list.map(r=>r.n));
+  const missing=[...first.keys()].filter(n=>!refNums.has(n)).map(n=>({n,ctx:first.get(n)}));
+  const uncited=list.filter(r=>!first.has(r.n));
+  const seq=[...first.keys()];const order=[];let mx=0;
+  seq.forEach(n=>{if(n>mx+1&&first.has(mx+1))order.push({n,expect:mx+1});mx=Math.max(mx,n)});
+  const dupNums=list.map(r=>r.n).filter((n,i,a)=>a.indexOf(n)!==i);
+  return {mode:'Numbered',nCites:cites.length,nUnique:first.size,nRefs:list.length,matched:[...first.keys()].filter(n=>refNums.has(n)).length,missing,uncited,order:order.slice(0,15),dupNums,text,list};
+}
+
+/* ---------- render ---------- */
+let last=null;
+function tile(v,l,c){return `<div class="cm-tile ${c||''}"><b>${v}</b><span>${l}</span></div>`}
+function block(title,rows,head,empty){
+  if(!rows.length)return `<div class="cm-block"><h3>${title}</h3><div class="cm-none">✓ ${empty}</div></div>`;
+  return `<div class="cm-block"><h3>${title} (${rows.length})</h3><div class="wt-tw"><table class="wt-table"><thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div></div>`;
+}
+function render(r){
+  const out=$('#cmOut');out.hidden=false;
+  const probs=r.missing.length+(r.yearWrong?r.yearWrong.length:0);
+  $('#cmTiles').innerHTML=tile(r.mode,'style detected','')+tile(r.nUnique,'works cited in text','')+tile(r.nRefs,'references in list','')+tile(probs,'cited but not in list',probs?'bad':'ok')+tile(r.uncited.length,'never cited',r.uncited.length?'warn':'ok');
+  let h='';
+  if(r.mode==='Author–year'){
+    h+=block('Cited in the text but not in the reference list',r.missing.map(x=>`<tr><td><span class="wt-status st-bad">Not in reference list</span></td><td><b>${esc(x.c.label)}</b>${x.n>1?` <span class="cm-ctx">(cited ${x.n}×)</span>`:''}</td><td class="cm-ctx">${ctx(r.text,x.c.pos,x.c.len)}</td></tr>`),['Status','Citation','Where'],'Every citation has a matching author and year in the list.');
+    if(r.yearWrong.length)h+=block('Author found, but the year differs',r.yearWrong.map(x=>`<tr><td><span class="wt-status st-warn">Check year</span></td><td><b>${esc(x.c.label)}</b><br><span class="cm-ctx">List has: ${esc(x.alt)}</span></td><td class="cm-ctx">${ctx(r.text,x.c.pos,x.c.len)}</td></tr>`),['Status','Citation','Where'],'');
+    h+=block('In the reference list but never cited',r.uncited.map(x=>`<tr><td><span class="wt-status st-warn">Never cited</span></td><td>${x.i}</td><td>${esc(x.line)}</td></tr>`),['Status','#','Reference'],'Every reference is cited at least once.');
+    if(r.dupes.length)h+=block('Same first author and year',r.dupes.map(([k,v])=>`<tr><td><span class="wt-status st-warn">Needs a / b</span></td><td>${v.map(x=>esc(x.line)).join('<br><br>')}</td></tr>`),['Status','References'],'');
+    if(r.noYear.length)h+=block('No year recognised',r.noYear.map(x=>`<tr><td><span class="wt-status st-info">Check format</span></td><td>${x.i}</td><td>${esc(x.line)}</td></tr>`),['Status','#','Reference'],'');
+  }else{
+    h+=block('Cited in the text but missing from the list',r.missing.map(x=>`<tr><td><span class="wt-status st-bad">Not in reference list</span></td><td><b>[${x.n}]</b></td><td class="cm-ctx">${ctx(r.text,x.ctx.pos,x.ctx.len)}</td></tr>`),['Status','Number','Where'],'Every cited number exists in the list.');
+    h+=block('In the reference list but never cited',r.uncited.map(x=>`<tr><td><span class="wt-status st-warn">Never cited</span></td><td>[${x.n}]</td><td>${esc(x.line)}</td></tr>`),['Status','Number','Reference'],'Every reference is cited at least once.');
+    h+=block('Order of first citation',r.order.map(x=>`<tr><td><span class="wt-status st-info">Order</span></td><td>[${x.n}] is cited before [${x.expect}]</td></tr>`),['Status','Detail'],'References are first cited in numerical order.');
+    if(r.dupNums.length)h+=block('Duplicate numbers in the list',[...new Set(r.dupNums)].map(n=>`<tr><td><span class="wt-status st-bad">Duplicate</span></td><td>[${n}] appears more than once</td></tr>`),['Status','Detail'],'');
+  }
+  $('#cmLists').innerHTML=h;$('#cmCsv').disabled=false;last=r;
+  out.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function run(){
+  const text=$('#cmText').value,refs=$('#cmRefs').value;
+  if(!text.trim()||!refs.trim()){alert0('Paste both the manuscript text and the reference list.');return}
+  let mode=$('#cmStyle').value;
+  if(mode==='auto'){const nNum=(text.match(/\[\d+(?:\s*[–\-—,]\s*\d+)*\]/g)||[]).length;const nAY=parseAYText(text).length;mode=nNum>nAY?'num':'ay'}
+  render(mode==='num'?runNum(text,refs):runAY(text,refs));
+}
+function alert0(msg){const o=$('#cmOut');o.hidden=false;$('#cmTiles').innerHTML='';$('#cmLists').innerHTML=`<div class="wt-ext">${esc(msg)}</div>`}
+function csv(){
+  if(!last)return;const q=s=>'"'+String(s).replace(/"/g,'""')+'"';const rows=[['Status','Item','Detail']];
+  if(last.mode==='Author–year'){last.missing.forEach(x=>rows.push(['Not in reference list',x.c.label,'']));last.yearWrong.forEach(x=>rows.push(['Check year',x.c.label,'List has '+x.alt]));last.uncited.forEach(x=>rows.push(['Never cited','#'+x.i,x.line]));last.dupes.forEach(([k,v])=>rows.push(['Needs a / b',k,v.map(x=>x.line).join(' || ')]))}
+  else{last.missing.forEach(x=>rows.push(['Not in reference list','['+x.n+']','']));last.uncited.forEach(x=>rows.push(['Never cited','['+x.n+']',x.line]));last.order.forEach(x=>rows.push(['Order','['+x.n+']','cited before ['+x.expect+']']))}
+  const blob=new Blob(['﻿'+rows.map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='citation-matcher-results.csv';document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},300);
+}
+const DEMO_T=`Earlier reviews examined AI tutors in general (Ahmad & Lim, 2021; Wang et al., 2020a) but not feedback for novice programmers. Chen (2022) showed that automated hints reduced the time needed to fix syntax errors, and Rahman and Osman (2019) reported higher exercise scores. Other studies found no difference in final examinations (Lee, 2019; Tan et al., 2022). Students still asked teaching assistants to confirm AI advice (Wang et al., 2020b; Ibrahim, 2023).`;
+const DEMO_R=`Ahmad, N., & Lim, K. (2021). AI tutors in computing education: A scoping review. Journal of Computing Education, 12(3), 45–60.
+Chen, Y. (2022). Automated hints for syntax errors in CS1. Computer Science Education Review, 8(1), 1–18.
+Ibrahim, S. (2023). Help-seeking with chatbots in programming labs. Journal of Learning Technology, 15(2), 77–92.
+Lee, J. (2020). Final examination outcomes after AI feedback. Education and Computing, 21(4), 300–315.
+Osman, R., & Yusof, M. (2018). Peer feedback in programming courses. Journal of Computing Education, 9(2), 10–25.
+Rahman, A., & Osman, R. (2019). AI feedback and exercise performance. Computing Pedagogy, 5(1), 33–49.
+Wang, L., Zhou, P., & Kumar, R. (2020). Generative AI for code review in teaching. Journal of Learning Technology, 12(1), 5–20.
+Wang, L., Zhou, P., & Kumar, R. (2020). Students' trust in AI programming feedback. Computing Pedagogy, 6(2), 50–64.`;
+$('#cmRun').onclick=run;$('#cmCsv').onclick=csv;
+$('#cmDemo').onclick=()=>{$('#cmText').value=DEMO_T;$('#cmRefs').value=DEMO_R;$('#cmStyle').value='auto';run()};
+$('#cmClear').onclick=()=>{$('#cmText').value='';$('#cmRefs').value='';$('#cmOut').hidden=true;$('#cmCsv').disabled=true;last=null};
+})();
+</script><script src="../assets/app.js"></script></body></html>

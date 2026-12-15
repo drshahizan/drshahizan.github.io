@@ -1,0 +1,109 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Calculate percentage agreement, Cohen’s kappa and PABAK for two reviewers, with a ready sentence for the Methods."><meta name="theme-color" content="#7a1730"><title>Inter-rater Agreement Calculator (Cohen’s kappa) | UTM SLR</title><link rel="canonical" href="https://drshahizan.github.io/slr/stage-2/kappa-calculator.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Systematic Literature Review · UTM"><meta property="og:title" content="Inter-rater Agreement Calculator (Cohen’s kappa)"><meta property="og:description" content="Calculate percentage agreement, Cohen’s kappa and PABAK for two reviewers, with a ready sentence for the Methods."><meta property="og:url" content="https://drshahizan.github.io/slr/stage-2/kappa-calculator.html"><meta property="og:image" content="https://drshahizan.github.io/slr/images/og/og-stage-2.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Franklin:wght@600;700&display=swap" rel="stylesheet"><link href="../assets/styles.css" rel="stylesheet"><link href="../assets/writing-toolkit.css" rel="stylesheet"><link rel="stylesheet" href="../assets/footer.css"></head><body><a class="skip-link" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="../index.html"><span class="brand-mark">SLR</span><span><strong>Systematic Literature Review</strong><small>From Literature Discovery to Publication</small></span></a><button aria-expanded="false" aria-label="Open navigation" class="menu-button" id="menuButton">☰</button><nav id="mainNav"><a class="nav-link" href="../index.html">Home</a><a class="nav-link" href="../programme/index.html">Programme</a><a class="nav-link" href="../stages/stage-1.html">Stage 1</a><a class="nav-link active" href="../stages/stage-2.html">Stage 2</a><a class="nav-link" href="../stages/stage-3.html">Stage 3</a><a class="nav-link" href="../stages/stage-4.html">Stage 4</a><a class="nav-link" href="../workspace/index.html">SLR Workspace</a><a class="nav-link" href="../tools.html">Research Tools</a><a class="nav-link" href="../resources/index.html">Resources</a><a class="nav-link" href="../site-index.html">Site Index</a></nav></header><main id="main" class="wt"><nav class="wt-crumb" aria-label="Breadcrumb"><a href="../stages/stage-2.html">Stage 2</a> / <a href="step-03-screening.html">Step 3 · Screening</a> / Inter-rater Agreement Calculator</nav><div class="wt-hero"><p class="eyebrow">STAGE 2 · SCREEN AND APPRAISE · TOOL</p><h1>Inter-rater Agreement Calculator (Cohen’s κ)</h1><p>When two reviewers screen or appraise studies independently, reviewers and editors expect you to report how well they agreed. Enter the decisions and get percentage agreement, Cohen’s kappa and a sentence for your Methods.</p></div>
+<div class="wt-note">Use it for title and abstract screening, full-text screening or quality appraisal, as long as <b>two reviewers judged the same records independently</b>. Calculations run in this browser; nothing is sent or stored.</div>
+
+<section class="wt-sec"><h2>1. Enter the decisions</h2><div class="wt-card">
+<div class="kc-tabs" role="tablist"><button type="button" role="tab" class="kc-tab on" data-tab="grid" aria-selected="true">Enter counts</button><button type="button" role="tab" class="kc-tab" data-tab="paste" aria-selected="false">Paste two columns from Excel</button></div>
+
+<div class="kc-pane" id="kcGrid">
+<div class="wt-form"><div><label for="kcCats">Decision categories<select id="kcCats"><option value="2">Include / Exclude</option><option value="3">Include / Maybe / Exclude</option></select></label></div></div>
+<div class="wt-tw" style="margin-top:14px"><table class="wt-table kc-matrix" id="kcMatrix"></table></div>
+<p class="kc-hint">Rows are Reviewer A, columns are Reviewer B. The shaded diagonal cells are agreements.</p>
+</div>
+
+<div class="kc-pane" id="kcPaste" hidden>
+<label for="kcData" class="kc-lab">Paste two columns: Reviewer A and Reviewer B, one record per row</label>
+<textarea id="kcData" rows="8" placeholder="Include	Include&#10;Exclude	Exclude&#10;Include	Exclude&#10;…"></textarea>
+<p class="kc-hint">Copy the two decision columns straight from Excel or Google Sheets (tab-separated), or use a comma between them. A header row is ignored. Labels are matched without regard to capitals, so “include”, “Include” and “INCLUDE” are the same.</p>
+</div>
+
+<div class="wt-form" style="margin-top:12px"><div><label for="kcStage">Stage being checked<select id="kcStage"><option value="titles and abstracts">Title and abstract screening</option><option value="full texts">Full-text screening</option><option value="quality appraisal judgements">Quality appraisal</option></select></label></div><div><label for="kcResolve">How were disagreements resolved?<select id="kcResolve"><option value="by discussion">By discussion</option><option value="by a third reviewer">By a third reviewer</option><option value="by discussion, with a third reviewer when needed">Discussion, then a third reviewer</option></select></label></div></div>
+<div class="wt-tools"><button type="button" class="button primary" id="kcRun">Calculate agreement</button><button type="button" class="button secondary" id="kcDemo">Load practice example</button><button type="button" class="button ghost" id="kcClear">Clear</button></div>
+</div></section>
+
+<section class="wt-sec" id="kcOut" hidden><h2>2. Results</h2>
+<div class="kc-tiles" id="kcTiles"></div>
+<div class="wt-card" id="kcExplain"></div>
+<div class="wt-card" style="margin-top:12px"><b>Sentence for your Methods</b><p id="kcSentence" class="kc-sentence"></p><button type="button" class="wt-copy" data-copy-target="#kcSentence">Copy sentence</button></div>
+<div id="kcDis"></div>
+</section>
+
+<section class="wt-sec"><h2>How to read kappa</h2><div class="wt-card"><div class="wt-tw"><table class="wt-table"><thead><tr><th>κ</th><th>Landis and Koch (1977) label</th></tr></thead><tbody>
+<tr><td>below 0</td><td>Poor (less than chance)</td></tr><tr><td>0.00–0.20</td><td>Slight</td></tr><tr><td>0.21–0.40</td><td>Fair</td></tr><tr><td>0.41–0.60</td><td>Moderate</td></tr><tr><td>0.61–0.80</td><td>Substantial</td></tr><tr><td>0.81–1.00</td><td>Almost perfect</td></tr></tbody></table></div>
+<ul class="wt-why" style="margin-top:12px">
+<li><b>Report both numbers.</b> Percentage agreement is easy to read but ignores chance; kappa corrects for chance. Give both, with the number of records.</li>
+<li><b>High agreement, low kappa?</b> In screening, most records are excluded, so chance agreement is already high and kappa can look low even when reviewers rarely disagree (the “kappa paradox”). PABAK, shown in the results, helps you explain this.</li>
+<li><b>Pilot first.</b> Calculate kappa on a pilot sample (for example 50–100 records). If agreement is low, clarify the eligibility criteria before screening the rest, and say so in the Methods.</li>
+<li><b>Labels are conventions, not rules.</b> Some fields expect higher values; McHugh (2012) argues for stricter thresholds in health research. Follow your target journal’s norms.</li>
+<li>The 95% confidence interval uses the usual large-sample approximation. For very small samples, report kappa without the interval or use statistical software.</li></ul></div></section>
+
+<section class="wt-sec"><h2>Related</h2><div class="wt-card"><ul class="wt-why" style="margin:0">
+<li><a href="step-03-screening.html">Stage 2 Step 3 · Title and abstract screening</a> · <a href="step-04-full-text.html">Step 4 · Full-text screening</a> · <a href="step-06-quality.html">Step 6 · Quality appraisal</a></li>
+<li><a href="../tools/rayyan.html">Rayyan</a> and <a href="../tools/covidence.html">Covidence</a> record each reviewer’s decisions; export them to paste here.</li>
+<li><a href="../tools/asreview.html">ASReview</a> · <a href="../tools/appraisal-tools.html">Choosing a quality appraisal tool (MMAT, CASP, JBI)</a></li>
+</ul></div></section>
+<style>.kc-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.kc-tab{border:1px solid #d9cfd2;background:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer;color:#5a2a38}.kc-tab.on{background:#7a1730;border-color:#7a1730;color:#fff}.kc-hint{font-size:.86rem;color:#5d6268;margin:8px 0 0}.kc-lab{display:block;font-weight:700;font-size:.9rem;margin-bottom:6px}#kcData{width:100%;padding:12px;border:1px solid #d9cfd2;border-radius:12px;font:inherit;font-size:.92rem}.kc-matrix{min-width:420px}.kc-matrix th,.kc-matrix td{text-align:center}.kc-matrix input{width:90px;padding:8px;border:1px solid #d9cfd2;border-radius:8px;font:inherit;text-align:center}.kc-matrix td.diag{background:#eef7ef}.kc-matrix .tot{color:#5d6268;font-weight:700}.kc-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:12px}.kc-tile{padding:14px 16px;border:1px solid #e6e1e2;border-radius:14px;background:#fff}.kc-tile b{display:block;font-size:1.5rem;line-height:1.15;color:#1e2430}.kc-tile span{font-size:.84rem;color:#5d6268}.kc-tile.main{border-color:#7a1730;border-width:2px}.kc-tile.main b{color:#7a1730}.kc-sentence{margin:8px 0 10px;padding:12px 14px;background:#faf6f7;border-radius:10px;line-height:1.6}.wt-form select{margin-top:6px}</style>
+</main><footer class="site-footer"><div class="footer-inner"><div class="footer-brand"><strong>SYSTEMATIC LITERATURE REVIEW</strong><p class="footer-gold">FROM LITERATURE DISCOVERY TO PUBLICATION</p><p>Faculty of Computing · Universiti Teknologi Malaysia</p></div><div class="footer-links"><a href="../index.html">Home</a><a href="../programme/index.html">Programme</a><a href="../stages/stage-1.html">Stage 1</a><a href="../stages/stage-2.html">Stage 2</a><a href="../stages/stage-3.html">Stage 3</a><a href="../stages/stage-4.html">Stage 4</a><a href="../workspace/index.html">SLR Workspace</a><a href="../resources/index.html">Resources</a><a href="../programme/stage-3-4-agenda.html">Stage 3 &amp; 4 Schedule</a></div></div><div class="footer-rule"></div><div class="footer-bottom"><span>© 2026 Dr MSO · Universiti Teknologi Malaysia. All rights reserved.</span><a class="visitor-badge" href="https://visitorbadge.io/status?path=https%3A%2F%2Fgithub.com%2Fdrshahizan" rel="noopener noreferrer" target="_blank"><img alt="Visitor count" src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fgithub.com%2Fdrshahizan&amp;labelColor=%23697689&amp;countColor=%23555555&amp;style=plastic"/></a></div></footer><script src="../assets/writing-toolkit.js"></script><script>
+(()=>{'use strict';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const CATS={2:['Include','Exclude'],3:['Include','Maybe','Exclude']};
+let tab='grid',pasteInfo=null;
+function buildGrid(keep){
+  const k=+$('#kcCats').value,c=CATS[k];const old=keep?readGrid():null;
+  let h='<thead><tr><th>Reviewer A ↓ · Reviewer B →</th>'+c.map(x=>`<th>${x}</th>`).join('')+'<th>Total A</th></tr></thead><tbody>';
+  c.forEach((r,i)=>{h+=`<tr><th>${r}</th>`+c.map((x,j)=>`<td class="${i===j?'diag':''}"><input type="text" inputmode="numeric" data-i="${i}" data-j="${j}" aria-label="A ${r}, B ${x}" value="${old&&old.m[i]&&old.m[i][j]!=null&&old.m[i][j]!==''?old.m[i][j]:''}"></td>`).join('')+`<td class="tot" data-rt="${i}">0</td></tr>`});
+  h+='<tr><th>Total B</th>'+c.map((x,j)=>`<td class="tot" data-ct="${j}">0</td>`).join('')+'<td class="tot" data-n>0</td></tr></tbody>';
+  $('#kcMatrix').innerHTML=h;totals();
+}
+function readGrid(){const k=+$('#kcCats').value;const m=Array.from({length:k},()=>Array(k).fill(''));document.querySelectorAll('#kcMatrix input').forEach(i=>{m[+i.dataset.i][+i.dataset.j]=i.value.trim()});return {k,m,labels:CATS[k]}}
+function num(v){const n=Number(String(v).replace(/[\s,]/g,''));return v===''||!isFinite(n)||n<0||Math.floor(n)!==n?null:n}
+function totals(){const {k,m}=readGrid();let N=0;for(let i=0;i<k;i++){let r=0;for(let j=0;j<k;j++){r+=num(m[i][j])||0}const c=document.querySelector(`[data-rt="${i}"]`);if(c)c.textContent=r;N+=r}
+  for(let j=0;j<k;j++){let s=0;for(let i=0;i<k;i++)s+=num(m[i][j])||0;const c=document.querySelector(`[data-ct="${j}"]`);if(c)c.textContent=s}const n=document.querySelector('[data-n]');if(n)n.textContent=N}
+function fromPaste(){
+  const lines=$('#kcData').value.replace(/\r/g,'').split('\n').map(l=>l.trim()).filter(Boolean);
+  const rows=[];lines.forEach((l,idx)=>{const p=l.includes('\t')?l.split('\t'):l.split(/\s*[,;]\s*/);if(p.length<2)return;rows.push({a:p[0].trim(),b:p[1].trim(),line:idx+1})});
+  if(!rows.length)return null;
+  const isHead=r=>/reviewer|rater|^a$|^b$|decision/i.test(r.a)&&/reviewer|rater|^a$|^b$|decision/i.test(r.b);
+  if(isHead(rows[0]))rows.shift();
+  const key=s=>s.toLowerCase().replace(/\s+/g,' ');const order=[];const disp={};
+  rows.forEach(r=>[r.a,r.b].forEach(v=>{const kk=key(v);if(!(kk in disp)){disp[kk]=v.charAt(0).toUpperCase()+v.slice(1).toLowerCase();order.push(kk)}}));
+  const pref=['include','yes','maybe','unsure','exclude','no'];order.sort((x,y)=>{const a=pref.indexOf(x),b=pref.indexOf(y);return (a<0?99:a)-(b<0?99:b)});
+  const k=order.length;const m=Array.from({length:k},()=>Array(k).fill(0));const dis=[];
+  rows.forEach((r,n)=>{const i=order.indexOf(key(r.a)),j=order.indexOf(key(r.b));m[i][j]++;if(i!==j)dis.push({row:n+1,a:r.a,b:r.b})});
+  return {k,m,labels:order.map(x=>disp[x]),dis};
+}
+function compute(k,m){
+  let N=0;const rt=Array(k).fill(0),ct=Array(k).fill(0);let agree=0;
+  for(let i=0;i<k;i++)for(let j=0;j<k;j++){const v=m[i][j];N+=v;rt[i]+=v;ct[j]+=v;if(i===j)agree+=v}
+  if(!N)return null;const po=agree/N;let pe=0;for(let i=0;i<k;i++)pe+=(rt[i]/N)*(ct[i]/N);
+  const kappa=pe<1?(po-pe)/(1-pe):1;const se=pe<1?Math.sqrt(po*(1-po)/(N*(1-pe)*(1-pe))):0;
+  const pabak=k>1?(k*po-1)/(k-1):1;
+  return {N,agree,po,pe,kappa,lo:kappa-1.96*se,hi:Math.min(1,kappa+1.96*se),pabak,dis:N-agree};
+}
+const band=x=>x<0?'poor':x<=0.20?'slight':x<=0.40?'fair':x<=0.60?'moderate':x<=0.80?'substantial':'almost perfect';
+const f2=x=>(Math.round(x*100)/100).toFixed(2),f1=x=>(Math.round(x*1000)/10).toFixed(1);
+function run(){
+  let d;
+  if(tab==='grid'){const g=readGrid();const m=g.m.map(r=>r.map(num));if(m.flat().some(v=>v===null)){show('Enter a whole number (0 or more) in every cell.');return}d={k:g.k,m,labels:g.labels,dis:null}}
+  else{d=fromPaste();if(!d){show('Paste at least one row with two decisions.');return}if(d.k<2){show('Only one category was found. Check that the two columns hold the decisions.');return}}
+  const r=compute(d.k,d.m);if(!r){show('All counts are zero.');return}
+  const o=$('#kcOut');o.hidden=false;
+  $('#kcTiles').innerHTML=[[r.N,'records judged by both'],[f1(r.po)+'%','observed agreement'],['κ = '+f2(r.kappa),'Cohen’s kappa','main'],[f2(Math.max(-1,r.lo))+' to '+f2(r.hi),'95% CI (approx.)'],[band(r.kappa),'Landis & Koch label'],[r.dis,'disagreements to resolve']].map(([v,l,c])=>`<div class="kc-tile ${c||''}"><b>${esc(v)}</b><span>${l}</span></div>`).join('');
+  const paradox=r.po>=0.9&&r.kappa<0.6;
+  $('#kcExplain').innerHTML=`<p style="margin:0 0 8px">The reviewers agreed on <b>${r.agree} of ${r.N}</b> records (${f1(r.po)}%). Agreement expected by chance alone was ${f1(r.pe)}%, so kappa is (${f2(r.po)} − ${f2(r.pe)}) ÷ (1 − ${f2(r.pe)}) = <b>${f2(r.kappa)}</b>.</p><p style="margin:0">PABAK (prevalence-adjusted, bias-adjusted kappa) = <b>${f2(r.pabak)}</b>.${paradox?' <b>Agreement is high but kappa is modest.</b> This usually happens because one decision (often “exclude”) dominates. Report percentage agreement and PABAK alongside kappa, and explain why.':''}</p>`;
+  const stage=$('#kcStage').value,res=$('#kcResolve').value;
+  const what=stage==='quality appraisal judgements'?`made ${stage} for ${r.N} studies`:`screened ${r.N} ${stage}`;
+  $('#kcSentence').textContent=`Two reviewers independently ${what}. Agreement was ${f1(r.po)}% (Cohen’s κ = ${f2(r.kappa)}, 95% CI ${f2(Math.max(-1,r.lo))}–${f2(r.hi)}), indicating ${band(r.kappa)} agreement (Landis & Koch, 1977). Disagreements (n = ${r.dis}) were resolved ${res}.`;
+  $('#kcDis').innerHTML=d.dis&&d.dis.length?`<div class="wt-card" style="margin-top:12px"><b>Records the reviewers disagreed on (${d.dis.length})</b><div class="wt-tw" style="margin-top:8px"><table class="wt-table"><thead><tr><th>Row</th><th>Reviewer A</th><th>Reviewer B</th></tr></thead><tbody>${d.dis.slice(0,200).map(x=>`<tr><td>${x.row}</td><td>${esc(x.a)}</td><td>${esc(x.b)}</td></tr>`).join('')}</tbody></table></div>${d.dis.length>200?'<p class="kc-hint">Showing the first 200.</p>':''}<p class="kc-hint">Row numbers count data rows only, after any header.</p></div>`:'';
+  o.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function show(msg){const o=$('#kcOut');o.hidden=false;$('#kcTiles').innerHTML='';$('#kcExplain').innerHTML=`<p class="wt-ext" style="margin:0">${esc(msg)}</p>`;$('#kcSentence').textContent='';$('#kcDis').innerHTML=''}
+document.querySelectorAll('.kc-tab').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;document.querySelectorAll('.kc-tab').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});$('#kcGrid').hidden=tab!=='grid';$('#kcPaste').hidden=tab!=='paste'});
+$('#kcCats').onchange=()=>buildGrid(false);
+$('#kcMatrix').addEventListener('input',totals);
+$('#kcRun').onclick=run;
+$('#kcDemo').onclick=()=>{document.querySelector('.kc-tab[data-tab="grid"]').click();$('#kcCats').value='2';buildGrid(false);const v=[[38,7],[5,572]];document.querySelectorAll('#kcMatrix input').forEach(i=>i.value=v[+i.dataset.i][+i.dataset.j]);totals();$('#kcStage').value='titles and abstracts';run()};
+$('#kcClear').onclick=()=>{buildGrid(false);$('#kcData').value='';$('#kcOut').hidden=true};
+buildGrid(false);
+})();
+</script><script src="../assets/app.js"></script></body></html>
