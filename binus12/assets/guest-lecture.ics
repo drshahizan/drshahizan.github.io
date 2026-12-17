@@ -10,8 +10,8 @@ DTSTART:20261217T120000Z
 DTEND:20261217T140000Z
 SUMMARY:Guest Lecture: Crafting a Robust Research Methodology Chapter for Computer Science Theses
 LOCATION:Room 825\, Anggrek Campus\, BINUS University\, Jakarta and Zoom
-DESCRIPTION:Speaker: Assoc. Prof. Dr Mohd Shahizan Othman (UTM). Moderator: Dr.Eng. Antoni Wibowo (BINUS). Zoom: https://bit.ly/4tWGgQm
-URL:https://bit.ly/4tWGgQm
+DESCRIPTION:Speaker: Assoc. Prof. Dr Mohd Shahizan Othman (UTM). Moderator: Dr.Eng. Antoni Wibowo (BINUS). Zoom: https://bit.ly/3W3GXuP
+URL:https://bit.ly/3W3GXuP
 BEGIN:VALARM
 TRIGGER:-PT30M
 ACTION:DISPLAY

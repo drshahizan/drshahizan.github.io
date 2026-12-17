@@ -314,7 +314,7 @@ document.querySelectorAll('[data-open-poster]').forEach(b=>b.addEventListener('c
 if($('#cdown')){const el=$('#cdown'),st=new Date(el.dataset.start),en=new Date(el.dataset.end);
 const tick=()=>{const n=new Date();if(n<st){let s=Math.floor((st-n)/1000);const d=Math.floor(s/86400);s%=86400;const h=Math.floor(s/3600);s%=3600;const m=Math.floor(s/60);
  el.innerHTML='<span>Starts in</span>'+[[d,'days'],[h,'hours'],[m,'min']].map(([v,l])=>`<span class="u"><b>${v}</b><small>${l}</small></span>`).join('')}
- else if(n<en){el.innerHTML='<span class="live">● Live now</span> <a class="btn zoom" href="https://bit.ly/4tWGgQm">Join on Zoom</a>'}
+ else if(n<en){el.innerHTML='<span class="live">● Live now</span> <a class="btn zoom" href="https://bit.ly/3W3GXuP">Join on Zoom</a>'}
  else{el.innerHTML='The lecture has ended. Thank you for joining. Slides will be posted on the <a href="pages/materials.html" style="color:#fff">materials page</a>.'}};
 tick();setInterval(tick,30000);}
 /* site search */
