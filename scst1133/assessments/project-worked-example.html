@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="description" content="A complete worked example of the SCST1133 Design Thinking project with data engineering elements: Cafe360, one view of café sales across six UTM residential colleges.">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Worked Example: Cafe360 | SCST1133</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .rc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:16px 0 0}
+    .rc>div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 16px 14px;border-top:4px solid var(--maroon)}
+    .rc span{font-size:.78rem;font-weight:900;color:var(--gold);letter-spacing:.08em}
+    .rc h3{margin:4px 0 6px;color:var(--maroon);font-size:1.02rem;line-height:1.3}.rc p{margin:0;color:var(--muted);font-size:.92rem}
+    .rc.flow>div{position:relative;border-top-color:var(--blue)}
+    .rc.flow>div:not(:last-child):after{content:'→';position:absolute;right:-13px;top:50%;transform:translateY(-50%);color:var(--gold);font-weight:900;font-size:1.1rem}
+    .rc.prob>div{border-top-color:#b42318}.rc.want>div{border-top-color:var(--green)}
+    .rc.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+    .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 0}
+    .facts div{background:#f8eaf0;border-radius:10px;padding:12px 14px}.facts b{display:block;color:var(--maroon);font-size:1.4rem}.facts span{font-size:.88rem;color:var(--muted)}
+    .quote{margin:16px 0 0;padding:18px 22px;border-left:5px solid var(--gold);background:#fff9e8;border-radius:8px;font-size:1.08rem;font-style:italic}
+    .key{margin:16px 0 0;padding:12px 16px;border-radius:10px;background:#eef4f7;border:1px solid #cfe0e8;font-weight:700;color:#265a73}
+    .gantt-wrap{overflow-x:auto;margin:14px 0 0}
+    .gantt{min-width:640px;font-size:.86rem}.gantt th,.gantt td{padding:8px;text-align:center;border:1px solid var(--line)}
+    .gantt th:first-child,.gantt td:first-child{text-align:left;min-width:190px;font-weight:700}.gantt td:first-child{color:var(--ink)}
+    .gantt td:last-child{font-weight:400}.gantt i{color:var(--muted);font-weight:400}
+    .tips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 0;padding:0;list-style:none}
+    .tips li{padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fafbfc}.tips li b{color:var(--green)}
+    .toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+    .toc a{text-decoration:none;font-weight:750;font-size:.86rem;padding:7px 13px;border-radius:99px;background:#fff;border:1px solid var(--line);color:var(--maroon)}
+    .panel{scroll-margin-top:96px}
+    .dl{display:inline-block;margin-top:14px;border-radius:9px;padding:11px 17px;text-decoration:none;font-weight:850;background:var(--maroon);color:#fff}
+    @media(max-width:930px){.rc,.rc.five{grid-template-columns:repeat(2,minmax(0,1fr))}.rc.flow>div:after{display:none}}
+    @media(max-width:560px){.rc,.rc.five,.facts,.tips{grid-template-columns:1fr}}
+  
+    .req{counter-reset:r}.req>div{border-top-color:var(--green)}
+    .ex{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0 0}
+    .ex article{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;border-left:5px solid var(--maroon)}
+    .ex h3{margin:0 0 4px;color:var(--maroon);font-size:1.05rem}.ex .who{margin:0 0 8px;color:var(--muted);font-size:.88rem}
+    .ex dl{margin:0;display:grid;grid-template-columns:118px 1fr;gap:5px 10px;font-size:.9rem}.ex dt{font-weight:800;color:var(--ink)}.ex dd{margin:0;color:var(--muted)}
+    .ba{display:grid;grid-template-columns:1fr 40px 1fr;gap:10px;align-items:center;margin:12px 0 0}
+    .ba div{padding:12px 14px;border-radius:10px;font-size:.93rem}.ba .b{background:#fdecec;border:1px solid #f3c4c4}.ba .a{background:#e9f5ee;border:1px solid #bfe0cb}
+    .ba i{text-align:center;font-style:normal;font-weight:900;color:var(--gold);font-size:1.3rem}
+    .check{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}.check li{padding:10px 14px 10px 40px;border:1px solid var(--line);border-radius:10px;background:#fafbfc;position:relative}
+    .check li:before{content:'☐';position:absolute;left:14px;top:9px;color:var(--green);font-weight:900}
+    @media(max-width:760px){.ex{grid-template-columns:1fr}.ex dl{grid-template-columns:1fr}.ba{grid-template-columns:1fr}.ba i{transform:rotate(90deg)}}
+    .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+    .ph{display:inline-block;background:var(--maroon);color:#fff;border-radius:99px;padding:3px 12px;font-size:.8rem;font-weight:800;margin-right:6px}
+    pre.flow{background:#0f1720;color:#e6edf3;padding:14px 16px;border-radius:10px;overflow-x:auto;font-size:.82rem;line-height:1.45}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark">FC</span><span class="brand-text"><b>SCST1133</b><span>Data Engineering Ecosystem</span></span></a>
+      <button class="menu">Menu</button>
+      <nav><a href="../index.html">Home</a><a href="../course/index.html">Course</a><a href="../topics/index.html">Topics</a><a class="active" href="index.html">Assessments</a><a href="../resources/index.html">Resources</a><a href="../tools/index.html">Tools</a><a href="../students/index.html">Students</a><a href="../announcements/index.html">Announcements</a></nav>
+    </div>
+  </header>
+
+  
+  
+  <section class="page-title">
+<div>
+<p class="eyebrow">Project · Design Thinking · Worked example</p>
+<h1>Worked Example: Cafe360</h1>
+<p>One view of café sales across six UTM residential colleges. A complete example of a Design Thinking project with data engineering elements, at the level of Project Retail360.</p>
+</div>
+</section>
+  <main>
+    <div class="toc" role="navigation" aria-label="On this page"><a href="#overview">Overview</a><a href="#empathize">1 Empathize</a><a href="#define">2 Define</a><a href="#ideate">3 Ideate</a><a href="#prototype">4 Prototype</a><a href="#test">5 Test</a><a href="#deliverables">Deliverables</a><a href="#checklist">Checklist</a></div>
+
+    <section class="panel" id="overview">
+      <span class="tag">Read this first</span>
+      <h2 style="margin-top:6px">About this example</h2>
+      <div class="notice"><b>Fictional example.</b> The residential colleges (KTDI, KRP, KTF, KTC, KDSE and KDOJ) are real UTM Johor Bahru colleges, but the cafés, people, data and feedback on this page are invented to show what a complete project looks like. <b>Do not use Cafe360 as your group's project.</b> Your stakeholder, problem and data must come from your own Empathize phase.</div>
+      <div class="table-scroll"><table><thead><tr><th>Item</th><th>Cafe360</th></tr></thead><tbody><tr><td><b>Stakeholder</b></td><td>Café operators and the residential college offices</td></tr><tr><td><b>Scale</b></td><td>One café in each of six residential colleges at UTM Johor Bahru, designed so that other colleges, the KL campus and other universities can join</td></tr><tr><td><b>Retail360 equivalent</b></td><td>10 stores → 6 college cafés · Excel reports → mixed Excel, paper and QR-payment exports · HQ consolidation → the college offices</td></tr><tr><td><b>Seven elements</b></td><td>Five data sources · data flow diagram · daily batch ingestion · quality rules · comparison dashboard · governance · standard template with <code>site_id</code></td></tr></tbody></table></div>
+      <p style="margin-top:14px">Read with <a href="project-design-thinking.html">the project brief</a>, <a href="project-data-engineering-guide.html">Make It a Data Engineering Project</a> and the <a href="ortech-case-study.html">ORTECH Retail360 case study</a>.</p>
+    </section>
+
+    <section class="panel" id="empathize">
+      <span class="tag">Phase 1</span>
+      <h2 style="margin-top:6px"><span class="ph">1</span>Empathize</h2>
+      <p><b>What the team did:</b> interviewed 3 café operators (KTDI, KTF and KDSE) and 1 college office officer, observed the lunch peak at the KTDI and KRP cafés, and surveyed 64 students. The team also collected sample sales files from each café, with names removed.</p>
+      <h3 style="color:var(--maroon)">Possible questions and answers (sample)</h3>
+      <div class="table-scroll"><table><thead><tr><th>Question</th><th>Answer (summary)</th></tr></thead><tbody><tr><td>How do you record sales?</td><td>KTDI: Excel at the end of each day. KTF: a paper book, typed weekly. KDSE: a QR-payment export plus cash notes.</td></tr><tr><td>How do you know which menu items sell best?</td><td>"We guess from experience."</td></tr><tr><td>What happens to unsold food?</td><td>It is thrown away, and nobody records how much.</td></tr><tr><td>How does the college office get your figures?</td><td>They are emailed monthly. "Every café uses a different format, so I retype them." (office officer)</td></tr><tr><td>What do students complain about?</td><td>Popular items run out by 1 pm, and prices differ between colleges.</td></tr></tbody></table></div>
+      <div class="quote">Composite character: Kak Ros, 45, café operator at Kolej Tun Fatimah for 8 years. She is busy at peak hours, records sales on paper, and is not confident with spreadsheets. She wants to cook less of what does not sell.</div>
+      <h3 style="color:var(--maroon);margin-top:18px">Data source inventory</h3>
+      <div class="table-scroll"><table><thead><tr><th>Source</th><th>Site</th><th>Owner</th><th>Format</th><th>Frequency</th></tr></thead><tbody><tr><td>Daily sales sheet</td><td>KTDI, KRP</td><td>Café operator</td><td>Excel</td><td>Daily</td></tr><tr><td>Sales book</td><td>KTF, KTC</td><td>Café operator</td><td>Paper → typed CSV</td><td>Weekly</td></tr><tr><td>QR payment export</td><td>KDSE, KDOJ</td><td>Café operator</td><td>CSV from payment app</td><td>Daily</td></tr><tr><td>Waste log (new)</td><td>All 6 cafés</td><td>Café operator</td><td>Google Form</td><td>Daily</td></tr><tr><td>Menu and price list</td><td>All 6 cafés</td><td>College office</td><td>Excel</td><td>Each semester</td></tr></tbody></table></div>
+    </section>
+
+    <section class="panel" id="define">
+      <span class="tag">Phase 2</span>
+      <h2 style="margin-top:6px"><span class="ph">2</span>Define</h2>
+      <p><b>Personas:</b> <i>Kak Ros</i> (KTF café, above), and <i>Encik Hafiz</i>, a college office officer who compiles a monthly report for the six cafés.</p>
+      <p><b>Needs (stated as verbs):</b></p>
+      <ul><li>Kak Ros needs to <b>know</b> which items sell out and which are wasted, so she can cook the right amount.</li>
+      <li>Encik Hafiz needs to <b>compare</b> the cafés at KTDI, KRP, KTF, KTC, KDSE and KDOJ without retyping six different reports.</li></ul>
+      <div class="key">Problem statement: "The sales data exists in every college café, but it is in six different formats, so combining and comparing it takes hours each month, and nobody can see waste or best-selling items."</div>
+      <figure style="margin:16px 0 0"><img src="images/cafe360-journey-map.webp" alt="Journey map from a sale to the monthly report, with pain points" width="1600" height="900" loading="lazy" decoding="async" style="width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#fff"><figcaption style="color:var(--muted);font-size:.88rem;margin-top:6px">Journey map: data is lost on paper, retyped, sent in six formats and merged by hand, and waste is never recorded.</figcaption></figure>
+    </section>
+
+    <section class="panel" id="ideate">
+      <span class="tag">Phase 3</span>
+      <h2 style="margin-top:6px"><span class="ph">3</span>Ideate</h2>
+      <p><b>Five ideas:</b> (1) a new ordering app for all cafés; (2) a standard Excel template emailed every week; (3) <b>a shared Google Form plus a standard template, feeding one central sheet and a dashboard</b>; (4) smart weighing scales for waste; (5) a student rating app for menus.</p>
+      <div class="table-scroll"><table><thead><tr><th>Idea</th><th>Combines all colleges</th><th>Little extra work for operators</th><th>Low cost</th><th>Total</th></tr></thead><tbody><tr><td>1 App</td><td>3</td><td>1</td><td>1</td><td>5</td></tr><tr><td>2 Excel template</td><td>2</td><td>2</td><td>3</td><td>7</td></tr><tr><td><b>3 Form + template + dashboard</b></td><td><b>3</b></td><td><b>3</b></td><td><b>3</b></td><td><b>9 ✓</b></td></tr><tr><td>4 Scales</td><td>1</td><td>2</td><td>1</td><td>4</td></tr><tr><td>5 Ratings</td><td>1</td><td>3</td><td>2</td><td>6</td></tr></tbody></table></div>
+      <p><b>Selected:</b> idea 3. It keeps each café's current habits but standardises and combines the data automatically, just as Retail360 did. (Scores: 1 = weak, 3 = strong.)</p>
+    </section>
+
+    <section class="panel" id="prototype">
+      <span class="tag">Phase 4 · low-fidelity</span>
+      <h2 style="margin-top:6px"><span class="ph">4</span>Prototype</h2>
+      <h3 style="color:var(--maroon)">1 · Data flow diagram</h3>
+      <figure style="margin:16px 0 0"><img src="images/cafe360-data-flow.webp" alt="Cafe360 data flow from six college cafés to a dashboard" width="1600" height="900" loading="lazy" decoding="async" style="width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#fff"><figcaption style="color:var(--muted);font-size:.88rem;margin-top:6px">Generation, ingestion, storage, transformation and serving, with governance across all stages.</figcaption></figure>
+      <h3 style="color:var(--maroon);margin-top:18px">2 · Standard template (data contract)</h3>
+      <div class="table-scroll"><table><thead><tr><th>site_id</th><th>date</th><th>item_code</th><th>qty_sold</th><th>unit_price</th><th>payment_type</th></tr></thead><tbody><tr><td>KTDI</td><td>2026-12-14</td><td>NL01</td><td>42</td><td>5.50</td><td>QR</td></tr></tbody></table></div>
+      <p>The <code>site_id</code> values are the official college abbreviations: KTDI, KRP, KTF, KTC, KDSE and KDOJ. Adding another college (for example KTR or KP) or the KL campus only needs a new code.</p>
+      <h3 style="color:var(--maroon)">3 · Ingestion plan</h3>
+      <p>Batch ingestion. Sales are uploaded daily (incremental, by date), and the menu list each semester (full load). The paper-based cafés at KTF and KTC use the same Google Form, which writes directly in the template format.</p>
+      <h3 style="color:var(--maroon)">4 · Data quality rules (before → after)</h3>
+      <div class="table-scroll"><table><thead><tr><th>Rule</th><th>Before</th><th>After</th></tr></thead><tbody><tr><td>Standard item names</td><td>"Nasi Lemak", "N. Lemak", "nasi lemak ayam"</td><td><code>NL01</code></td></tr><tr><td>Standard college codes</td><td>"Tun Dr Ismail", "ktdi", "K.T.D.I"</td><td><code>KTDI</code></td></tr><tr><td>Valid date format</td><td>14/12, 2026-12-14, "Mon"</td><td><code>2026-12-14</code></td></tr><tr><td>No duplicate rows</td><td>Same day uploaded twice</td><td>One row per college, date and item</td></tr><tr><td>Quantity ≥ 0, price matches menu</td><td>qty = -3</td><td>Flagged for checking</td></tr></tbody></table></div>
+      <h3 style="color:var(--maroon);margin-top:18px">5 · Serving output</h3>
+      <figure style="margin:16px 0 0"><img src="images/cafe360-dashboard.webp" alt="Dashboard mock-up comparing sales and waste across six colleges" width="1600" height="900" loading="lazy" decoding="async" style="width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#fff"><figcaption style="color:var(--muted);font-size:.88rem;margin-top:6px">Dashboard mock-up (Looker Studio), built from simulated data.</figcaption></figure>
+      <h3 style="color:var(--maroon);margin-top:18px">6 · Governance</h3>
+      <ul><li>Each operator owns their café's data. Each college office is the steward. The university IT unit is the custodian.</li>
+      <li>Operators see only their own café; the college offices see all six.</li>
+      <li>No student personal data is collected, and payer names are removed from QR exports before upload (PDPA).</li></ul>
+      <h3 style="color:var(--maroon)">7 · Designed for many sites</h3>
+      <p>A standard template, a <code>site_id</code> based on official college codes, one central storage location, shared definitions ("waste" means cooked and not sold by closing time) and access by role.</p>
+    </section>
+
+    <section class="panel" id="test">
+      <span class="tag">Phase 5</span>
+      <h2 style="margin-top:6px"><span class="ph">5</span>Test</h2>
+      <p><b>Who:</b> the operators at KTDI and KTF, and Encik Hafiz, using 2 weeks of simulated sample data from all six colleges.</p>
+      <div class="table-scroll"><table><thead><tr><th>Feedback</th><th>Change made</th></tr></thead><tbody><tr><td>"The form has too many fields for peak hours." (KTF)</td><td>Reduced to 4 fields; the price is filled in automatically from the menu</td></tr><tr><td>"I want to see today's waste, not only monthly." (KTDI)</td><td>Added a daily waste view</td></tr><tr><td>"Can I compare with last semester?" (office)</td><td>Added a semester filter</td></tr><tr><td>The totals matched the office's manual count for one week</td><td>✓ Accuracy confirmed</td></tr></tbody></table></div>
+      <p><b>Final recommendations:</b> (1) pilot at KTDI and KTF for one month; (2) extend to all residential colleges at UTM Johor Bahru, then the KL campus; (3) share the template with other universities' residential colleges.</p>
+    </section>
+
+    <section class="panel" id="deliverables">
+      <span class="tag">Putting it together</span>
+      <h2 style="margin-top:6px">How it appears in the deliverables</h2>
+      <div class="table-scroll"><table><thead><tr><th>Deliverable</th><th>Content</th></tr></thead><tbody><tr><td><b>Report</b> (≈1,400 words)</td><td>Introduction (150) · Problem, solution and team working (250) · Five phases with evidence (650) · Assessment points (80) · Individual reflections (60–80 each) · Conclusion (100) · References. The inventory, quality rules, scoring table, before/after samples, data flow diagram and dashboard go in tables and figures, which are not counted in the word limit.</td></tr><tr><td><b>Video</b> (4–5 min)</td><td>0:00 intro · 0:30 Empathize clips at KTDI and KTF · 1:15 Define · 1:45 Ideate scoring · 2:15 walk through the data flow diagram · 3:00 before/after data · 3:30 dashboard comparing six colleges · 4:00 test and recommendations</td></tr><tr><td><b>Pecha Kucha</b> (8 slides × 20 s)</td><td>Problem · users · journey map · ideas · data flow · clean data · dashboard · results</td></tr><tr><td><b>GitHub log</b></td><td>For example: Ali (interviews, inventory), Mei (Google Form, template), Raj (cleaning rules, sample data), Nur (dashboard, video)</td></tr></tbody></table></div>
+      <p>Each member also writes their own <b>individual reflection</b> (the three questions in the project brief). Reflections are personal, so none are given here.</p>
+    </section>
+
+    <section class="panel" id="checklist">
+      <span class="tag">Compare with your project</span>
+      <h2 style="margin-top:6px">Does your project have what Cafe360 has?</h2>
+      <ul class="check">
+        <li>A real stakeholder at two or more sites, with interview notes, questions and answers, and a composite character</li>
+        <li>A data source inventory (source, site, owner, format, frequency)</li>
+        <li>Personas, needs stated as verbs, a data problem statement and a journey map with data pain points</li>
+        <li>Three to five ideas and a clear reason for the one you chose</li>
+        <li>A data flow diagram, a standard template with a site ID, an ingestion plan and quality rules with before/after samples</li>
+        <li>A dashboard or report that compares sites, plus a governance plan</li>
+        <li>Testing with users from different sites, and the changes you made</li>
+      </ul>
+    </section>
+</main>
+<footer><div class="footer-inner"><div><b>SCST1133 · Data Engineering Ecosystem</b><p>Faculty of Computing · Universiti Teknologi Malaysia</p></div><div><p>© 2026 Dr MSO · Universiti Teknologi Malaysia.<a class="visitor-badge" href="https://visitorbadge.io/status?path=https%3A%2F%2Fgithub.com%2Fdrshahizan" target="_blank" rel="noopener"><img src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fgithub.com%2Fdrshahizan&amp;labelColor=%23697689&amp;countColor=%23555555&amp;style=plastic" alt="Site visitors"></a></p></div></div></footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>
