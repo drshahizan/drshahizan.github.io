@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="description" content="A guide for the SCST1133 Design Thinking project: how to include data engineering elements, with requirements, a data flow template and eight example projects at UTM.">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Make It a Data Engineering Project | SCST1133</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .rc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:16px 0 0}
+    .rc>div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 16px 14px;border-top:4px solid var(--maroon)}
+    .rc span{font-size:.78rem;font-weight:900;color:var(--gold);letter-spacing:.08em}
+    .rc h3{margin:4px 0 6px;color:var(--maroon);font-size:1.02rem;line-height:1.3}.rc p{margin:0;color:var(--muted);font-size:.92rem}
+    .rc.flow>div{position:relative;border-top-color:var(--blue)}
+    .rc.flow>div:not(:last-child):after{content:'→';position:absolute;right:-13px;top:50%;transform:translateY(-50%);color:var(--gold);font-weight:900;font-size:1.1rem}
+    .rc.prob>div{border-top-color:#b42318}.rc.want>div{border-top-color:var(--green)}
+    .rc.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+    .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 0}
+    .facts div{background:#f8eaf0;border-radius:10px;padding:12px 14px}.facts b{display:block;color:var(--maroon);font-size:1.4rem}.facts span{font-size:.88rem;color:var(--muted)}
+    .quote{margin:16px 0 0;padding:18px 22px;border-left:5px solid var(--gold);background:#fff9e8;border-radius:8px;font-size:1.08rem;font-style:italic}
+    .key{margin:16px 0 0;padding:12px 16px;border-radius:10px;background:#eef4f7;border:1px solid #cfe0e8;font-weight:700;color:#265a73}
+    .gantt-wrap{overflow-x:auto;margin:14px 0 0}
+    .gantt{min-width:640px;font-size:.86rem}.gantt th,.gantt td{padding:8px;text-align:center;border:1px solid var(--line)}
+    .gantt th:first-child,.gantt td:first-child{text-align:left;min-width:190px;font-weight:700}.gantt td:first-child{color:var(--ink)}
+    .gantt td:last-child{font-weight:400}.gantt i{color:var(--muted);font-weight:400}
+    .tips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 0;padding:0;list-style:none}
+    .tips li{padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fafbfc}.tips li b{color:var(--green)}
+    .toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+    .toc a{text-decoration:none;font-weight:750;font-size:.86rem;padding:7px 13px;border-radius:99px;background:#fff;border:1px solid var(--line);color:var(--maroon)}
+    .panel{scroll-margin-top:96px}
+    .dl{display:inline-block;margin-top:14px;border-radius:9px;padding:11px 17px;text-decoration:none;font-weight:850;background:var(--maroon);color:#fff}
+    @media(max-width:930px){.rc,.rc.five{grid-template-columns:repeat(2,minmax(0,1fr))}.rc.flow>div:after{display:none}}
+    @media(max-width:560px){.rc,.rc.five,.facts,.tips{grid-template-columns:1fr}}
+  
+    .req{counter-reset:r}.req>div{border-top-color:var(--green)}
+    .ex{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0 0}
+    .ex article{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;border-left:5px solid var(--maroon)}
+    .ex h3{margin:0 0 4px;color:var(--maroon);font-size:1.05rem}.ex .who{margin:0 0 8px;color:var(--muted);font-size:.88rem}
+    .ex dl{margin:0;display:grid;grid-template-columns:118px 1fr;gap:5px 10px;font-size:.9rem}.ex dt{font-weight:800;color:var(--ink)}.ex dd{margin:0;color:var(--muted)}
+    .ba{display:grid;grid-template-columns:1fr 40px 1fr;gap:10px;align-items:center;margin:12px 0 0}
+    .ba div{padding:12px 14px;border-radius:10px;font-size:.93rem}.ba .b{background:#fdecec;border:1px solid #f3c4c4}.ba .a{background:#e9f5ee;border:1px solid #bfe0cb}
+    .ba i{text-align:center;font-style:normal;font-weight:900;color:var(--gold);font-size:1.3rem}
+    .check{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}.check li{padding:10px 14px 10px 40px;border:1px solid var(--line);border-radius:10px;background:#fafbfc;position:relative}
+    .check li:before{content:'☐';position:absolute;left:14px;top:9px;color:var(--green);font-weight:900}
+    @media(max-width:760px){.ex{grid-template-columns:1fr}.ex dl{grid-template-columns:1fr}.ba{grid-template-columns:1fr}.ba i{transform:rotate(90deg)}}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark">FC</span><span class="brand-text"><b>SCST1133</b><span>Data Engineering Ecosystem</span></span></a>
+      <button class="menu">Menu</button>
+      <nav><a href="../index.html">Home</a><a href="../course/index.html">Course</a><a href="../topics/index.html">Topics</a><a class="active" href="index.html">Assessments</a><a href="../resources/index.html">Resources</a><a href="../tools/index.html">Tools</a><a href="../students/index.html">Students</a><a href="../announcements/index.html">Announcements</a></nav>
+    </div>
+  </header>
+
+  
+  <section class="page-title">
+<div>
+<p class="eyebrow">Project · Design Thinking · Supporting guide</p>
+<h1>Make It a Data Engineering Project</h1>
+<p>You may propose a system, but your project must show how data is collected, moved, cleaned, stored and used. This guide shows what that means and gives examples.</p>
+</div>
+</section>
+  <main>
+    <div class="toc" role="navigation" aria-label="On this page"><a href="#rule">The key rule</a><a href="#difference">System vs data engineering</a><a href="#required">Six required elements</a><a href="#flow">Data flow diagram</a><a href="#examples">Example projects</a><a href="#refocus">Refocus your idea</a><a href="#tools">Tools</a><a href="#selfcheck">Self-check</a></div>
+
+    <section class="panel" id="rule">
+      <span class="tag">The key rule</span>
+      <h2 style="margin-top:6px">A system is allowed. Data engineering is required.</h2>
+      <p>SCST1133 is a data engineering course. Your Design Thinking project may include an app, a form or a booking page, but the project will be assessed on the <b>data engineering elements</b>: where the data comes from, how it moves, how it is cleaned and protected, and how it answers your stakeholder's questions.</p>
+      <div class="quote">"The data exists, but getting a clear picture of the business takes too much effort." Project Retail360, ORTECH</div>
+      <p style="margin-top:14px">In the <a href="ortech-case-study.html">ORTECH Retail360 case study</a>, the stores already had sales systems. The real problem was that data from ten stores had to be collected, combined and checked by hand. The solution was a reliable flow of data, not another app. Look for the same kind of problem at UTM.</p>
+      <div class="key">Read with the main brief: <a href="project-design-thinking.html">Project · Design Thinking</a>.</div>
+    </section>
+
+    <section class="panel" id="difference">
+      <span class="tag">Know the difference</span>
+      <h2 style="margin-top:6px">Information system only vs with data engineering</h2>
+      <div class="table-scroll"><table>
+        <thead><tr><th></th><th>Information system only ✗</th><th>System + data engineering ✓</th></tr></thead>
+        <tbody>
+          <tr><td><b>Main question</b></td><td>What screens and functions should we build?</td><td>What data exists, where is it, and how can it be trusted and used?</td></tr>
+          <tr><td><b>Focus</b></td><td>Forms, login, booking, add / edit / delete records</td><td>Collecting, moving, combining, cleaning, storing and serving data</td></tr>
+          <tr><td><b>Data sources</b></td><td>Usually one: the new app's database</td><td>Two or more, often in different formats</td></tr>
+          <tr><td><b>Evidence of success</b></td><td>The app works</td><td>The stakeholder gets accurate, timely answers from the data</td></tr>
+          <tr><td><b>Main output</b></td><td>App screens</td><td>Data flow diagram, clean dataset, dashboard or report</td></tr>
+        </tbody>
+      </table></div>
+      <p>If your project includes a system, treat it as the <b>generation</b> stage of the data lifecycle: it creates data. The rest of the lifecycle is where data engineering happens.</p>
+    </section>
+
+    <section class="panel" id="required">
+      <span class="tag">Minimum requirements</span>
+      <h2 style="margin-top:6px">Six data engineering elements your project must show</h2>
+      <div class="rc req five" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+        <div><span>01</span><h3>Two or more data sources</h3><p>For example Excel files, Google Forms, CSV exports, an API, logs or sensors. At least two, ideally in different formats.</p></div>
+        <div><span>02</span><h3>A data flow diagram</h3><p>Show the full lifecycle: generation, ingestion, storage, transformation and serving.</p></div>
+        <div><span>03</span><h3>An ingestion plan</h3><p>Batch or streaming? How often? Full load or incremental? Who or what moves the data?</p></div>
+        <div><span>04</span><h3>Data quality rules</h3><p>Duplicates, missing values, formats of matric numbers and dates. Show the data before and after cleaning.</p></div>
+        <div><span>05</span><h3>A serving output</h3><p>A dashboard, report or clean dataset that answers your stakeholder's questions.</p></div>
+        <div><span>06</span><h3>Governance</h3><p>Who owns the data, who may access it, and how personal data is protected under the PDPA.</p></div>
+      </div>
+      <div class="key">Year 1 level: a working mini pipeline with sample data is enough. You do not need to build a full production system.</div>
+    </section>
+
+    <section class="panel" id="flow">
+      <span class="tag">Template</span>
+      <h2 style="margin-top:6px">Your data flow diagram</h2>
+      <p>Draw one box for each stage and answer its question. This diagram is required in the Prototype phase.</p>
+      <div class="rc flow five">
+        <div><span>Generation</span><h3>Where is data created?</h3><p>Forms, apps, spreadsheets, sensors, open data</p></div>
+        <div><span>Ingestion</span><h3>How does it move?</h3><p>Upload, export, API; batch or streaming; how often</p></div>
+        <div><span>Storage</span><h3>Where is it kept?</h3><p>Google Sheets, a database, cloud storage</p></div>
+        <div><span>Transformation</span><h3>How is it cleaned and combined?</h3><p>Quality rules, joins, calculations</p></div>
+        <div><span>Serving</span><h3>Who uses it, and how?</h3><p>Dashboard, report, clean dataset</p></div>
+      </div>
+      <p style="margin-top:14px">Revise the lifecycle in <a href="../topic-03/index.html">Topic 3</a>, ingestion in <a href="../topic-10/index.html">Topic 10</a> and governance in <a href="../topic-13/index.html">Topic 13</a>.</p>
+    </section>
+
+    <section class="panel" id="examples">
+      <span class="tag">Inspiration</span>
+      <h2 style="margin-top:6px">Eight example projects at UTM</h2>
+      <p>These examples follow the Retail360 pattern. Do not copy them: your stakeholder, problem and data must come from your own Empathize phase. Every group must still have a different title.</p>
+      <div class="ex"><article><h3>Cafe360: one view of campus café sales</h3><p class="who">Stakeholder: café operators and the residential college office</p><dl><dt>Problem</dt><dd>Each café keeps its own sales records; nobody can compare cafés or see what is wasted.</dd><dt>System (optional)</dt><dd>A simple order or waste form for café staff</dd><dt>Data sources</dt><dd>Daily sales in Excel, QR payment exports, waste form</dd><dt>Ingestion</dt><dd>Weekly batch upload; incremental by date</dd><dt>Quality rules</dt><dd>Standard menu names, no duplicate receipts, valid dates</dd><dt>Output</dt><dd>Dashboard: best sellers, peak hours, waste by café</dd></dl></article><article><h3>Lab Health Pipeline</h3><p class="who">Stakeholder: Faculty of Computing lab technicians</p><dl><dt>Problem</dt><dd>Lab bookings, fault reports and PC lists are kept separately, so busy or faulty labs are spotted late.</dd><dt>System (optional)</dt><dd>A fault-report form with a QR code on each PC</dd><dt>Data sources</dt><dd>Booking sheet, fault-report form, PC inventory list</dd><dt>Ingestion</dt><dd>Form responses daily; inventory as a full load each month</dd><dt>Quality rules</dt><dd>Valid PC and lab IDs, no empty fault types</dd><dt>Output</dt><dd>Usage and fault rate per lab; PCs that fail repeatedly</dd></dl></article><article><h3>Event Attendance Data Hub</h3><p class="who">Stakeholder: student clubs and the student affairs office</p><dl><dt>Problem</dt><dd>Attendance is collected on different forms and QR scans, with duplicates and wrong matric numbers.</dd><dt>System (optional)</dt><dd>A QR check-in page for events</dd><dt>Data sources</dt><dd>Google Forms, QR scan logs, club member lists</dd><dt>Ingestion</dt><dd>Batch after each event</dd><dt>Quality rules</dt><dd>Matric number format, de-duplication by matric and event, PDPA notice</dd><dt>Output</dt><dd>Clean attendance records for merit points; participation trends</dd></dl></article><article><h3>Study Space Occupancy</h3><p class="who">Stakeholder: the library</p><dl><dt>Problem</dt><dd>Students cannot find free study spaces, and the library does not know which areas are busiest.</dd><dt>System (optional)</dt><dd>A booking or check-in page for study rooms</dd><dt>Data sources</dt><dd>Room bookings, hourly head counts, student survey</dd><dt>Ingestion</dt><dd>Bookings daily; counts entered every hour</dd><dt>Quality rules</dt><dd>Valid room codes and times; counts within room capacity</dd><dt>Output</dt><dd>Busiest areas by hour and day; layout recommendations</dd></dl></article><article><h3>Shuttle Bus Insight</h3><p class="who">Stakeholder: the campus transport office</p><dl><dt>Problem</dt><dd>Students wait too long at some stops, but there is no evidence of where and when.</dd><dt>System (optional)</dt><dd>A short form for drivers or students to log trips and waiting times</dd><dt>Data sources</dt><dd>Bus timetable, passenger counts, student complaints</dd><dt>Ingestion</dt><dd>Daily batch from forms</dd><dt>Quality rules</dt><dd>Valid route and stop codes, realistic times</dd><dt>Output</dt><dd>Routes and time slots that need more buses</dd></dl></article><article><h3>Kolej Utility Monitor</h3><p class="who">Stakeholder: residential college management</p><dl><dt>Problem</dt><dd>Electricity and water bills rise, but nobody knows which block or month is unusual.</dd><dt>System (optional)</dt><dd>A meter-reading form for staff</dd><dt>Data sources</dt><dd>Monthly meter readings, weather data from the data.gov.my API</dd><dt>Ingestion</dt><dd>Monthly batch; weather by API</dd><dt>Quality rules</dt><dd>Readings never decrease; flag unusual jumps</dd><dt>Output</dt><dd>Usage trends by block; alerts for abnormal use</dd></dl></article><article><h3>Student Food Price Tracker</h3><p class="who">Stakeholder: students and the student representative council</p><dl><dt>Problem</dt><dd>Students feel campus food is expensive, but there is no data to compare.</dd><dt>System (optional)</dt><dd>A form to record campus menu prices</dd><dt>Data sources</dt><dd>Campus café prices, PriceCatcher open data on data.gov.my</dd><dt>Ingestion</dt><dd>Monthly batch download</dd><dt>Quality rules</dt><dd>Same item names and units across sources</dd><dt>Output</dt><dd>Campus prices compared with the market, by item</dd></dl></article><article><h3>Course Feedback Pipeline</h3><p class="who">Stakeholder: course coordinators</p><dl><dt>Problem</dt><dd>Feedback arrives through several forms and is hard to summarise.</dd><dt>System (optional)</dt><dd>A single feedback form for all sections</dd><dt>Data sources</dt><dd>Feedback forms from each section</dd><dt>Ingestion</dt><dd>Batch at mid-semester and end of semester</dd><dt>Quality rules</dt><dd>Remove names and matric numbers (anonymise); standard course codes</dd><dt>Output</dt><dd>Main issues by course; governance: who may see raw comments</dd></dl></article></div>
+    </section>
+
+    <section class="panel" id="refocus">
+      <span class="tag">Already have a title?</span>
+      <h2 style="margin-top:6px">Refocus your idea, keep your stakeholder</h2>
+      <p>Most information system ideas can become data engineering projects without changing the stakeholder. Keep the system if it helps, and add the data flow around it.</p>
+      <div class="ba"><div class="b"><b>Before:</b> Lab booking app</div><i>→</i><div class="a"><b>After:</b> Lab usage pipeline that combines booking records, fault reports and the PC inventory to show real lab use</div></div>
+      <div class="ba"><div class="b"><b>Before:</b> Café complaint system</div><i>→</i><div class="a"><b>After:</b> Pipeline that combines complaints with sales data to find food-quality problems by café and time</div></div>
+      <div class="ba"><div class="b"><b>Before:</b> Club membership website</div><i>→</i><div class="a"><b>After:</b> Attendance data hub that cleans and de-duplicates records from several forms for merit points</div></div>
+      <div class="ba"><div class="b"><b>Before:</b> Parking finder app</div><i>→</i><div class="a"><b>After:</b> Parking occupancy dataset built from hourly counts and survey data, served as a busiest-times dashboard</div></div>
+    </section>
+
+    <section class="panel" id="tools">
+      <span class="tag">Tools</span>
+      <h2 style="margin-top:6px">Suggested tools for Year 1</h2>
+      <p>There is no mandatory technology. Choose simple tools and explain your choice.</p>
+      <ul class="tips">
+        <li><b>Collect:</b> Google Forms, Microsoft Forms, QR codes, CSV or Excel exports</li>
+        <li><b>Store:</b> Google Sheets, Excel, or a simple database</li>
+        <li><b>Clean and combine:</b> Sheets formulas, Power Query, or Python in Google Colab</li>
+        <li><b>Serve:</b> Looker Studio, Power BI, or a clear chart-based report</li>
+        <li><b>Diagram:</b> draw.io (diagrams.net), Canva or PowerPoint</li>
+        <li><b>Open data:</b> data.gov.my and OpenDOSM, as in Topic 10</li>
+      </ul>
+    </section>
+
+    <section class="panel" id="selfcheck">
+      <span class="tag">Before you submit</span>
+      <h2 style="margin-top:6px">Self-check</h2>
+      <ul class="check">
+        <li>Our problem comes from a real stakeholder, and it is about data that is hard to collect, combine, trust or use.</li>
+        <li>We use at least two data sources, and we have described each one (owner, format, how often it changes).</li>
+        <li>Our report includes a data flow diagram covering generation, ingestion, storage, transformation and serving.</li>
+        <li>We state how data is ingested (batch or streaming, how often, full or incremental).</li>
+        <li>We list our data quality rules and show sample data before and after cleaning.</li>
+        <li>Our prototype shows the data being used, for example a dashboard built from our cleaned sample data.</li>
+        <li>We explain who owns the data, who can access it, and how personal data is protected.</li>
+        <li>If we built a system, we explain how its data flows into the pipeline.</li>
+      </ul>
+    </section>
+</main>
+<footer><div class="footer-inner"><div><b>SCST1133 · Data Engineering Ecosystem</b><p>Faculty of Computing · Universiti Teknologi Malaysia</p></div><div><p>© 2026 Dr MSO · Universiti Teknologi Malaysia.<a class="visitor-badge" href="https://visitorbadge.io/status?path=https%3A%2F%2Fgithub.com%2Fdrshahizan" target="_blank" rel="noopener"><img src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fgithub.com%2Fdrshahizan&amp;labelColor=%23697689&amp;countColor=%23555555&amp;style=plastic" alt="Site visitors"></a></p></div></div></footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>
