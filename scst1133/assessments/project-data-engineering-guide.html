@@ -59,11 +59,11 @@
 <div>
 <p class="eyebrow">Project · Design Thinking · Supporting guide</p>
 <h1>Make It a Data Engineering Project</h1>
-<p>You may propose a system, but your project must show how data is collected, moved, cleaned, stored and used. This guide shows what that means and gives examples.</p>
+<p>You may propose a system, but your project must show how data is collected, moved, cleaned, stored and used, across many faculties or campuses, not just one. This guide shows what that means and gives examples.</p>
 </div>
 </section>
   <main>
-    <div class="toc" role="navigation" aria-label="On this page"><a href="#rule">The key rule</a><a href="#difference">System vs data engineering</a><a href="#required">Six required elements</a><a href="#flow">Data flow diagram</a><a href="#examples">Example projects</a><a href="#refocus">Refocus your idea</a><a href="#tools">Tools</a><a href="#selfcheck">Self-check</a></div>
+    <div class="toc" role="navigation" aria-label="On this page"><a href="#rule">The key rule</a><a href="#difference">System vs data engineering</a><a href="#scale">Design for many sites</a><a href="#required">Seven required elements</a><a href="#flow">Data flow diagram</a><a href="#phases">Fit with the five phases</a><a href="#deliverables">Report, video and slides</a><a href="#examples">Example projects</a><a href="#refocus">Refocus your idea</a><a href="#tools">Tools</a><a href="#selfcheck">Self-check</a></div>
 
     <section class="panel" id="rule">
       <span class="tag">The key rule</span>
@@ -90,9 +90,31 @@
       <p>If your project includes a system, treat it as the <b>generation</b> stage of the data lifecycle: it creates data. The rest of the lifecycle is where data engineering happens.</p>
     </section>
 
+    <section class="panel" id="scale">
+      <span class="tag">Think bigger</span>
+      <h2 style="margin-top:6px">Design for many sites, not one</h2>
+      <p>Retail360 needed data engineering because it had <b>ten stores</b>, each with its own sales system and its own Excel format. With only one store, a simple spreadsheet would have been enough. Your solution should work the same way: <b>not only for one location or one person, but for many faculties, colleges or campuses, and ideally for other universities too</b>.</p>
+      <figure style="margin:16px 0 0"><img src="images/project-scale-ladder.webp" alt="Scale ladder from one person to many universities" width="1600" height="900" loading="lazy" decoding="async" style="width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#fff"><figcaption style="color:var(--muted);font-size:.88rem;margin-top:6px">Your project must reach at least the level of several faculties or colleges.</figcaption></figure>
+      <figure style="margin:16px 0 0"><img src="images/project-retail360-to-utm.webp" alt="Retail360 stores mapped to UTM faculties, colleges and campuses" width="1600" height="900" loading="lazy" decoding="async" style="width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#fff"><figcaption style="color:var(--muted);font-size:.88rem;margin-top:6px">The Retail360 pattern applied to UTM: standardise, combine, clean and serve.</figcaption></figure>
+      <h3 style="margin-top:18px;color:var(--maroon)">What changes when many sites share the data</h3>
+      <div class="table-scroll"><table>
+        <thead><tr><th>Design choice</th><th>What it means</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td><b>A standard data template</b></td><td>Every site sends data with the same fields, codes and formats (a "data contract")</td><td>Every faculty uses the same columns: date, matric number, event code</td></tr>
+          <tr><td><b>A site ID in every record</b></td><td>You can always tell where a record came from</td><td>A <code>faculty_code</code> column such as FC, FKE or FKM</td></tr>
+          <tr><td><b>Central storage</b></td><td>Data from all sites is combined in one place</td><td>One shared sheet, database or cloud folder for all faculties</td></tr>
+          <tr><td><b>Shared definitions</b></td><td>Everyone means the same thing by the same word</td><td>"Attended" means scanned in within 15 minutes of the start time</td></tr>
+          <tr><td><b>Role-based access</b></td><td>Each site sees its own data; central management sees all</td><td>Faculty officers see their faculty; the student affairs office sees UTM</td></tr>
+          <tr><td><b>Easy to add a new site</b></td><td>A new faculty, campus or university can join without redesign</td><td>Adding UTM Kuala Lumpur only needs a new site code</td></tr>
+          <tr><td><b>Comparison across sites</b></td><td>The output compares sites, like Retail360 compared stores</td><td>A dashboard ranking faculties or colleges side by side</td></tr>
+        </tbody>
+      </table></div>
+      <div class="key">Your prototype can use sample data from two or three sites, real or simulated, to show that combining and comparing works.</div>
+    </section>
+
     <section class="panel" id="required">
       <span class="tag">Minimum requirements</span>
-      <h2 style="margin-top:6px">Six data engineering elements your project must show</h2>
+      <h2 style="margin-top:6px">Seven data engineering elements your project must show</h2>
       <div class="rc req five" style="grid-template-columns:repeat(3,minmax(0,1fr))">
         <div><span>01</span><h3>Two or more data sources</h3><p>For example Excel files, Google Forms, CSV exports, an API, logs or sensors. At least two, ideally in different formats.</p></div>
         <div><span>02</span><h3>A data flow diagram</h3><p>Show the full lifecycle: generation, ingestion, storage, transformation and serving.</p></div>
@@ -100,8 +122,9 @@
         <div><span>04</span><h3>Data quality rules</h3><p>Duplicates, missing values, formats of matric numbers and dates. Show the data before and after cleaning.</p></div>
         <div><span>05</span><h3>A serving output</h3><p>A dashboard, report or clean dataset that answers your stakeholder's questions.</p></div>
         <div><span>06</span><h3>Governance</h3><p>Who owns the data, who may access it, and how personal data is protected under the PDPA.</p></div>
+        <div><span>07</span><h3>Designed for many sites</h3><p>Combine data from at least two or three faculties, colleges or campuses, using a standard template and a site ID. A new site can be added without redesign.</p></div>
       </div>
-      <div class="key">Year 1 level: a working mini pipeline with sample data is enough. You do not need to build a full production system.</div>
+      <div class="key">Year 1 level: the brief asks for a <b>low-fidelity prototype</b>. A data flow diagram, a small sample dataset from two or three sites, and a dashboard mock-up or simulation are enough. You do not need to build a full production system.</div>
     </section>
 
     <section class="panel" id="flow">
@@ -118,21 +141,60 @@
       <p style="margin-top:14px">Revise the lifecycle in <a href="../topic-03/index.html">Topic 3</a>, ingestion in <a href="../topic-10/index.html">Topic 10</a> and governance in <a href="../topic-13/index.html">Topic 13</a>.</p>
     </section>
 
+    <section class="panel" id="phases">
+      <span class="tag">Design Thinking + data engineering</span>
+      <h2 style="margin-top:6px">Where data engineering fits in the five phases</h2>
+      <p>The project brief sets the expected output of each phase. Keep every one of them, and add the data engineering element shown on the right. Nothing in the brief is replaced.</p>
+      <div class="table-scroll"><table>
+        <thead><tr><th>Phase</th><th>Expected output (project brief)</th><th>Add this data engineering element</th></tr></thead>
+        <tbody>
+          <tr><td><b>1. Empathize</b></td><td>Survey or interview data, observation notes, photos; possible questions and answers for users; the composite character</td><td>Ask users and staff at <b>two or more sites</b> what data they record, where, in what format and how often. Collect sample files or screenshots. Build a <b>data source inventory</b> (source, owner, format, frequency, site).</td></tr>
+          <tr><td><b>2. Define</b></td><td>Problem statement, persona, user journey map; the list of needs stated as verbs</td><td>State the <b>data problem</b>, for example "Faculty officers need to combine attendance from every club without retyping it." Mark on the journey map where data is retyped, delayed, duplicated or lost.</td></tr>
+          <tr><td><b>3. Ideate</b></td><td>Mind map or idea sketches; a list of 3–5 potential solutions; the selected solution</td><td>For each idea, sketch how data would flow from the sites to the user. Choose the idea that best combines data from many sites with the least manual work, and explain why.</td></tr>
+          <tr><td><b>4. Prototype</b> (low-fidelity)</td><td>Mock-up, diagram or simulation; dashboard mock-up; data flow diagram; how the prototype was developed</td><td>The <b>data flow diagram</b> (generation to serving), the <b>standard template</b> with a site ID, <b>quality rules</b> with sample data before and after cleaning, and a <b>dashboard mock-up</b> that compares sites.</td></tr>
+          <tr><td><b>5. Test</b></td><td>Feedback summary; final recommendations; testing the prototype with users</td><td>Test with users from <b>different sites</b>: can they find their answer, do the numbers match their own records, and is anything missing? Record changes to the template, rules or dashboard.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="panel" id="deliverables">
+      <span class="tag">Show it in every deliverable</span>
+      <h2 style="margin-top:6px">Report, video and Pecha Kucha slides</h2>
+      <div class="table-scroll"><table>
+        <thead><tr><th>Deliverable</th><th>Where the data engineering elements appear</th></tr></thead>
+        <tbody>
+          <tr><td><b>Report</b> (1000–1500 words)</td><td><b>Introduction:</b> why the problem is about data across many sites. <b>Problem, solution and team working:</b> the data problem, your solution and its data flow. <b>Design thinking evidence:</b> the phase-by-phase elements above. Put the data source inventory, quality rules and before/after samples in <b>tables</b>, and the data flow diagram and dashboard in <b>figures</b> (tables and figures are not counted in the word limit). <b>Task of each member:</b> include data tasks such as collecting samples, cleaning and drawing the diagram in the GitHub log.</td></tr>
+          <tr><td><b>Video</b> (4–5 minutes)</td><td>Show the data flow diagram and walk through it; show sample data before and after cleaning; show the dashboard comparing sites.</td></tr>
+          <tr><td><b>Pecha Kucha</b> (2–3 minutes)</td><td>Give at least one slide to the data flow and one to the dashboard or results.</td></tr>
+        </tbody>
+      </table></div>
+      <h3 style="margin-top:18px;color:var(--maroon)">How this links to the rubric</h3>
+      <p>The rubrics in the <a href="project-design-thinking.html">project brief</a> do not change. The data engineering elements are how you meet them well:</p>
+      <ul class="tips">
+        <li><b>Contents:</b> the problem and solution are explained through the data and its flow</li>
+        <li><b>Empathy:</b> insights from users and data owners at several sites</li>
+        <li><b>Define:</b> the challenge is re-framed as a data need of a real user</li>
+        <li><b>Prototyping and Test:</b> the data flow and dashboard meet user needs and are tested with users</li>
+        <li><b>Use of tables and figures:</b> inventory, quality rules, samples, diagram and dashboard</li>
+        <li><b>Log activity:</b> data tasks recorded for each member in GitHub</li>
+      </ul>
+    </section>
+
     <section class="panel" id="examples">
       <span class="tag">Inspiration</span>
-      <h2 style="margin-top:6px">Eight example projects at UTM</h2>
+      <h2 style="margin-top:6px">Eight example projects across UTM</h2>
       <p>These examples follow the Retail360 pattern. Do not copy them: your stakeholder, problem and data must come from your own Empathize phase. Every group must still have a different title.</p>
-      <div class="ex"><article><h3>Cafe360: one view of campus café sales</h3><p class="who">Stakeholder: café operators and the residential college office</p><dl><dt>Problem</dt><dd>Each café keeps its own sales records; nobody can compare cafés or see what is wasted.</dd><dt>System (optional)</dt><dd>A simple order or waste form for café staff</dd><dt>Data sources</dt><dd>Daily sales in Excel, QR payment exports, waste form</dd><dt>Ingestion</dt><dd>Weekly batch upload; incremental by date</dd><dt>Quality rules</dt><dd>Standard menu names, no duplicate receipts, valid dates</dd><dt>Output</dt><dd>Dashboard: best sellers, peak hours, waste by café</dd></dl></article><article><h3>Lab Health Pipeline</h3><p class="who">Stakeholder: Faculty of Computing lab technicians</p><dl><dt>Problem</dt><dd>Lab bookings, fault reports and PC lists are kept separately, so busy or faulty labs are spotted late.</dd><dt>System (optional)</dt><dd>A fault-report form with a QR code on each PC</dd><dt>Data sources</dt><dd>Booking sheet, fault-report form, PC inventory list</dd><dt>Ingestion</dt><dd>Form responses daily; inventory as a full load each month</dd><dt>Quality rules</dt><dd>Valid PC and lab IDs, no empty fault types</dd><dt>Output</dt><dd>Usage and fault rate per lab; PCs that fail repeatedly</dd></dl></article><article><h3>Event Attendance Data Hub</h3><p class="who">Stakeholder: student clubs and the student affairs office</p><dl><dt>Problem</dt><dd>Attendance is collected on different forms and QR scans, with duplicates and wrong matric numbers.</dd><dt>System (optional)</dt><dd>A QR check-in page for events</dd><dt>Data sources</dt><dd>Google Forms, QR scan logs, club member lists</dd><dt>Ingestion</dt><dd>Batch after each event</dd><dt>Quality rules</dt><dd>Matric number format, de-duplication by matric and event, PDPA notice</dd><dt>Output</dt><dd>Clean attendance records for merit points; participation trends</dd></dl></article><article><h3>Study Space Occupancy</h3><p class="who">Stakeholder: the library</p><dl><dt>Problem</dt><dd>Students cannot find free study spaces, and the library does not know which areas are busiest.</dd><dt>System (optional)</dt><dd>A booking or check-in page for study rooms</dd><dt>Data sources</dt><dd>Room bookings, hourly head counts, student survey</dd><dt>Ingestion</dt><dd>Bookings daily; counts entered every hour</dd><dt>Quality rules</dt><dd>Valid room codes and times; counts within room capacity</dd><dt>Output</dt><dd>Busiest areas by hour and day; layout recommendations</dd></dl></article><article><h3>Shuttle Bus Insight</h3><p class="who">Stakeholder: the campus transport office</p><dl><dt>Problem</dt><dd>Students wait too long at some stops, but there is no evidence of where and when.</dd><dt>System (optional)</dt><dd>A short form for drivers or students to log trips and waiting times</dd><dt>Data sources</dt><dd>Bus timetable, passenger counts, student complaints</dd><dt>Ingestion</dt><dd>Daily batch from forms</dd><dt>Quality rules</dt><dd>Valid route and stop codes, realistic times</dd><dt>Output</dt><dd>Routes and time slots that need more buses</dd></dl></article><article><h3>Kolej Utility Monitor</h3><p class="who">Stakeholder: residential college management</p><dl><dt>Problem</dt><dd>Electricity and water bills rise, but nobody knows which block or month is unusual.</dd><dt>System (optional)</dt><dd>A meter-reading form for staff</dd><dt>Data sources</dt><dd>Monthly meter readings, weather data from the data.gov.my API</dd><dt>Ingestion</dt><dd>Monthly batch; weather by API</dd><dt>Quality rules</dt><dd>Readings never decrease; flag unusual jumps</dd><dt>Output</dt><dd>Usage trends by block; alerts for abnormal use</dd></dl></article><article><h3>Student Food Price Tracker</h3><p class="who">Stakeholder: students and the student representative council</p><dl><dt>Problem</dt><dd>Students feel campus food is expensive, but there is no data to compare.</dd><dt>System (optional)</dt><dd>A form to record campus menu prices</dd><dt>Data sources</dt><dd>Campus café prices, PriceCatcher open data on data.gov.my</dd><dt>Ingestion</dt><dd>Monthly batch download</dd><dt>Quality rules</dt><dd>Same item names and units across sources</dd><dt>Output</dt><dd>Campus prices compared with the market, by item</dd></dl></article><article><h3>Course Feedback Pipeline</h3><p class="who">Stakeholder: course coordinators</p><dl><dt>Problem</dt><dd>Feedback arrives through several forms and is hard to summarise.</dd><dt>System (optional)</dt><dd>A single feedback form for all sections</dd><dt>Data sources</dt><dd>Feedback forms from each section</dd><dt>Ingestion</dt><dd>Batch at mid-semester and end of semester</dd><dt>Quality rules</dt><dd>Remove names and matric numbers (anonymise); standard course codes</dd><dt>Output</dt><dd>Main issues by course; governance: who may see raw comments</dd></dl></article></div>
+      <div class="ex"><article><h3>Cafe360: one view of campus café sales</h3><p class="who">Stakeholder: café operators and the residential college office</p><dl><dt>Problem</dt><dd>Each café keeps its own sales records; nobody can compare cafés or see what is wasted.</dd><dt>System (optional)</dt><dd>A simple order or waste form for café staff</dd><dt>Data sources</dt><dd>Daily sales in Excel, QR payment exports, waste form</dd><dt>Ingestion</dt><dd>Weekly batch upload; incremental by date</dd><dt>Quality rules</dt><dd>Standard menu names, no duplicate receipts, valid dates</dd><dt>Output</dt><dd>Dashboard: best sellers, peak hours, waste by café</dd><dt>Scale</dt><dd><b>All cafés in every residential college; ready for other campuses</b></dd></dl></article><article><h3>Lab Health Pipeline</h3><p class="who">Stakeholder: Faculty of Computing lab technicians</p><dl><dt>Problem</dt><dd>Lab bookings, fault reports and PC lists are kept separately, so busy or faulty labs are spotted late.</dd><dt>System (optional)</dt><dd>A fault-report form with a QR code on each PC</dd><dt>Data sources</dt><dd>Booking sheet, fault-report form, PC inventory list</dd><dt>Ingestion</dt><dd>Form responses daily; inventory as a full load each month</dd><dt>Quality rules</dt><dd>Valid PC and lab IDs, no empty fault types</dd><dt>Output</dt><dd>Usage and fault rate per lab; PCs that fail repeatedly</dd><dt>Scale</dt><dd><b>Labs in every faculty, then the Kuala Lumpur campus</b></dd></dl></article><article><h3>Event Attendance Data Hub</h3><p class="who">Stakeholder: student clubs and the student affairs office</p><dl><dt>Problem</dt><dd>Attendance is collected on different forms and QR scans, with duplicates and wrong matric numbers.</dd><dt>System (optional)</dt><dd>A QR check-in page for events</dd><dt>Data sources</dt><dd>Google Forms, QR scan logs, club member lists</dd><dt>Ingestion</dt><dd>Batch after each event</dd><dt>Quality rules</dt><dd>Matric number format, de-duplication by matric and event, PDPA notice</dd><dt>Output</dt><dd>Clean attendance records for merit points; participation trends</dd><dt>Scale</dt><dd><b>All clubs and faculties, for university-wide merit points</b></dd></dl></article><article><h3>Study Space Occupancy</h3><p class="who">Stakeholder: the library</p><dl><dt>Problem</dt><dd>Students cannot find free study spaces, and the library does not know which areas are busiest.</dd><dt>System (optional)</dt><dd>A booking or check-in page for study rooms</dd><dt>Data sources</dt><dd>Room bookings, hourly head counts, student survey</dd><dt>Ingestion</dt><dd>Bookings daily; counts entered every hour</dd><dt>Quality rules</dt><dd>Valid room codes and times; counts within room capacity</dd><dt>Output</dt><dd>Busiest areas by hour and day; layout recommendations</dd><dt>Scale</dt><dd><b>All library branches and faculty reading rooms</b></dd></dl></article><article><h3>Shuttle Bus Insight</h3><p class="who">Stakeholder: the campus transport office</p><dl><dt>Problem</dt><dd>Students wait too long at some stops, but there is no evidence of where and when.</dd><dt>System (optional)</dt><dd>A short form for drivers or students to log trips and waiting times</dd><dt>Data sources</dt><dd>Bus timetable, passenger counts, student complaints</dd><dt>Ingestion</dt><dd>Daily batch from forms</dd><dt>Quality rules</dt><dd>Valid route and stop codes, realistic times</dd><dt>Output</dt><dd>Routes and time slots that need more buses</dd><dt>Scale</dt><dd><b>All shuttle routes in JB, then the KL campus</b></dd></dl></article><article><h3>Kolej Utility Monitor</h3><p class="who">Stakeholder: residential college management</p><dl><dt>Problem</dt><dd>Electricity and water bills rise, but nobody knows which block or month is unusual.</dd><dt>System (optional)</dt><dd>A meter-reading form for staff</dd><dt>Data sources</dt><dd>Monthly meter readings, weather data from the data.gov.my API</dd><dt>Ingestion</dt><dd>Monthly batch; weather by API</dd><dt>Quality rules</dt><dd>Readings never decrease; flag unusual jumps</dd><dt>Output</dt><dd>Usage trends by block; alerts for abnormal use</dd><dt>Scale</dt><dd><b>All residential colleges; comparable with other universities</b></dd></dl></article><article><h3>Student Food Price Tracker</h3><p class="who">Stakeholder: students and the student representative council</p><dl><dt>Problem</dt><dd>Students feel campus food is expensive, but there is no data to compare.</dd><dt>System (optional)</dt><dd>A form to record campus menu prices</dd><dt>Data sources</dt><dd>Campus café prices, PriceCatcher open data on data.gov.my</dd><dt>Ingestion</dt><dd>Monthly batch download</dd><dt>Quality rules</dt><dd>Same item names and units across sources</dd><dt>Output</dt><dd>Campus prices compared with the market, by item</dd><dt>Scale</dt><dd><b>Several universities in Johor, with PriceCatcher as the market reference</b></dd></dl></article><article><h3>Course Feedback Pipeline</h3><p class="who">Stakeholder: course coordinators</p><dl><dt>Problem</dt><dd>Feedback arrives through several forms and is hard to summarise.</dd><dt>System (optional)</dt><dd>A single feedback form for all sections</dd><dt>Data sources</dt><dd>Feedback forms from each section</dd><dt>Ingestion</dt><dd>Batch at mid-semester and end of semester</dd><dt>Quality rules</dt><dd>Remove names and matric numbers (anonymise); standard course codes</dd><dt>Output</dt><dd>Main issues by course; governance: who may see raw comments</dd><dt>Scale</dt><dd><b>All courses and faculties; a template other universities can adopt</b></dd></dl></article></div>
     </section>
 
     <section class="panel" id="refocus">
       <span class="tag">Already have a title?</span>
       <h2 style="margin-top:6px">Refocus your idea, keep your stakeholder</h2>
-      <p>Most information system ideas can become data engineering projects without changing the stakeholder. Keep the system if it helps, and add the data flow around it.</p>
-      <div class="ba"><div class="b"><b>Before:</b> Lab booking app</div><i>→</i><div class="a"><b>After:</b> Lab usage pipeline that combines booking records, fault reports and the PC inventory to show real lab use</div></div>
-      <div class="ba"><div class="b"><b>Before:</b> Café complaint system</div><i>→</i><div class="a"><b>After:</b> Pipeline that combines complaints with sales data to find food-quality problems by café and time</div></div>
-      <div class="ba"><div class="b"><b>Before:</b> Club membership website</div><i>→</i><div class="a"><b>After:</b> Attendance data hub that cleans and de-duplicates records from several forms for merit points</div></div>
-      <div class="ba"><div class="b"><b>Before:</b> Parking finder app</div><i>→</i><div class="a"><b>After:</b> Parking occupancy dataset built from hourly counts and survey data, served as a busiest-times dashboard</div></div>
+      <p>Most information system ideas can become data engineering projects without changing the stakeholder. Keep the system if it helps, add the data flow around it, and scale it from one site to many.</p>
+      <div class="ba"><div class="b"><b>Before:</b> Lab booking app</div><i>→</i><div class="a"><b>After:</b> Lab usage pipeline for all faculty labs that combines booking records, fault reports and PC inventories, so labs can be compared</div></div>
+      <div class="ba"><div class="b"><b>Before:</b> Café complaint system</div><i>→</i><div class="a"><b>After:</b> Pipeline that combines complaints with sales data from every college café to find food-quality problems by café and time</div></div>
+      <div class="ba"><div class="b"><b>Before:</b> Club membership website</div><i>→</i><div class="a"><b>After:</b> University-wide attendance data hub that cleans and de-duplicates records from every club's forms for merit points</div></div>
+      <div class="ba"><div class="b"><b>Before:</b> Parking finder app</div><i>→</i><div class="a"><b>After:</b> Parking occupancy dataset for car parks across faculties, built from hourly counts and surveys, served as a comparison dashboard</div></div>
     </section>
 
     <section class="panel" id="tools">
@@ -154,13 +216,18 @@
       <h2 style="margin-top:6px">Self-check</h2>
       <ul class="check">
         <li>Our problem comes from a real stakeholder, and it is about data that is hard to collect, combine, trust or use.</li>
-        <li>We use at least two data sources, and we have described each one (owner, format, how often it changes).</li>
+        <li>We use at least two data sources from two or more sites, and we have described each one (owner, format, how often it changes).</li>
         <li>Our report includes a data flow diagram covering generation, ingestion, storage, transformation and serving.</li>
         <li>We state how data is ingested (batch or streaming, how often, full or incremental).</li>
         <li>We list our data quality rules and show sample data before and after cleaning.</li>
-        <li>Our prototype shows the data being used, for example a dashboard built from our cleaned sample data.</li>
+        <li>Our low-fidelity prototype shows the data being used, for example a dashboard mock-up built from our cleaned sample data.</li>
+        <li>Every phase (Empathize, Define, Ideate, Prototype, Test) still has the outputs listed in the project brief, plus its data engineering element.</li>
+        <li>The data flow diagram and dashboard appear in the report, the video and the Pecha Kucha slides.</li>
+        <li>Data tasks (collecting samples, cleaning, drawing the diagram) are recorded for each member in the GitHub log.</li>
         <li>We explain who owns the data, who can access it, and how personal data is protected.</li>
         <li>If we built a system, we explain how its data flows into the pipeline.</li>
+        <li>Our design works for several faculties, colleges or campuses, uses a standard template and a site ID, and a new site can be added without redesign.</li>
+        <li>Our output compares sites, as Retail360 compared its stores.</li>
       </ul>
     </section>
 </main>
