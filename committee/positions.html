@@ -17,7 +17,7 @@
         <div class="crumbs"><a href="index.html">Home</a> / Positions</div>
         <span class="eyebrow">Positions &amp; eligibility</span>
         <h1>Find the position that matches your academic title.</h1>
-        <p class="lede">Chair positions are open to senior academics. Committee member positions are open to all PhD holders.</p>
+        <p class="lede" id="posLede">Chair positions are open to senior academics. Committee member positions are open to all PhD holders.</p>
       </div>
     </section>
 
@@ -27,7 +27,7 @@
           <span class="eyebrow">Positions</span>
           <h2>Committee positions</h2>
         </div>
-        <div class="grid grid-4" id="roleCards"></div>
+        <div class="grid grid-3" id="roleCards"></div>
       </div>
     </section>
 
@@ -72,9 +72,11 @@
   <script>
   (function () {
     const { C, esc } = Portal;
-    const roles = Object.entries(C.roles);
+    const roles = Portal.openRoles;
+    const OPEN = Portal.openConfs;
+    if (roles.length <= 2) document.getElementById("roleCards").className = "grid grid-2";
     document.getElementById("roleCards").innerHTML = roles.map(([name, r], i) => {
-      const where = C.conferences.filter((c) => c.positions.some((p) => p.role === name));
+      const where = OPEN.filter((c) => c.positions.some((p) => p.role === name));
       const seats = where.reduce((n, c) => n + c.positions.find((p) => p.role === name).slots, 0);
       return `<div class="card num-card"><div class="n">${String(i + 1).padStart(2, "0")}</div>
         <h3>${esc(name)}</h3>
@@ -88,6 +90,8 @@
       `<thead><tr><th>Academic title</th>${roles.map(([n]) => `<th class="c">${esc(n)}</th>`).join("")}</tr></thead>
        <tbody>${C.titles.map((t) => `<tr><td><strong>${esc(t.short || t.label)}</strong></td>${roles.map(([, r]) =>
          t.rank >= r.minRank ? '<td class="c yes" aria-label="Eligible">✓</td>' : '<td class="c no" aria-label="Not eligible">—</td>').join("")}</tr>`).join("")}</tbody>`;
+    if (OPEN.length) document.getElementById("posLede").textContent =
+      `Positions currently open for ${OPEN.map((c) => c.short).join(", ")}. Chair positions are open to Associate Professors and above; committee member positions are open to all PhD holders.`;
     Portal.fillRole();
   })();
   </script>

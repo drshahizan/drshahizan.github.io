@@ -7,16 +7,30 @@
 
   if (!C.SCRIPT_URL) $("#demoBanner").hidden = false;
 
-  $("#eligList").innerHTML = Object.entries(C.roles).map(([n, r]) => `<li><strong>${esc(n)}</strong><br>${esc(r.requirement)}</li>`).join("");
+  $("#eligList").innerHTML = Portal.openRoles.map(([n, r]) => `<li><strong>${esc(n)}</strong><br>${esc(r.requirement)}</li>`).join("");
   $("#countries").innerHTML = ["Malaysia","China","Japan","Indonesia","Singapore","Thailand","Vietnam","Philippines","Brunei","India","Pakistan","Bangladesh","Sri Lanka","South Korea","Taiwan","Hong Kong","Australia","New Zealand","United Kingdom","Ireland","United States","Canada","Germany","France","Italy","Spain","Portugal","Netherlands","Sweden","Norway","Finland","Poland","Saudi Arabia","United Arab Emirates","Qatar","Jordan","Egypt","Turkey","Iran","Iraq","Nigeria","Kenya","South Africa","Brazil","Mexico"]
     .map((c) => `<option value="${c}">`).join("");
   $("#title").innerHTML = `<option value="">Select…</option>` + C.titles.map((t) => `<option value="${esc(t.value)}">${esc(t.label)}</option>`).join("");
-  $("#conference").innerHTML = `<option value="">Select…</option>` + C.conferences.map((c) => `<option value="${c.id}">${esc(c.short)} · ${esc(c.city)}, ${esc(c.date)}</option>`).join("");
+  $("#conference").innerHTML = `<option value="">Select…</option>` + Portal.openConfs.map((c) => `<option value="${c.id}">${esc(c.short)} · ${esc(c.city)}, ${esc(c.date)}</option>`).join("");
 
   // Pre-select from URL: apply.html?conf=ICBIS2027&role=General%20Chair
   const qs = new URLSearchParams(location.search);
   let wantedRole = qs.get("role") || "";
-  if (Portal.conf(qs.get("conf"))) $("#conference").value = qs.get("conf");
+  const asked = Portal.conf(qs.get("conf"));
+  if (asked && !Portal.isOpen(asked)) {
+    const box = $("#formError");
+    box.className = "alert alert-warn";
+    box.innerHTML = `Applications for <strong>${esc(asked.short)}</strong> are closed.` +
+      (Portal.openConfs.length ? ` You may apply for ${Portal.openConfs.map((c) => esc(c.short)).join(", ")} below.` : "");
+    box.hidden = false;
+    form.insertBefore(box, form.firstChild);
+    wantedRole = "";
+  } else if (asked) $("#conference").value = asked.id;
+  if (!$("#conference").value && Portal.openConfs.length === 1) $("#conference").value = Portal.openConfs[0].id;
+  if (!Portal.openConfs.length) {
+    form.innerHTML = '<p style="padding:24px 0;margin:0">There are no open calls at the moment. Please check back later.</p>';
+    return;
+  }
 
   function render() {
     const cf = Portal.conf($("#conference").value);
@@ -97,6 +111,7 @@
       consent: !!fd.get("consent"), photo: photoData
     };
     const box = $("#formError");
+    box.className = "alert alert-err";
     const errs = validate(d);
     if (errs.length) {
       box.innerHTML = "<strong>Please check the following:</strong><br>" + errs.map(esc).join("<br>");

@@ -12,6 +12,7 @@
   Portal.slotList = (cf, stats, withApply) => `<ul class="slots">${cf.positions.map((p) => {
     const s = Portal.open(stats, cf.id, p.role, p.slots);
     const full = s.open <= 0;
+    if (!Portal.isOpen(cf)) return `<li><span>${esc(p.role)}</span><span class="badge">${p.slots} seat${p.slots > 1 ? "s" : ""}</span></li>`;
     return `<li><span>${esc(p.role)}</span>
       <span>${full ? '<span class="badge full">Filled</span>' : `<span class="badge">${s.open} of ${p.slots} open</span>`}
       ${withApply ? ` <a class="btn btn-outline btn-sm" href="apply.html?conf=${cf.id}&role=${encodeURIComponent(p.role)}">Apply</a>` : ""}</span>
@@ -30,10 +31,27 @@
         ${Portal.slotList(cf, stats, false)}
         <div class="actions">
           <a class="btn btn-navy btn-sm" href="${cf.page}">Conference details</a>
-          <a class="btn btn-outline btn-sm" href="apply.html?conf=${cf.id}">Apply for ${esc(cf.short)}</a>
+          <a class="btn btn-outline btn-sm" href="apply.html?conf=${cf.id}">Apply</a>
         </div>
       </div>
     </article>`;
+
+  // Track list card for a single open conference on the home page.
+  Portal.tracksCard = (cf) => `
+    <article class="card">
+      <span class="kicker">${esc(cf.short)} tracks</span>
+      <h3 style="margin:.35em 0 .7em">Choose the track(s) closest to your expertise</h3>
+      <ol class="tracks">${cf.tracks.map((t) => `<li>${esc(t)}</li>`).join("")}</ol>
+      <p class="small muted" style="margin:14px 0 0">Committee members advise within their chosen tracks. The role is advisory and flexible.</p>
+    </article>`;
+
+  // Compact list of closed calls.
+  Portal.closedList = (list) => `<div class="closed-list">${list.map((cf) => `
+    <a class="closed-row" href="${cf.page}">
+      <span><strong>${esc(cf.short)}</strong> <span class="muted">· ${esc(cf.name)}</span></span>
+      <span class="muted small">${esc(cf.date)} · ${esc(cf.city)}</span>
+      <span class="badge full">Closed</span>
+    </a>`).join("")}</div>`;
 
   Portal.fillRole = () => {
     const rd = C.roleDescription;

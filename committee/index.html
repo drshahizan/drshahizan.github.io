@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Call for Committee Members · International Conferences 2027</title>
-  <meta name="description" content="Join the organizing and technical program committees of ICBIS 2027 (Shanghai) and ICAIFE 2027 (Tokyo).">
+  <title>Call for Committee Members · IoTCEAI 2027</title>
+  <meta name="description" content="Join the committee of IoTCEAI 2027, the 2nd International Conference on Internet of Things, Communication Engineering and Artificial Intelligence, Nanjing, May 14–16, 2027.">
   <meta name="theme-color" content="#0a1a33">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
@@ -16,8 +16,8 @@
       <div class="wrap hero-grid">
         <div>
           <span class="eyebrow">Call for committee members · 2027</span>
-          <h1>Serve on the committees of two international conferences.</h1>
-          <p class="lede">We invite professors, associate professors and PhD-holding academics to join the organizing and technical program committees of ICBIS 2027 and ICAIFE 2027. The role is advisory and flexible.</p>
+          <h1 id="heroTitle">Serve on the committee of an international conference.</h1>
+          <p class="lede" id="heroLede">We invite professors, associate professors and PhD-holding academics to join our conference committees. The role is advisory and flexible.</p>
           <div class="cta-row">
             <a href="apply.html" class="btn btn-gold">Apply now</a>
             <a href="positions.html" class="btn btn-line">Positions &amp; eligibility</a>
@@ -26,7 +26,7 @@
         <aside class="facts" aria-label="At a glance">
           <div class="fact">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg>
-            <div><small>Conferences</small><strong class="num" id="statConfs">2</strong></div>
+            <div><small id="statConfsLabel">Open call</small><strong id="statConfs"></strong></div>
           </div>
           <div class="fact">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.6c2 .7 3.2 2.6 3.6 5.4"/></svg>
@@ -34,7 +34,7 @@
           </div>
           <div class="fact">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
-            <div><small>Conference dates</small><strong id="statDates"></strong></div>
+            <div><small>Date &amp; venue</small><strong id="statDates"></strong></div>
           </div>
         </aside>
       </div>
@@ -43,11 +43,15 @@
     <section class="section">
       <div class="wrap">
         <div class="section-head">
-          <span class="eyebrow">The conferences</span>
-          <h2>Choose where you would like to serve</h2>
-          <p>Each conference has its own tracks and committee positions. Open the conference page for full details.</p>
+          <span class="eyebrow" id="openEyebrow">Open call</span>
+          <h2 id="openTitle">Committee positions</h2>
+          <p id="openIntro">Open the conference page for full details.</p>
         </div>
         <div class="grid grid-2" id="confCards"></div>
+        <div id="closedWrap" hidden style="margin-top:28px">
+          <span class="eyebrow">Closed calls</span>
+          <div id="closedList"></div>
+        </div>
       </div>
     </section>
 
@@ -85,7 +89,7 @@
 
     <section class="cta-band">
       <div class="wrap">
-        <div><h2>Ready to apply?</h2><p>One application per conference. You may apply to both.</p></div>
+        <div><h2>Ready to apply?</h2><p>It takes about five minutes.</p></div>
         <a href="apply.html" class="btn btn-gold">Go to application form</a>
       </div>
     </section>

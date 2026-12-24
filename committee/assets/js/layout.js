@@ -4,10 +4,11 @@
   const C = window.APP_CONFIG;
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const page = document.body.dataset.page || "";
+  const OPEN = C.conferences.filter((c) => c.status !== "closed");
 
   const nav = [
     { id: "home", href: "index.html", label: "Home" },
-    ...C.conferences.map((c) => ({ id: c.id, href: c.page, label: c.short })),
+    ...OPEN.map((c) => ({ id: c.id, href: c.page, label: c.short })),
     { id: "positions", href: "positions.html", label: "Positions" },
     { id: "faq", href: "faq.html", label: "FAQ" }
   ];
@@ -47,8 +48,8 @@
         <p><strong>${esc(C.site.name)}</strong><br>${esc(C.site.tagline)}</p>
       </div>
       <div>
-        <h4>Conferences</h4>
-        <ul>${C.conferences.map((c) => `<li><a href="${c.page}">${esc(c.short)}</a> <span>· ${esc(c.city)}</span></li>`).join("")}</ul>
+        <h4>Open calls</h4>
+        <ul>${OPEN.map((c) => `<li><a href="${c.page}">${esc(c.short)}</a> <span>· ${esc(c.city)}</span></li>`).join("")}</ul>
       </div>
       <div>
         <h4>For applicants</h4>
@@ -60,7 +61,7 @@
       </div>
       <div>
         <h4>Key dates</h4>
-        <ul>${C.conferences.map((c) => `<li>${esc(c.date)}<br><span>${esc(c.city)}, ${esc(c.country)}</span></li>`).join("")}</ul>
+        <ul>${OPEN.map((c) => `<li>${esc(c.date)}<br><span>${esc(c.city)}, ${esc(c.country)}</span></li>`).join("")}</ul>
       </div>
     </div>
     <div class="wrap footer-bottom">
@@ -75,6 +76,11 @@
     C, esc,
     rankOf: (title) => (C.titles.find((t) => t.value === title) || {}).rank || 0,
     conf: (id) => C.conferences.find((c) => c.id === id),
+    isOpen: (c) => !!c && c.status !== "closed",
+    openConfs: OPEN,
+    // Roles offered by at least one open conference, in config order.
+    openRoles: Object.entries(C.roles).filter(([n]) => OPEN.some((c) => c.positions.some((p) => p.role === n))),
+    closedConfs: C.conferences.filter((c) => c.status === "closed"),
     // Loads approved counts from the Apps Script; calls cb(stats) once or twice (cache, then fresh).
     loadStats(cb) {
       let cached = null;

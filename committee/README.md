@@ -1,12 +1,12 @@
 # Committee Portal — AiScholar Conferences 2027
 
-Laman jemputan jawatankuasa untuk ICBIS 2027 (Shanghai) dan ICAIFE 2027 (Tokyo). Staf akademik mengisi maklumat sendiri; data disimpan dalam Google Sheet.
+Laman jemputan jawatankuasa untuk IoTCEAI 2027 (Nanjing), ICBIS 2027 (Shanghai) dan ICAIFE 2027 (Tokyo). Staf akademik mengisi maklumat sendiri; data disimpan dalam Google Sheet.
 
 ## Peraturan kelayakan
 | Jawatan | Syarat |
 |---|---|
 | General Chair | Professor sahaja |
-| Publication Chair / Technical Program Chair | Associate Professor ke atas |
+| Publication Chair / Publication & Editor Chair / Technical Program Chair | Associate Professor ke atas |
 | Technical Program Committee Member | Professor, Associate Professor atau Dr |
 
 Peraturan disemak dua kali: di borang (pilihan yang tidak layak dikelabukan) dan di Apps Script (server).
@@ -14,6 +14,7 @@ Peraturan disemak dua kali: di borang (pilihan yang tidak layak dikelabukan) dan
 ## Struktur
 ```
 index.html              Laman utama
+iotceai-2027.html       Halaman IoTCEAI 2027
 icbis-2027.html         Halaman ICBIS 2027
 icaife-2027.html        Halaman ICAIFE 2027
 positions.html          Jawatan & jadual kelayakan
@@ -46,6 +47,13 @@ Tambah conference baru: tambah objek dalam `config.js` (termasuk `page`), salin 
 3. Upload semua fail (kecuali folder `apps-script` jika mahu) ke repo: **Add file → Upload files**.
 4. **Settings → Pages → Source: Deploy from a branch → main / (root)** → Save.
 5. Laman akan aktif dalam 1–2 minit di `https://<username>.github.io/committee-portal/`.
+
+## Buka / tutup conference
+Dalam `config.js`, setiap conference ada `status: "open"` atau `status: "closed"`.
+- **open**: muncul di menu, laman utama dan borang.
+- **closed**: halamannya kekal (pautan lama tidak rosak) tetapi berlabel "Applications closed", tiada butang Apply, dan tidak muncul dalam borang.
+
+Tutup juga di server: dalam `Code.gs`, tambah `closed: true` pada conference itu dalam `CONFERENCES`, kemudian deploy **New version**.
 
 ## Mengurus permohonan
 - Semua permohonan masuk ke tab **Applications** dengan status `Pending`.

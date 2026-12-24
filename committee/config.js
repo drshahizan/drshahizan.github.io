@@ -45,6 +45,10 @@ window.APP_CONFIG = {
       minRank: 2, requirement: "Associate Professor and above",
       summary: "Advises on the technical programme, tracks and review standards."
     },
+    "Publication & Editor Chair": {
+      minRank: 2, requirement: "Associate Professor and above",
+      summary: "Advises on publication quality, proceedings and editorial standards."
+    },
     "Technical Program Committee Member": {
       minRank: 1, requirement: "Professor, Associate Professor or Dr",
       summary: "Offers academic advice within one or more conference tracks."
@@ -53,7 +57,29 @@ window.APP_CONFIG = {
 
   conferences: [
     {
+      id: "IoTCEAI2027",
+      status: "open",      // "open" or "closed"
+      page: "iotceai-2027.html",
+      short: "IoTCEAI 2027",
+      edition: "2nd",
+      name: "The 2nd International Conference on Internet of Things, Communication Engineering and Artificial Intelligence",
+      date: "May 14–16, 2027",
+      city: "Nanjing",
+      country: "China",
+      website: "https://www.iotceai.org/",
+      tracks: [
+        "Intelligent Sensing & IoT",
+        "Optical Communications & Networking",
+        "Artificial Intelligence and Signal Processing"
+      ],
+      positions: [
+        { role: "Publication & Editor Chair", slots: 1 },
+        { role: "Technical Program Committee Member", slots: 5 }
+      ]
+    },
+    {
       id: "ICBIS2027",
+      status: "closed",
       page: "icbis-2027.html",
       short: "ICBIS 2027",
       edition: "6th",
@@ -76,6 +102,7 @@ window.APP_CONFIG = {
     },
     {
       id: "ICAIFE2027",
+      status: "closed",
       page: "icaife-2027.html",
       short: "ICAIFE 2027",
       edition: "4th",

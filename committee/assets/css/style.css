@@ -48,14 +48,14 @@ p{margin:0 0 1em}
 .logo-text strong{font-family:var(--serif);font-size:1.05rem;font-weight:600}
 .logo-text small{color:#9a7a12;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase}
 .site-nav{display:flex;align-items:center;gap:4px}
-.site-nav a:not(.btn){color:var(--muted);text-decoration:none;font-size:.93rem;padding:.5em .8em;border-radius:6px;position:relative}
+.site-nav a:not(.btn){white-space:nowrap;color:var(--muted);text-decoration:none;font-size:.93rem;padding:.5em .8em;border-radius:6px;position:relative}
 .site-nav a:not(.btn):hover{color:var(--navy-900)}
 .site-nav a[aria-current=page]:not(.btn){color:var(--navy-900);font-weight:600}
 .site-nav a[aria-current=page]:not(.btn)::after{content:"";position:absolute;left:.8em;right:.8em;bottom:-12px;height:2px;background:var(--gold-500)}
 .site-nav .btn{margin-left:10px}
 .nav-toggle{display:none;background:none;border:0;padding:8px;cursor:pointer}
 .nav-toggle span{display:block;width:22px;height:2px;background:var(--navy-900);margin:5px 0;transition:.2s}
-@media(max-width:900px){
+@media(max-width:1100px){
   .nav-toggle{display:block}
   .site-nav{position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;padding:8px 16px 18px;display:none;border-top:1px solid var(--line);box-shadow:var(--shadow)}
   .site-header.open .site-nav{display:flex}
@@ -221,3 +221,15 @@ input[type=file]{padding:.55em}
 .footer-bottom p{margin:0}
 .footer-bottom img{display:block}
 .site-footer .logo-mark{background:var(--gold-500);color:var(--navy-900)}
+
+.site-nav .btn{white-space:nowrap}
+/* Closed calls */
+.closed-list{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius)}
+.closed-row{display:grid;grid-template-columns:1fr auto auto;gap:6px 18px;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.closed-row:last-child{border-bottom:0}
+.closed-row:hover{background:var(--bg)}
+.closed-row strong{color:var(--navy-900)}
+@media(max-width:700px){.closed-row{grid-template-columns:1fr auto}.closed-row>.small{grid-column:1/-1;order:3}}
+.status-pill{display:inline-flex;align-items:center;gap:6px;font:600 .78rem var(--sans);padding:.3em .8em;border-radius:999px;background:#e6f4ec;color:var(--ok);margin-left:10px;vertical-align:middle}
+.status-pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.status-pill.closed{background:#fdecea;color:var(--err)}

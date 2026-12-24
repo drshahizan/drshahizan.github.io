@@ -5,16 +5,18 @@
   const cf = Portal.conf(main.dataset.conf);
   if (!cf) { main.innerHTML = '<div class="wrap section"><p>Conference not found.</p></div>'; return; }
   document.title = `${cf.short} · Call for Committee Members`;
+  const isOpen = Portal.isOpen(cf);
+  const others = Portal.openConfs;
 
   main.innerHTML = `
     <section class="hero page-hero">
       <div class="wrap hero-grid">
         <div>
           <div class="crumbs"><a href="index.html">Home</a> / ${esc(cf.short)}</div>
-          <span class="eyebrow">${esc(cf.short)} · ${esc(cf.edition)} edition</span>
+          <span class="eyebrow">${esc(cf.short)} · ${esc(cf.edition)} edition</span><span class="status-pill ${isOpen ? "" : "closed"}">${isOpen ? "Open for applications" : "Applications closed"}</span>
           <h1 style="max-width:26ch">${esc(cf.name)}</h1>
           <div class="cta-row">
-            <a href="apply.html?conf=${cf.id}" class="btn btn-gold">Apply for ${esc(cf.short)}</a>
+            ${isOpen ? `<a href="apply.html?conf=${cf.id}" class="btn btn-gold">Apply for ${esc(cf.short)}</a>` : ""}
             <a href="${esc(cf.website)}" class="btn btn-line" target="_blank" rel="noopener">Official website ↗</a>
           </div>
         </div>
@@ -31,11 +33,11 @@
         <div>
           <span class="eyebrow">Conference tracks</span>
           <h2>${cf.tracks.length} tracks</h2>
-          <p class="muted">You will be asked to choose one or more tracks that match your expertise.</p>
+          ${isOpen ? '<p class="muted">You will be asked to choose one or more tracks that match your expertise.</p>' : ""}
           <ol class="tracks">${cf.tracks.map((t) => `<li>${esc(t)}</li>`).join("")}</ol>
         </div>
         <div class="card">
-          <span class="kicker">Open positions</span>
+          <span class="kicker">${isOpen ? "Open positions" : "Positions (call closed)"}</span>
           <h3 style="margin-top:.4em">Committee positions</h3>
           <div id="slotList"></div>
         </div>
@@ -62,10 +64,13 @@
 
     <section class="cta-band">
       <div class="wrap">
-        <div><h2>Join the ${esc(cf.short)} committee</h2><p>${esc(cf.date)} · ${esc(cf.city)}, ${esc(cf.country)}</p></div>
-        <a href="apply.html?conf=${cf.id}" class="btn btn-gold">Apply now</a>
+        ${isOpen
+          ? `<div><h2>Join the ${esc(cf.short)} committee</h2><p>${esc(cf.date)} · ${esc(cf.city)}, ${esc(cf.country)}</p></div>
+             <a href="apply.html?conf=${cf.id}" class="btn btn-gold">Apply now</a>`
+          : `<div><h2>This call is closed</h2><p>${others.length ? `Applications are open for ${others.map((o) => esc(o.short)).join(", ")}.` : "There are no open calls at the moment."}</p></div>
+             ${others.length ? `<a href="${others[0].page}" class="btn btn-gold">View ${esc(others[0].short)}</a>` : ""}`}
       </div>
     </section>`;
 
-  Portal.loadStats((stats) => { document.getElementById("slotList").innerHTML = Portal.slotList(cf, stats, true); });
+  Portal.loadStats((stats) => { document.getElementById("slotList").innerHTML = Portal.slotList(cf, stats, isOpen); });
 })();
