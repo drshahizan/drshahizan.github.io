@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ms" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Latihan 3B: Soalan Selaras CLO · Agentic AI dalam P&amp;P</title>
+<meta name="description" content="Bengkel hands-on Hari Agentic AI UTM: membina dan menguji ejen bantuan Pengajaran &amp; Pembelajaran menggunakan Google Gemini dan NotebookLM. 30 Disember 2026, Dewan Al-Ghazali, Pusat Islam UTM.">
+<meta name="theme-color" content="#8a1538">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Agentic AI dalam P&amp;P · Hari Agentic AI UTM">
+<meta property="og:url" content="https://drshahizan.github.io/agentic-pnp/latihan-3b-soalan-clo.html">
+<meta property="og:title" content="Latihan 3B: Soalan Selaras CLO · Agentic AI dalam P&amp;P">
+<meta property="og:description" content="Bengkel hands-on Hari Agentic AI UTM: membina dan menguji ejen bantuan Pengajaran &amp; Pembelajaran menggunakan Google Gemini dan NotebookLM. 30 Disember 2026, Dewan Al-Ghazali, Pusat Islam UTM.">
+<meta property="og:image" content="https://drshahizan.github.io/agentic-pnp/assets/images/poster-agentic-pnp.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://drshahizan.github.io/agentic-pnp/latihan-3b-soalan-clo.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="custom.css">
+<script defer src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script defer src="script.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Langkau ke kandungan utama</a>
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<header class="site-header" id="siteHeader">
+  <div class="nav-wrap">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">AI</span>
+      <span><b>Agentic AI dalam P&amp;P</b><small>Hari Agentic AI UTM</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Buka navigasi" aria-expanded="false"><i data-lucide="menu"></i></button>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Laman Utama</a>
+      <a href="tentatif.html">Tentatif</a>
+      <a href="generatif-vs-agentic.html">Konsep</a>
+      <a href="latihan.html">Latihan</a>
+      <a href="alat-ai.html">Alat AI</a>
+      <a href="prompt.html">Pusat Prompt</a>
+      <a href="permainan.html">Permainan</a>
+      <a href="etika.html">Etika &amp; Guna</a>
+      <a href="slaid.html">Slaid</a>
+      <a href="panduan.html">Panduan</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-button" id="themeToggle" aria-label="Tukar tema"><i data-lucide="moon"></i></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-hero">
+    <div class="container page-hero-grid">
+      <div>
+      <p class="eyebrow">LATIHAN 3B · 3.10 – 3.40 · BINA</p>
+      <h1>Soalan Selaras CLO</h1>
+      <p>Cipta Gemini Gem yang menjana soalan pentaksiran SCST1133 dipetakan kepada CLO, hasil pembelajaran Topik 10 dan aras Taksonomi Bloom.</p>
+      <div class="button-row" style="margin-top:22px"><a class="button" href="#langkah">Mula Latihan <i data-lucide="arrow-right"></i></a><a class="button button-outline" href="#selesai">Selesai jika…</a></div>
+      </div>
+      <aside class="hero-facts reveal" aria-label="Ringkasan Latihan">
+        <p class="hf-title">Ringkasan Latihan</p>
+        <ul>
+        <li><span class="hf-icon"><i data-lucide="timer"></i></span><span><small>Anggaran masa</small><b>30 minit</b></span></li>
+        <li><span class="hf-icon"><i data-lucide="signal"></i></span><span><small>Tahap</small><b>Sederhana · separa berdikari</b></span></li>
+        <li><span class="hf-icon"><i data-lucide="gem"></i></span><span><small>Platform</small><b>Gemini Gem</b></span></li>
+        <li><span class="hf-icon"><i data-lucide="package-check"></i></span><span><small>Hasil</small><b>Gem penjana soalan dan skema</b></span></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+  <section class="section section-tint">
+    <div class="container">
+      <div class="about-grid">
+        <div>
+          <div class="section-heading"><p class="eyebrow">OBJEKTIF</p><h2>Bina Gem yang menghasilkan soalan peperiksaan selaras OBE, lengkap dengan skema.</h2></div>
+          <div class="prose"><p>Peperiksaan akhir SCST1133 bernilai 30%. Setiap soalan perlu dipetakan kepada CLO untuk dokumentasi OBE dan akreditasi. Gem ini menghasilkan draf soalan yang sudah dipetakan, supaya pensyarah hanya perlu menyemak dan memperhalusi.</p></div>
+          <div class="trainer-tip"><img class="trainer-tip-photo" src="assets/images/penceramah.jpg" alt="" width="52" height="52"><div><p class="trainer-tip-label">Tip Penceramah, Dr. Shahizan</p><p>Gem ini mempercepat penyediaan draf, tetapi pensyarah tetap perlu menyemak setiap soalan. AI cenderung menghasilkan soalan yang kelihatan seperti aras tinggi tetapi sebenarnya hanya menguji ingatan.</p></div></div>
+        </div>
+        <aside class="integrity-card reveal">
+          <i data-lucide="database"></i>
+          <h3>Contoh kursus: SCST1133</h3>
+          <p>Contoh kursus yang digunakan semua peserta, supaya tiada siapa perlu menyediakan bahan. Lihat bahagian <b>Untuk fakulti anda</b> untuk contoh bidang lain. <a href="https://drshahizan.github.io/scst1133/" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline">Buka laman kursus →</a></p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="langkah">
+    <div class="container">
+      <div class="section-heading"><p class="eyebrow">LANGKAH LATIHAN</p><h2>Ikut mengikut nombor</h2></div>
+      <div class="pan-banner"><i data-lucide="life-buoy"></i><div><b>Belum pernah menggunakan alat ini?</b><br>Ikut <a href="panduan-2-cipta-gem.html">Panduan 2: Cipta Gem</a> dahulu. Setiap klik ditunjukkan dengan rajah.</div></div>
+      
+      <article class="sub-ex reveal" id="l3b-1">
+        <header><span class="sub-id">3B.1</span><h3>Cipta Gem</h3><span class="time-tag">~10 min</span></header>
+        <div class="sub-body"><p>Buka <b>gemini.google.com</b> → <b>Explore Gems</b> → <b>New Gem</b>. Namakan <i>"Penjana Soalan SCST1133"</i> dan tampal arahan di bawah ke dalam <b>Instructions</b>. CLO dan hasil pembelajaran sudah dimasukkan dalam arahan, jadi tiada fail perlu dilampirkan.</p></div>
+        
+      <div class="notebook-config-prompt">
+        <div class="notebook-config-head"><div><p class="eyebrow">ARAHAN GEM</p><h3>Penjana Soalan SCST1133</h3></div><button class="copy-output" type="button" data-copy="l3b1"><i data-lucide="copy"></i><span>Salin Arahan</span></button></div>
+<pre id="l3b1">Anda ialah pakar reka bentuk pentaksiran bagi kursus SCST1133 Data Engineering Ecosystem di Universiti Teknologi Malaysia, berasaskan Pendidikan Berasaskan Hasil (OBE).
+
+CLO KURSUS
+CLO1: Explain basic concepts of information technology and their role in supporting data-driven systems through systems thinking.
+CLO2: Construct a basic data engineering lifecycle by applying appropriate technologies, best practices and industry standards.
+CLO3: Develop a prototype that addresses the data engineering ecosystem by applying the data engineering lifecycle while demonstrating ethical principles and professional responsibilities.
+
+Hasil pembelajaran Topik 10 (Data Acquisition and Ingestion):
+1. Distinguish data acquisition from data ingestion in the data engineering lifecycle.
+2. Identify common data sources and classify data as structured, semi-structured or unstructured.
+3. Compare batch and streaming ingestion, and choose the right one for a scenario.
+4. Explain full load, incremental load, change data capture (CDC), push and pull.
+5. Describe data acquisition from APIs, the web and IoT, including legal and ethical limits.
+6. Explain reliability mechanisms: idempotency, schema contracts, checkpointing, dead-letter queues and backpressure.
+7. Compare batch, event-driven, Lambda, Kappa and medallion architectures.
+8. Apply quality checks and match an ingestion pattern to a latency SLA.
+
+APABILA PENSYARAH MEMINTA SOALAN
+1. Hasilkan soalan dalam jadual dengan lajur: No, Soalan, CLO, Hasil Pembelajaran Topik, Aras Bloom (C1–C6), Markah.
+2. Pastikan kata kerja soalan sepadan dengan aras Bloom yang diminta.
+3. Untuk aras C4 ke atas, gunakan senario kes (contohnya kafe kolej, bas kampus, data terbuka kerajaan).
+4. Sediakan skema jawapan dan pecahan markah bagi setiap soalan.
+5. Jika aras atau CLO tidak dinyatakan, tanya pensyarah dahulu.
+6. Akhiri dengan ringkasan taburan aras Bloom dan CLO.</pre>
+      </div>
+      </article>
+      <article class="sub-ex reveal" id="l3b-2">
+        <header><span class="sub-id">3B.2</span><h3>Jana soalan bagi dua aras</h3><span class="time-tag">~12 min</span></header>
+        <div class="sub-body"><p>Hantar prompt di bawah. Kemudian minta set kedua pada aras lain, contohnya <i>"Hasilkan 5 soalan objektif CLO1 aras C2 untuk Topik 10."</i></p></div>
+        
+      <div class="notebook-config-prompt">
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UJIAN</p><h3>Soalan CLO3 aras C4</h3></div><button class="copy-output" type="button" data-copy="l3b2"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+<pre id="l3b2">Hasilkan 3 soalan struktur untuk CLO3 pada aras C4 (Menganalisis) berdasarkan hasil pembelajaran 3 dan 6 Topik 10. Jumlah 20 markah.</pre>
+      </div>
+      </article>
+      <article class="sub-ex reveal" id="l3b-3">
+        <header><span class="sub-id">3B.3</span><h3>Semak kendiri</h3><span class="time-tag">~8 min</span></header>
+        <div class="sub-body"><p>Semak tiga perkara: (1) kata kerja sepadan dengan aras Bloom, contohnya <i>bandingkan</i> atau <i>analisis</i> untuk C4; (2) soalan benar-benar menguji hasil pembelajaran yang dinyatakan; (3) skema dan pecahan markah berjumlah 20.</p></div>
+        
+      </article>
+      <div class="hasil-box"><p class="eyebrow">CONTOH HASIL YANG DIJANGKA</p><figure class="dgm result"><div class="rs-win"><div class="rs-head">◆ Pakar Pentaksiran SCST1133</div><div class="rs-bub me">Buat 5 soalan kuiz tentang Topik 10…</div><div class="rs-bub"><table class="rs-tbl"><tr><th>No</th><th>Soalan</th><th>CLO</th><th>Bloom</th></tr><tr><td>1</td><td>Bezakan data acquisition dan ingestion…</td><td>CLO3</td><td>C2</td></tr><tr><td>2</td><td>Pilih batch atau streaming untuk laporan bulanan…</td><td>CLO3</td><td>C4</td></tr><tr><td>3</td><td>Terangkan CDC dengan contoh…</td><td>CLO3</td><td>C2</td></tr><tr><td colspan="4">…</td></tr></table></div></div><figcaption>Lakaran contoh hasil: Gem menjawab dalam jadual yang dipetakan kepada CLO dan aras Bloom.</figcaption></figure></div>
+      <div class="fak-box"><div class="section-heading"><p class="eyebrow">UNTUK FAKULTI ANDA</p><h2>Contoh mengikut bidang</h2><p class="prose">SCST1133 hanyalah contoh. Langkah yang sama berfungsi untuk mana-mana kursus. Gantikan bahagian dalam [kurungan] dalam templat di bawah.</p></div><div class="exercise-table-wrap"><table class="exercise-table"><thead><tr><th>Bidang</th><th>Contoh untuk kursus anda</th></tr></thead><tbody><tr><td><b><i data-lucide="cog" class="bid-ic"></i> Kejuruteraan</b></td><td>Soalan C4: bandingkan dua reka bentuk sambungan dan justifikasikan pilihan</td></tr><tr><td><b><i data-lucide="flask-conical" class="bid-ic"></i> Sains</b></td><td>Soalan C4: analisis data eksperimen dan kenal pasti punca ralat</td></tr><tr><td><b><i data-lucide="cpu" class="bid-ic"></i> Komputeran</b></td><td>Contoh bengkel: CLO3, Topik 10 SCST1133</td></tr><tr><td><b><i data-lucide="building-2" class="bid-ic"></i> Alam Bina</b></td><td>Soalan C5: nilai cadangan tapak berdasarkan kriteria kelestarian</td></tr><tr><td><b><i data-lucide="briefcase" class="bid-ic"></i> Pengurusan</b></td><td>Soalan C4: analisis penyata kewangan syarikat dalam kajian kes</td></tr><tr><td><b><i data-lucide="users" class="bid-ic"></i> Sains Sosial &amp; Pendidikan</b></td><td>Soalan C5: nilai keberkesanan satu strategi pengajaran berdasarkan bukti</td></tr></tbody></table></div>
+      <div class="notebook-config-prompt">
+        <div class="notebook-config-head"><div><p class="eyebrow">TEMPLAT UMUM · SEMUA FAKULTI</p><h3>Arahan Gem soalan selaras CLO untuk kursus anda</h3></div><button class="copy-output" type="button" data-copy="tpl4"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+<pre id="tpl4">Anda ialah pakar reka bentuk pentaksiran bagi kursus [KOD – NAMA KURSUS] di Universiti Teknologi Malaysia, berasaskan Pendidikan Berasaskan Hasil (OBE).
+
+CLO KURSUS
+[Tampal senarai CLO]
+
+APABILA PENSYARAH MEMINTA SOALAN
+1. Hasilkan soalan dalam jadual: No, Soalan, CLO, Aras Bloom (C1–C6), Markah.
+2. Pastikan kata kerja soalan sepadan dengan aras Bloom yang diminta.
+3. Untuk aras C4 ke atas, gunakan senario atau kes sebenar dalam bidang [BIDANG].
+4. Sediakan skema jawapan dan pecahan markah bagi setiap soalan.
+5. Jika aras atau CLO tidak dinyatakan, tanya pensyarah dahulu.
+6. Akhiri dengan ringkasan taburan aras Bloom dan CLO.</pre>
+      </div></div>
+      <div class="related-games"><b><i data-lucide="gamepad-2"></i> Permainan berkaitan:</b> <a href="permainan-pembina-arahan.html">Pembina Arahan Ejen</a></div>
+    </div>
+  </section>
+<section class="section"><div class="container"><div class="section-heading"><p class="eyebrow">STRUKTUR ARAHAN</p><h2>Anatomi arahan Gem yang baik</h2></div><figure class="dgm anatomy"><div class="an-box"><div class="an-line an-peranan"><span class="an-tag">Peranan</span><span class="an-txt">Anda ialah Pakar Pentaksiran bagi kursus SCST1133 Data Engineering Ecosystem di Universiti Teknologi Malaysia.</span></div><div class="an-line an-matlamat"><span class="an-tag">Matlamat</span><span class="an-txt">MATLAMAT: Bantu pensyarah menghasilkan soalan selaras CLO untuk peperiksaan akhir.</span></div><div class="an-line an-sumber"><span class="an-tag">Sumber</span><span class="an-txt">SUMBER: CLO1–CLO3 dan hasil pembelajaran Topik 10.</span></div><div class="an-line an-aliran"><span class="an-tag">Aliran kerja</span><span class="an-txt">ALIRAN KERJA: 1. Tanya CLO dan aras · 2. Jana soalan · 3. Semak kendiri · 4. Tanya "Teruskan?"</span></div><div class="an-line an-peraturan"><span class="an-tag">Peraturan</span><span class="an-txt">PERATURAN: Jangan guna bahan di luar kursus. Jika tidak pasti, nyatakan.</span></div><div class="an-line an-format"><span class="an-tag">Format</span><span class="an-txt">FORMAT: Jadual: No, Soalan, CLO, Aras Bloom, Skema.</span></div></div><figcaption>Anatomi arahan ejen yang baik. Matlamat dan aliran kerja ialah blok yang menjadikan ejen lebih agentic.</figcaption></figure></div></section>
+  <section class="section section-tint" id="selesai">
+    <div class="container">
+      <div class="programme-parts">
+        <article class="reveal">
+          <h3>✅ Selesai jika…</h3>
+          <p class="prose" style="font-size:14px">Klik setiap item apabila tercapai.</p>
+          <ul class="tick-list">
+<li>Gem dicipta dan disimpan</li>
+<li>Soalan dalam format jadual dengan CLO, hasil pembelajaran dan aras Bloom</li>
+<li>Soalan C4 menggunakan senario kes, bukan hafalan</li>
+<li>Skema dan pecahan markah lengkap</li>
+<li>Dua set soalan pada aras berbeza sudah dijana</li>
+          </ul>
+        </article>
+        <article class="reveal">
+          <h3>Masalah lazim</h3>
+          <div class="reading-groups faq-single">
+<details><summary>Soalan C4 sebenarnya hanya menguji ingatan?</summary><div><p>Minta: "Soalan 2 hanya menguji ingatan. Tulis semula dengan senario yang memerlukan pelajar membanding dua pilihan ingestion."</p></div></details>
+<details><summary>Gem tidak bertanya apabila CLO tidak dinyatakan?</summary><div><p>Tegaskan peraturan 5 dalam Instructions dan simpan semula Gem.</p></div></details>
+          </div>
+        </article>
+      </div>
+      <div class="verification-banner">
+        <i data-lucide="repeat"></i>
+        <div><b>Tukar ke kursus anda</b><br><span>Gantikan CLO dan hasil pembelajaran topik dalam Instructions dengan CLO kursus anda, atau lampirkan Rancangan Kursus di bahagian Knowledge.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <nav class="module-pager" aria-label="Navigasi latihan">
+<a class="module-pager-link module-pager-prev" href="latihan-3a-cari-kesilapan-pipeline.html"><i data-lucide="arrow-left"></i><span><small>Sebelum</small>Latihan 3A: Cari Kesilapan Pipeline</span></a>
+<a class="module-pager-hub" href="latihan.html"><i data-lucide="grid-3x3"></i> Semua Latihan</a>
+<a class="module-pager-link module-pager-next" href="latihan-3c-temu-bual-pengguna.html"><span><small>Seterusnya</small>Latihan 3C: Temu Bual Pengguna</span><i data-lucide="arrow-right"></i></a>
+      </nav>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-grid">
+    <div>
+      <h3 style="color:#fff">Agentic AI dalam P&amp;P</h3>
+      <p>Membina dan Menguji Ejen Bantuan Pengajaran &amp; Pembelajaran<br>Hari Agentic AI UTM · Universiti Teknologi Malaysia</p>
+    </div>
+    <div>
+      <h4>Bengkel</h4>
+      <a href="index.html#tentang">Tentang Sesi</a>
+      <a href="generatif-vs-agentic.html">Generatif vs Agentic</a>
+      <a href="tentatif.html">Tentatif</a>
+      <a href="index.html#penceramah">Penceramah</a>
+    </div>
+    <div>
+      <h4>Sumber</h4>
+      <a href="latihan.html">Latihan</a>
+      <a href="alat-ai.html">Alat AI</a>
+      <a href="prompt.html">Pusat Prompt</a>
+      <a href="permainan.html">Permainan</a>
+      <a href="slaid.html">Slaid</a>
+      <a href="panduan.html">Panduan Asas</a>
+      <a href="glosari.html">Glosari</a>
+    </div>
+    <div>
+      <h4>Acara</h4>
+      <span>30 Disember 2026</span>
+      <span>2.30 – 4.00 petang</span>
+      <span>Dewan Al-Ghazali, Pusat Islam UTM</span>
+      <span>Percuma · Staf akademik UTM semua fakulti</span>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© 2026 Agentic AI dalam P&amp;P · Hari Agentic AI UTM, Universiti Teknologi Malaysia.<br>Penceramah: Prof. Madya Ts. Dr. Mohd Shahizan bin Othman.</p>
+    <a class="visitor-badge" href="https://visitorbadge.io/status?path=https%3A%2F%2Fgithub.com%2Fdrshahizan" target="_blank" rel="noopener noreferrer">
+      <img src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fgithub.com%2Fdrshahizan&amp;labelColor=%23697689&amp;countColor=%23555555&amp;style=plastic" alt="Bilangan pelawat laman">
+    </a>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="Kembali ke atas"><i data-lucide="arrow-up"></i></button>
+
+</body>
+</html>

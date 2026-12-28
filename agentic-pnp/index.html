@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="ms" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Membina dan Menguji Ejen Bantuan Pengajaran &amp; Pembelajaran · Agentic AI UTM</title>
+<meta name="description" content="Bengkel hands-on Hari Agentic AI UTM: membina dan menguji ejen bantuan Pengajaran &amp; Pembelajaran menggunakan Google Gemini dan NotebookLM. 30 Disember 2026, Dewan Al-Ghazali, Pusat Islam UTM.">
+<meta name="theme-color" content="#8a1538">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Agentic AI dalam P&amp;P · Hari Agentic AI UTM">
+<meta property="og:url" content="https://drshahizan.github.io/agentic-pnp/">
+<meta property="og:title" content="Membina dan Menguji Ejen Bantuan Pengajaran &amp; Pembelajaran · Agentic AI UTM">
+<meta property="og:description" content="Bengkel hands-on Hari Agentic AI UTM: membina dan menguji ejen bantuan Pengajaran &amp; Pembelajaran menggunakan Google Gemini dan NotebookLM. 30 Disember 2026, Dewan Al-Ghazali, Pusat Islam UTM.">
+<meta property="og:image" content="https://drshahizan.github.io/agentic-pnp/assets/images/poster-agentic-pnp.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://drshahizan.github.io/agentic-pnp/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="custom.css">
+<script defer src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script defer src="script.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Langkau ke kandungan utama</a>
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<header class="site-header" id="siteHeader">
+  <div class="nav-wrap">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">AI</span>
+      <span><b>Agentic AI dalam P&amp;P</b><small>Hari Agentic AI UTM</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Buka navigasi" aria-expanded="false"><i data-lucide="menu"></i></button>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Laman Utama</a>
+      <a href="tentatif.html">Tentatif</a>
+      <a href="generatif-vs-agentic.html">Konsep</a>
+      <a href="latihan.html">Latihan</a>
+      <a href="alat-ai.html">Alat AI</a>
+      <a href="prompt.html">Pusat Prompt</a>
+      <a href="permainan.html">Permainan</a>
+      <a href="etika.html">Etika &amp; Guna</a>
+      <a href="slaid.html">Slaid</a>
+      <a href="panduan.html">Panduan</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-button" id="themeToggle" aria-label="Tukar tema"><i data-lucide="moon"></i></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div class="hero-copy reveal">
+        <p class="eyebrow">HARI AGENTIC AI UTM · SESI 2 · BENGKEL HANDS-ON</p>
+        <h1>Membina dan menguji<br><span>ejen bantuan Pengajaran &amp; Pembelajaran (P&amp;P)</span></h1>
+        <p class="hero-subtitle">Building and testing a teaching and learning assistant.</p>
+        <p class="hero-support">Bengkel 90 minit untuk pensyarah UTM dari semua fakulti membina ejen AI sendiri menggunakan Google Gemini dan NotebookLM, mengujinya secara berpasangan, dan merancang penggunaannya bersama pelajar secara beretika.</p>
+        <div class="phase-row"><span><b>01</b> Bina</span><span><b>02</b> Uji</span><span><b>03</b> Guna</span></div>
+        <div class="button-row">
+          <a class="button" href="latihan.html"><i data-lucide="sparkles"></i>Mula Latihan</a>
+          <a class="button button-outline" href="tentatif.html">Tentatif Penuh</a>
+        </div>
+        <div class="event-strip">
+          <div><i data-lucide="calendar-days"></i><span>Tarikh<b>Rabu, 30 Disember 2026</b></span></div>
+          <div><i data-lucide="clock-3"></i><span>Masa<b>2.30 – 4.00 petang</b></span></div>
+          <div><i data-lucide="map-pin"></i><span>Tempat<b>Dewan Al-Ghazali, Pusat Islam UTM</b></span></div>
+        </div>
+        <div class="countdown" id="countdown" aria-label="Kiraan detik ke sesi">
+          <div><b data-d>0</b><small>Hari</small></div><div><b data-h>00</b><small>Jam</small></div><div><b data-m>00</b><small>Minit</small></div><div><b data-s>00</b><small>Saat</small></div>
+        </div>
+      </div>
+      <button class="poster-card reveal" id="posterOpen" aria-label="Besarkan poster sesi">
+        <img src="assets/images/poster-agentic-pnp.webp" alt="Poster Membina dan menguji ejen bantuan Pengajaran &amp; Pembelajaran bersama tarikh, masa, tempat dan penceramah" width="1136" height="1420">
+        <span><i data-lucide="maximize-2"></i>Lihat poster</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="quick-links">
+    <div class="container quick-grid">
+      <a href="generatif-vs-agentic.html"><small>01</small><h2>Generatif vs Agentic</h2><p>Tiga kajian kes dan prompt untuk memahami perbezaannya.</p></a>
+      <a href="tentatif.html"><small>02</small><h2>Tentatif</h2><p>Aliran 90 minit mengikut fasa Bina, Uji dan Guna.</p></a>
+      <a href="latihan.html"><small>03</small><h2>Latihan</h2><p>Enam latihan bernombor dengan contoh untuk semua fakulti.</p></a>
+      <a href="#penceramah"><small>04</small><h2>Penceramah</h2><p>Kenali fasilitator sesi hands-on ini.</p></a>
+    </div>
+  </section>
+
+  <section class="section" id="tentang">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">TENTANG SESI</p>
+        <h2>Daripada chatbot kepada rakan pengajar.</h2>
+      </div>
+      <div class="about-grid">
+        <div class="prose">
+          <p>Kecerdasan buatan kini sudah melangkaui chatbot yang sekadar menjawab soalan. Agentic AI boleh diberi peranan, merancang langkah dan menggunakan bahan kursus untuk membantu pensyarah dan pelajar secara lebih bersasar.</p>
+          <p>Bengkel hands-on ini membimbing pensyarah Universiti Teknologi Malaysia membina ejen AI sendiri menggunakan <b>Google Gemini</b> (Gems dan Canvas) serta <b>NotebookLM</b>, dua platform yang dilanggan oleh UTM. Semua latihan menggunakan kursus <b>SCST1133 Data Engineering Ecosystem</b> sebagai contoh bahan yang sama untuk semua peserta, dan setiap latihan ada contoh serta templat untuk fakulti lain. Peserta akan membina pembantu kursus, permainan senario ingestion, penjana soalan selaras CLO atau simulasi temu bual pengguna, tanpa perlu menulis kod.</p>
+        </div>
+        <aside class="integrity-card reveal">
+          <i data-lucide="shield-check"></i>
+          <h3>AI membantu, pensyarah mengesahkan</h3>
+          <p>Ejen AI mempercepat kerja. Pensyarah kekal bertanggungjawab menyemak setiap jawapan, formula dan bahan sebelum dikongsi dengan pelajar.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tint" id="objektif">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">OBJEKTIF SESI</p>
+        <h2>Pada akhir sesi, anda dapat&hellip;</h2>
+      </div>
+      <div class="timeline">
+        <article class="reveal"><b>01</b><h3>Membezakan chatbot dan ejen</h3><p>Membezakan antara chatbot biasa dengan ejen Agentic AI dalam konteks Pengajaran dan Pembelajaran.</p></article>
+        <article class="reveal"><b>02</b><h3>Membina ejen sendiri</h3><p>Membina ejen AI menggunakan NotebookLM, Gemini Gems dan Gemini Canvas berdasarkan bahan kursus sendiri.</p></article>
+        <article class="reveal"><b>03</b><h3>Menguji dan menambah baik</h3><p>Menguji ejen dari segi ketepatan, keselamatan dan kesesuaian pedagogi, kemudian membaiki arahannya.</p></article>
+        <article class="reveal"><b>04</b><h3>Menggunakan secara beretika</h3><p>Merancang penggunaan ejen bersama pelajar selaras dengan integriti akademik dan privasi data.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="hasil">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">TIGA FASA</p>
+        <h2>Bina. Uji. Guna.</h2>
+      </div>
+      <div class="materials-grid">
+        <article class="resource-card reveal"><div class="resource-top"><i data-lucide="hammer"></i><b>01</b></div><small>BINA</small><h3>Bina ejen anda</h3><p>Pembantu kursus dalam NotebookLM dan satu ejen pilihan dengan Gemini Gems atau Canvas.</p></article>
+        <article class="resource-card reveal"><div class="resource-top"><i data-lucide="flask-conical"></i><b>02</b></div><small>UJI</small><h3>Uji berpasangan</h3><p>Rakan berlakon sebagai pelajar untuk menguji ketepatan, halusinasi dan cubaan meminta jawapan tugasan.</p></article>
+        <article class="resource-card reveal"><div class="resource-top"><i data-lucide="graduation-cap"></i><b>03</b></div><small>GUNA</small><h3>Guna bersama pelajar</h3><p>Kongsi melalui UTM e-Learning dengan mengambil kira etika, integriti akademik dan privasi data.</p></article>
+      </div>
+      <div class="verification-banner">
+        <i data-lucide="package-check"></i>
+        <div><b>Bawa pulang dua ejen AI yang sudah diuji</b><br><span>Satu Pembantu Kursus dan satu ejen pilihan anda sendiri. Lihat semua <a href="latihan.html" style="color:#fff;text-decoration:underline">latihan bengkel</a>.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tint" id="gelung">
+    <div class="container">
+      <div class="about-grid">
+        <div>
+          <div class="section-heading"><p class="eyebrow">BAGAIMANA EJEN BEKERJA</p><h2>Ejen bertindak. Pensyarah meluluskan.</h2></div>
+          <div class="prose"><p>Chatbot menunggu arahan bagi setiap langkah. Ejen agentic diberi <b>matlamat</b>, lalu merancang, bertindak dan menyemak hasilnya sendiri. Pensyarah kekal memegang dua peranan penting: menetapkan matlamat dan meluluskan keputusan.</p><p>Lihat gelung ini bergerak dalam <a href="permainan-simulator-agentic.html" style="color:var(--blue);font-weight:700">Simulator Gelung Agentic →</a></p></div>
+        </div>
+        <div><figure class="dgm dgm-loop"><svg viewBox="-150 -30 820 500" role="img" aria-label="Gelung Agentic: Matlamat, Rancang, Bertindak, Semak, Lulus">
+<defs><marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-arrowhead"/></marker></defs>
+<path d="M307.2,77.6 A150,150 0 0,1 380.8,131.1" class="d-arc" marker-end="url(#arw)"/><path d="M410.0,220.9 A150,150 0 0,1 381.9,307.5" class="d-arc" marker-end="url(#arw)"/><path d="M305.5,362.9 A150,150 0 0,1 214.5,362.9" class="d-arc" marker-end="url(#arw)"/><path d="M138.1,307.5 A150,150 0 0,1 110.0,220.9" class="d-arc" marker-end="url(#arw)"/><path d="M139.2,131.1 A150,150 0 0,1 212.8,77.6" class="d-arc" marker-end="url(#arw)"/><circle cx="260" cy="220" r="70" class="d-core"/><text x="260" y="214" class="d-ct">Ejen</text><text x="260" y="236" class="d-cs">Agentic AI</text><g class="d-node human"><circle cx="260.0" cy="70.0" r="46"/><text x="260.0" y="66.0" class="d-t">Matlamat</text><text x="260.0" y="84.0" class="d-s">1</text></g><text x="260.0" y="-6.0" class="d-lab" text-anchor="middle">Pensyarah menetapkan hasil</text><g class="d-node"><circle cx="402.7" cy="173.6" r="46"/><text x="402.7" y="169.6" class="d-t">Rancang</text><text x="402.7" y="187.6" class="d-s">2</text></g><text x="490.2" y="152.9" class="d-lab" text-anchor="start">Ejen pecahkan kepada langkah</text><g class="d-node"><circle cx="348.2" cy="341.4" r="46"/><text x="348.2" y="337.4" class="d-t">Bertindak</text><text x="348.2" y="355.4" class="d-s">3</text></g><text x="402.2" y="410.1" class="d-lab" text-anchor="start">Guna sumber, data dan alat</text><g class="d-node"><circle cx="171.8" cy="341.4" r="46"/><text x="171.8" y="337.4" class="d-t">Semak</text><text x="171.8" y="355.4" class="d-s">4</text></g><text x="117.8" y="410.1" class="d-lab" text-anchor="end">Ejen menilai hasilnya sendiri</text><g class="d-node human"><circle cx="117.3" cy="173.6" r="46"/><text x="117.3" y="169.6" class="d-t">Lulus</text><text x="117.3" y="187.6" class="d-s">5</text></g><text x="29.8" y="152.9" class="d-lab" text-anchor="end">Pensyarah meluluskan</text>
+<g class="d-legend"><rect x="-30" y="440" width="14" height="14" rx="3" class="d-leg-h"/><text x="-10" y="452">Peranan pensyarah</text><rect x="150" y="440" width="14" height="14" rx="3" class="d-leg-a"/><text x="170" y="452">Peranan ejen</text></g></svg><figcaption>Gelung Agentic: ejen bertindak, pensyarah menetapkan matlamat dan meluluskan.</figcaption></figure></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="berubah">
+    <div class="container">
+      <div class="section-heading"><p class="eyebrow">APA YANG BERUBAH</p><h2>Kurang langkah berulang, lebih masa untuk mengajar.</h2></div>
+      <div class="exercise-table-wrap"><table class="exercise-table"><thead><tr><th>Tugas</th><th>Cara manual</th><th>Dengan ejen</th></tr></thead><tbody><tr><td><b>Menyediakan 10 soalan selaras CLO</b></td><td>Baca CLO → tulis soalan → semak aras Bloom → tulis skema → format jadual (5 langkah)</td><td>Tampal permintaan → semak dan perhalusi (2 langkah)</td></tr><tr><td><b>Menjawab soalan tarikh akhir pelajar</b></td><td>Baca emel → semak dokumen → balas satu demi satu, berulang kali</td><td>Pelajar tanya ejen 24 jam; pensyarah semak soalan yang luar biasa</td></tr><tr><td><b>Menganalisis kuiz untuk pemulihan</b></td><td>Kira peratus setiap soalan → cari corak → kumpul pelajar → tulis latihan (4 langkah)</td><td>Lampirkan fail → luluskan pelan → semak latihan (3 langkah)</td></tr><tr><td><b>Draf laporan CQI</b></td><td>Kira pencapaian CLO → banding sasaran → tulis analisis → tulis cadangan (4 langkah)</td><td>Lampirkan fail → semak pengiraan → sahkan draf (3 langkah)</td></tr></tbody></table></div><p class="prose" style="font-size:13.5px;margin-top:8px">Bilangan langkah ialah gambaran umum. Masa sebenar bergantung pada kursus, dan semakan pensyarah tetap diperlukan.</p>
+    </div>
+  </section>
+
+  <section class="section section-tint" id="sasaran">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">PESERTA SASARAN</p>
+        <h2>Untuk pensyarah semua fakulti.</h2>
+      </div>
+      <div class="workflow">
+        <article class="reveal"><b><i data-lucide="presentation"></i></b><h3>Pensyarah</h3><p>Kejuruteraan, sains, komputeran, alam bina, pengurusan, sains sosial dan pendidikan.</p></article>
+        <article class="reveal"><b><i data-lucide="clipboard-check"></i></b><h3>Penyelaras Kursus &amp; Program</h3><p>Yang menguruskan pentaksiran, OBE dan laporan CQI.</p></article>
+        <article class="reveal"><b><i data-lucide="sprout"></i></b><h3>Tanpa Pengalaman Teknikal</h3><p>Tiada kemahiran pengaturcaraan diperlukan.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="penceramah">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">PENCERAMAH</p>
+        <h2>Bimbingan pakar. Aplikasi praktikal.</h2>
+      </div>
+      <div class="people-grid">
+        <article class="speaker-card reveal">
+          <img class="avatar-photo" src="assets/images/penceramah.jpg" alt="Prof. Madya Ts. Dr. Mohd Shahizan bin Othman" width="120" height="120">
+          <div>
+            <small>PENCERAMAH</small>
+            <h3>Prof. Madya Ts. Dr. Mohd Shahizan bin Othman</h3>
+            <p class="affiliation">Fakulti Komputeran &amp; UTM Big Data Centre · Universiti Teknologi Malaysia</p>
+            <p>Prof. Madya Ts. Dr. Mohd Shahizan bin Othman ialah pensyarah di Fakulti Komputeran dan Felo UTM Big Data Centre. Kepakaran beliau merangkumi kecerdasan buatan, pembelajaran mesin, analitik data raya, kejuruteraan data dan orkestrasi multi-ejen LLM. Beliau merupakan bekas Pengarah UTM Digital dan tersenarai dalam World's Top 5% Scientists 2025.</p>
+            <p>Untuk maklumat lanjut tentang kursus pendek lain, lihat <a href="https://github.com/drshahizan" target="_blank" rel="noopener noreferrer" style="color:var(--blue);font-weight:700">github.com/drshahizan →</a></p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tint" id="persediaan">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">PERSEDIAAN</p>
+        <h2>Datang bersedia. Pulang dengan hasil.</h2>
+      </div>
+      <div class="programme-parts">
+        <article class="reveal">
+          <h3>Apa yang perlu dibawa</h3>
+          <ul class="check-list">
+            <li>Komputer riba yang dicas penuh</li>
+            <li>Akaun Google UTM yang aktif (sudah log masuk di pelayar)</li>
+            <li>Belum pernah guna Gemini? Ikut <a href="panduan.html" style="color:var(--blue);font-weight:700">Panduan Asas</a> (10 minit) sebelum hadir</li>
+            <li>Tiada bahan wajib: semua latihan menggunakan laman SCST1133</li>
+            <li>(Pilihan) Rancangan Kursus sendiri untuk langkah "Tukar ke kursus anda"</li>
+          </ul>
+        </article>
+        <article class="reveal">
+          <h3>Apa yang anda bawa pulang</h3>
+          <ul class="check-list">
+            <li>Pembantu Kursus dalam NotebookLM</li>
+            <li>Satu ejen pilihan: permainan pipeline, penjana soalan CLO atau temu bual pengguna</li>
+            <li>Prompt templat yang boleh diguna semula untuk kursus lain</li>
+            <li>Senarai semak pengujian dan prinsip etika penggunaan AI</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">SOALAN LAZIM</p>
+        <h2>Ketahui apa yang dijangka.</h2>
+      </div>
+      <div class="reading-groups">
+        <details><summary>Perlukah saya tahu pengaturcaraan?</summary><div><p>Tidak. Semua aktiviti menggunakan arahan dalam bahasa biasa. Gemini Canvas menulis kod untuk anda.</p></div></details>
+        <details><summary>Saya tidak pernah menggunakan Gemini. Bolehkah saya ikut?</summary><div><p>Boleh. Ikut <a href="panduan.html">Panduan Asas</a>: empat panduan klik demi klik dengan rajah, serta Kad Rujukan Pantas untuk dicetak. Fasilitator juga akan membantu semasa bengkel.</p></div></details>
+        <details><summary>Siapa yang boleh hadir?</summary><div><p>Bengkel ini untuk staf akademik UTM dari semua fakulti. Pelajar tidak terlibat dalam sesi ini.</p></div></details>
+        <details><summary>Saya bukan dari bidang komputeran. Sesuaikah?</summary><div><p>Sesuai. Kursus SCST1133 hanya digunakan sebagai contoh bahan yang sama untuk semua peserta. Setiap latihan ada contoh untuk kejuruteraan, sains, alam bina, pengurusan, serta sains sosial dan pendidikan, berserta templat umum untuk kursus anda.</p></div></details>
+        <details><summary>Adakah ada bayaran?</summary><div><p>Tiada. Penyertaan adalah percuma.</p></div></details>
+        <details><summary>Platform apa yang digunakan?</summary><div><p>Google Gemini (Gems dan Canvas) serta NotebookLM, yang diakses melalui akaun Google UTM. Lihat halaman <a href="alat-ai.html">Alat AI</a>.</p></div></details>
+        <details><summary>Bolehkah ejen dikongsi dengan pelajar?</summary><div><p>Boleh, melalui pautan perkongsian Gem, Canvas atau NotebookLM. Pastikan tetapan perkongsian Google Workspace UTM membenarkannya. Lihat halaman <a href="etika.html">Etika &amp; Guna</a>.</p></div></details>
+        <details><summary>Adakah data kursus saya selamat?</summary><div><p>Gunakan akaun Google UTM, bukan akaun peribadi. Jangan muat naik data peribadi pelajar, markah atau maklumat sulit.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section final-cta">
+    <div class="container">
+      <p class="eyebrow">BINA · UJI · GUNA</p>
+      <h2>Bina rakan pengajar AI anda sendiri.</h2>
+      <p>Sembilan puluh minit, dua ejen AI yang sudah diuji, sedia digunakan dalam kursus anda.</p>
+      <a class="button" href="latihan.html">Lihat Semua Latihan</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-grid">
+    <div>
+      <h3 style="color:#fff">Agentic AI dalam P&amp;P</h3>
+      <p>Membina dan Menguji Ejen Bantuan Pengajaran &amp; Pembelajaran<br>Hari Agentic AI UTM · Universiti Teknologi Malaysia</p>
+    </div>
+    <div>
+      <h4>Bengkel</h4>
+      <a href="index.html#tentang">Tentang Sesi</a>
+      <a href="generatif-vs-agentic.html">Generatif vs Agentic</a>
+      <a href="tentatif.html">Tentatif</a>
+      <a href="index.html#penceramah">Penceramah</a>
+    </div>
+    <div>
+      <h4>Sumber</h4>
+      <a href="latihan.html">Latihan</a>
+      <a href="alat-ai.html">Alat AI</a>
+      <a href="prompt.html">Pusat Prompt</a>
+      <a href="permainan.html">Permainan</a>
+      <a href="slaid.html">Slaid</a>
+      <a href="panduan.html">Panduan Asas</a>
+      <a href="glosari.html">Glosari</a>
+    </div>
+    <div>
+      <h4>Acara</h4>
+      <span>30 Disember 2026</span>
+      <span>2.30 – 4.00 petang</span>
+      <span>Dewan Al-Ghazali, Pusat Islam UTM</span>
+      <span>Percuma · Staf akademik UTM semua fakulti</span>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© 2026 Agentic AI dalam P&amp;P · Hari Agentic AI UTM, Universiti Teknologi Malaysia.<br>Penceramah: Prof. Madya Ts. Dr. Mohd Shahizan bin Othman.</p>
+    <a class="visitor-badge" href="https://visitorbadge.io/status?path=https%3A%2F%2Fgithub.com%2Fdrshahizan" target="_blank" rel="noopener noreferrer">
+      <img src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fgithub.com%2Fdrshahizan&amp;labelColor=%23697689&amp;countColor=%23555555&amp;style=plastic" alt="Bilangan pelawat laman">
+    </a>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="Kembali ke atas"><i data-lucide="arrow-up"></i></button>
+
+<div class="lightbox" id="posterLightbox" hidden>
+  <button id="posterClose" aria-label="Tutup poster"><i data-lucide="x"></i></button>
+  <img src="assets/images/poster-agentic-pnp.webp" alt="Poster sesi Membina dan menguji ejen bantuan Pengajaran &amp; Pembelajaran, diperbesarkan">
+</div>
+</body>
+</html>

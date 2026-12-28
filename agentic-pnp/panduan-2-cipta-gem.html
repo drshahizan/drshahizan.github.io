@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ms" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Panduan 2: Cipta Gem · Agentic AI dalam P&amp;P</title>
+<meta name="description" content="Bengkel hands-on Hari Agentic AI UTM: membina dan menguji ejen bantuan Pengajaran &amp; Pembelajaran menggunakan Google Gemini dan NotebookLM. 30 Disember 2026, Dewan Al-Ghazali, Pusat Islam UTM.">
+<meta name="theme-color" content="#8a1538">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Agentic AI dalam P&amp;P · Hari Agentic AI UTM">
+<meta property="og:url" content="https://drshahizan.github.io/agentic-pnp/panduan-2-cipta-gem.html">
+<meta property="og:title" content="Panduan 2: Cipta Gem · Agentic AI dalam P&amp;P">
+<meta property="og:description" content="Bengkel hands-on Hari Agentic AI UTM: membina dan menguji ejen bantuan Pengajaran &amp; Pembelajaran menggunakan Google Gemini dan NotebookLM. 30 Disember 2026, Dewan Al-Ghazali, Pusat Islam UTM.">
+<meta property="og:image" content="https://drshahizan.github.io/agentic-pnp/assets/images/poster-agentic-pnp.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://drshahizan.github.io/agentic-pnp/panduan-2-cipta-gem.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="custom.css">
+<script defer src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script defer src="script.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Langkau ke kandungan utama</a>
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<header class="site-header" id="siteHeader">
+  <div class="nav-wrap">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">AI</span>
+      <span><b>Agentic AI dalam P&amp;P</b><small>Hari Agentic AI UTM</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Buka navigasi" aria-expanded="false"><i data-lucide="menu"></i></button>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Laman Utama</a>
+      <a href="tentatif.html">Tentatif</a>
+      <a href="generatif-vs-agentic.html">Konsep</a>
+      <a href="latihan.html">Latihan</a>
+      <a href="alat-ai.html">Alat AI</a>
+      <a href="prompt.html">Pusat Prompt</a>
+      <a href="permainan.html">Permainan</a>
+      <a href="etika.html">Etika &amp; Guna</a>
+      <a href="slaid.html">Slaid</a>
+      <a href="panduan.html">Panduan</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-button" id="themeToggle" aria-label="Tukar tema"><i data-lucide="moon"></i></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-hero">
+    <div class="container page-hero-grid">
+      <div>
+      <p class="eyebrow">PANDUAN ASAS · UNTUK PENGGUNA BAHARU</p>
+      <h1>Cipta Gem</h1>
+      <p>Gem ialah versi Gemini yang anda beri peranan, arahan dan fail rujukan yang kekal. Anda cipta sekali, kemudian guna berulang kali. Panduan ini digunakan dalam Latihan 1, 3B, 3C dan 6.</p>
+      <div class="button-row" style="margin-top:22px"><a class="button" href="#langkah-1">Mula Langkah 1 <i data-lucide="arrow-down"></i></a><a class="button button-outline" href="panduan-kad-rujukan.html">Kad Rujukan Pantas</a></div>
+      </div>
+      <aside class="hero-facts reveal" aria-label="Ringkasan Panduan">
+        <p class="hf-title">Ringkasan Panduan</p>
+        <ul>
+        <li><span class="hf-icon"><i data-lucide="timer"></i></span><span><small>Masa</small><b>10 minit</b></span></li>
+        <li><span class="hf-icon"><i data-lucide="monitor"></i></span><span><small>Peranti</small><b>Komputer (Gem hanya boleh dicipta di laman web)</b></span></li>
+        <li><span class="hf-icon"><i data-lucide="list-ordered"></i></span><span><small>Langkah</small><b>10 langkah</b></span></li>
+        <li><span class="hf-icon"><i data-lucide="signal"></i></span><span><small>Tahap</small><b>Pemula</b></span></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="demo-show" data-demo hidden><div class="ds-head"><b><i data-lucide="play-circle"></i> Tonton demo ringkas</b><span class="ds-count"></span></div><div class="ds-stage"></div><p class="ds-cap"></p><div class="ds-ctrl"><button type="button" class="chip ds-prev">◀ Sebelum</button><button type="button" class="chip ds-play">⏸ Jeda</button><button type="button" class="chip ds-next">Seterusnya ▶</button></div></div>
+      <div class="alert" style="margin:0 0 28px"><i data-lucide="info"></i><p><b>Cara mengikut panduan ini:</b> buka laman ini di sebelah tab Gemini atau NotebookLM. Buat satu langkah, semak tanda <b>✓</b>, kemudian teruskan ke langkah seterusnya. Rajah ialah lakaran ringkas untuk menunjukkan kedudukan butang. Nombor dalam bulatan merah menunjukkan tempat untuk diklik.</p></div>
+      
+      <article class="pstep reveal" id="langkah-1">
+        <div class="pstep-text"><header><span class="sub-id">1</span><h3>Buka Gemini dan panel kiri</h3></header><div class="sub-body"><p>Pergi ke <code>gemini.google.com</code> (lihat Panduan 1). Jika panel kiri tidak kelihatan, klik ikon <b>☰</b> di penjuru kiri atas.</p></div><p class="pcheck">✓ Panel kiri dengan New chat dan Gems kelihatan.</p></div>
+        <figure class="mk"><div class="mk-win mk-split"><div class="mk-side"><span class="mk-ic hl" data-n="1">☰</span><span class="mk-item">✎ New chat</span><span class="mk-item">◆ Explore Gems</span><span class="mk-sub">Recent</span><span class="mk-item">Kuiz Topik 10…</span><span class="mk-item">Soalan CLO…</span></div><div class="mk-main"><div class="mk-row"><span></span><span class="mk-avatar">A</span></div><div class="mk-center"><div class="mk-hello">Hello</div><div class="mk-prompt"><span class="mk-plus">+</span><span class="mk-ph">Ask Gemini</span><span class="mk-send">➤</span></div></div></div></div><figcaption>Rajah ringkas. Paparan sebenar mungkin sedikit berbeza.</figcaption></figure>
+      </article>
+      <article class="pstep reveal" id="langkah-2">
+        <div class="pstep-text"><header><span class="sub-id">2</span><h3>Klik Explore Gems</h3></header><div class="sub-body"><p>Di panel kiri, klik <b>Explore Gems</b>. Pada sesetengah paparan, label ini ditulis <b>Gems</b> atau <b>Gem manager</b>, dengan ikon permata ◆.</p></div><p class="pcheck">✓ Halaman senarai Gem dibuka.</p></div>
+        <figure class="mk"><div class="mk-win mk-split"><div class="mk-side"><span class="mk-ic">☰</span><span class="mk-item">✎ New chat</span><span class="mk-item hl" data-n="2">◆ Explore Gems</span><span class="mk-sub">Recent</span><span class="mk-item">Kuiz Topik 10…</span><span class="mk-item">Soalan CLO…</span></div><div class="mk-main"><div class="mk-row"><span></span><span class="mk-avatar">A</span></div><div class="mk-center"><div class="mk-hello">Hello</div><div class="mk-prompt"><span class="mk-plus">+</span><span class="mk-ph">Ask Gemini</span><span class="mk-send">➤</span></div></div></div></div><figcaption>Rajah ringkas. Paparan sebenar mungkin sedikit berbeza.</figcaption></figure>
+      </article>
+      <article class="pstep reveal" id="langkah-3">
+        <div class="pstep-text"><header><span class="sub-id">3</span><h3>Klik New Gem</h3></header><div class="sub-body"><p>Klik butang <b>New Gem</b>.</p></div><p class="pcheck">✓ Penyunting Gem dibuka, dengan ruangan Name dan Instructions di kiri dan Preview di kanan.</p></div>
+        <figure class="mk"><div class="mk-win"><div class="mk-title">Gems</div><div class="mk-row"><span class="mk-btn hl" data-n="3">＋ New Gem</span></div><div class="mk-sub">My Gems</div><div class="mk-list"><span class="mk-item">◆ Pakar Pentaksiran SCST1133 <i class="">✎</i> <i class="">⤴</i></span><span class="mk-item">◆ Penjana Soalan</span></div></div><figcaption>Rajah ringkas pengurus Gem.</figcaption></figure>
+      </article>
+      <article class="pstep reveal" id="langkah-4">
+        <div class="pstep-text"><header><span class="sub-id">4</span><h3>Beri nama Gem</h3></header><div class="sub-body"><p>Klik ruangan <b>Name</b> dan taip nama yang jelas, contohnya <i>Pakar Pentaksiran SCST1133</i> atau <i>Penjana Soalan SKMM2323</i>.</p></div></div>
+        <figure class="mk"><div class="mk-win mk-split2"><div class="mk-form"><label>Name</label><div class="mk-input hl" data-n="4">Pakar Pentaksiran SCST1133</div><label>Instructions</label><div class="mk-input tall">Anda ialah Pakar Pentaksiran…</div><label>Knowledge</label><div class="mk-input">＋ Add files</div><div class="mk-row"><span></span><span class="mk-btn primary">Save</span></div></div><div class="mk-preview"><div class="mk-sub">Preview</div><div class="mk-bub">Buat 5 soalan kuiz…</div><div class="mk-prompt sm"><span class="mk-ph">Ask Gem</span></div></div></div><figcaption>Rajah ringkas penyunting Gem.</figcaption></figure>
+      </article>
+      <article class="pstep reveal" id="langkah-5">
+        <div class="pstep-text"><header><span class="sub-id">5</span><h3>Tampal arahan</h3></header><div class="sub-body"><p>Di laman latihan, klik <b>Salin Arahan</b>. Kembali ke tab Gemini, klik ruangan <b>Instructions</b>, kemudian tekan <kbd>Ctrl</kbd> + <kbd>V</kbd> (Windows) atau <kbd>⌘</kbd> + <kbd>V</kbd> (Mac).</p><p><b>Jangan</b> klik butang untuk Gemini menulis semula arahan (ikon pensel dengan bintang). Butang itu akan mengubah templat bengkel.</p></div><p class="pcheck">✓ Arahan penuh kelihatan dalam ruangan Instructions.</p></div>
+        <figure class="mk"><div class="mk-win mk-split2"><div class="mk-form"><label>Name</label><div class="mk-input">Pakar Pentaksiran SCST1133</div><label>Instructions</label><div class="mk-input tall hl" data-n="5">Anda ialah Pakar Pentaksiran…</div><label>Knowledge</label><div class="mk-input">＋ Add files</div><div class="mk-row"><span></span><span class="mk-btn primary">Save</span></div></div><div class="mk-preview"><div class="mk-sub">Preview</div><div class="mk-bub">Buat 5 soalan kuiz…</div><div class="mk-prompt sm"><span class="mk-ph">Ask Gem</span></div></div></div><figcaption>Rajah ringkas penyunting Gem.</figcaption></figure>
+      </article>
+      <article class="pstep reveal" id="langkah-6">
+        <div class="pstep-text"><header><span class="sub-id">6</span><h3>(Pilihan) Lampirkan fail rujukan</h3></header><div class="sub-body"><p>Tatal ke bawah ke bahagian <b>Knowledge</b>. Klik <b>Add files</b>, kemudian pilih <b>Upload files</b> untuk fail dari komputer atau <b>Drive</b> untuk fail Google Drive.</p><p>Latihan 1 dan 3B tidak memerlukan fail kerana CLO sudah ada dalam arahan.</p></div><p class="pcheck">✓ Nama fail muncul di bawah Knowledge.</p></div>
+        <figure class="mk"><div class="mk-win mk-split2"><div class="mk-form"><label>Name</label><div class="mk-input">Pakar Pentaksiran SCST1133</div><label>Instructions</label><div class="mk-input tall">Anda ialah Pakar Pentaksiran…</div><label>Knowledge</label><div class="mk-input hl" data-n="6">＋ Add files</div><div class="mk-row"><span></span><span class="mk-btn primary">Save</span></div></div><div class="mk-preview"><div class="mk-sub">Preview</div><div class="mk-bub">Buat 5 soalan kuiz…</div><div class="mk-prompt sm"><span class="mk-ph">Ask Gem</span></div></div></div><figcaption>Rajah ringkas penyunting Gem.</figcaption></figure>
+      </article>
+      <article class="pstep reveal" id="langkah-7">
+        <div class="pstep-text"><header><span class="sub-id">7</span><h3>Uji di panel Preview</h3></header><div class="sub-body"><p>Di panel <b>Preview</b> sebelah kanan, taip atau tampal prompt ujian daripada laman latihan, dan tekan <kbd>Enter</kbd>. Ini membolehkan anda menguji sebelum menyimpan.</p></div><p class="pcheck">✓ Gem menjawab mengikut arahan anda, contohnya dalam bentuk jadual.</p></div>
+        <figure class="mk"><div class="mk-win mk-split2"><div class="mk-form"><label>Name</label><div class="mk-input">Pakar Pentaksiran SCST1133</div><label>Instructions</label><div class="mk-input tall">Anda ialah Pakar Pentaksiran…</div><label>Knowledge</label><div class="mk-input">＋ Add files</div><div class="mk-row"><span></span><span class="mk-btn primary">Save</span></div></div><div class="mk-preview hl" data-n="7"><div class="mk-sub">Preview</div><div class="mk-bub">Buat 5 soalan kuiz…</div><div class="mk-prompt sm"><span class="mk-ph">Ask Gem</span></div></div></div><figcaption>Rajah ringkas penyunting Gem.</figcaption></figure>
+      </article>
+      <article class="pstep reveal" id="langkah-8">
+        <div class="pstep-text"><header><span class="sub-id">8</span><h3>Klik Save</h3></header><div class="sub-body"><p>Klik butang <b>Save</b>. Gem kini disimpan dalam akaun anda.</p></div><p class="pcheck">✓ Mesej pengesahan muncul, atau anda kembali ke senarai Gem.</p></div>
+        <figure class="mk"><div class="mk-win mk-split2"><div class="mk-form"><label>Name</label><div class="mk-input">Pakar Pentaksiran SCST1133</div><label>Instructions</label><div class="mk-input tall">Anda ialah Pakar Pentaksiran…</div><label>Knowledge</label><div class="mk-input">＋ Add files</div><div class="mk-row"><span></span><span class="mk-btn primary hl" data-n="8">Save</span></div></div><div class="mk-preview"><div class="mk-sub">Preview</div><div class="mk-bub">Buat 5 soalan kuiz…</div><div class="mk-prompt sm"><span class="mk-ph">Ask Gem</span></div></div></div><figcaption>Rajah ringkas penyunting Gem.</figcaption></figure>
+      </article>
+      <article class="pstep reveal" id="langkah-9">
+        <div class="pstep-text"><header><span class="sub-id">9</span><h3>Guna semula Gem anda</h3></header><div class="sub-body"><p>Bila-bila masa, klik nama Gem anda di panel kiri atau dalam <b>Explore Gems</b>, di bawah <b>My Gems</b>. Sembang dengan Gem bermula, dan arahan anda sudah tersedia.</p></div><p class="pcheck">✓ Sembang baharu dibuka dengan nama Gem di bahagian atas.</p></div>
+        <figure class="mk"><div class="mk-win"><div class="mk-title">Gems</div><div class="mk-row"><span class="mk-btn">＋ New Gem</span></div><div class="mk-sub">My Gems</div><div class="mk-list"><span class="mk-item hl" data-n="9">◆ Pakar Pentaksiran SCST1133 <i class="">✎</i> <i class="">⤴</i></span><span class="mk-item">◆ Penjana Soalan</span></div></div><figcaption>Rajah ringkas pengurus Gem.</figcaption></figure>
+      </article>
+      <article class="pstep reveal" id="langkah-10">
+        <div class="pstep-text"><header><span class="sub-id">10</span><h3>Edit atau kongsi Gem</h3></header><div class="sub-body"><p>Dalam senarai Gem, klik ikon <b>pensel ✎</b> untuk mengedit arahan, atau ikon <b>kongsi ⤴</b> untuk mendapatkan pautan. Sebelum berkongsi dengan pelajar, semak tetapan akses dan uji pautan.</p></div><p class="pcheck">✓ Pautan perkongsian disalin.</p></div>
+        <figure class="mk"><div class="mk-win"><div class="mk-title">Gems</div><div class="mk-row"><span class="mk-btn">＋ New Gem</span></div><div class="mk-sub">My Gems</div><div class="mk-list"><span class="mk-item">◆ Pakar Pentaksiran SCST1133 <i class="">✎</i> <i class="hl" data-n="10">⤴</i></span><span class="mk-item">◆ Penjana Soalan</span></div></div><figcaption>Rajah ringkas pengurus Gem.</figcaption></figure>
+      </article>
+      
+    </div>
+  </section>
+  <section class="section section-tint">
+    <div class="container">
+      <div class="section-heading"><p class="eyebrow">JIKA TERSEKAT</p><h2>Masalah lazim</h2></div>
+      <div class="reading-groups">
+<details><summary>Explore Gems tiada di panel kiri</summary><div><p>Pastikan anda log masuk dengan akaun UTM (Panduan 1, langkah 4). Gem hanya boleh dicipta di laman web, bukan aplikasi telefon.</p></div></details>
+<details><summary>Butang Save tidak boleh diklik</summary><div><p>Pastikan ruangan Name sudah diisi.</p></div></details>
+<details><summary>Gem tidak mengikut arahan</summary><div><p>Klik pensel ✎ untuk mengedit, tambah peraturan yang lebih jelas, klik Save, kemudian mulakan sembang baharu dengan Gem itu.</p></div></details>
+<details><summary>Paparan saya berbeza daripada rajah</summary><div><p>Google sedang mengemas kini Gems, dan label serta susunan boleh berubah. Cari perkataan Gems, New Gem, Instructions dan Save.</p></div></details>
+      </div>
+      <div class="verification-banner"><i data-lucide="hand-helping"></i><div><b>Masih tersekat semasa bengkel?</b><br><span>Angkat tangan atau letakkan kad merah di atas meja. Fasilitator akan datang membantu.</span></div></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <nav class="module-pager" aria-label="Navigasi panduan">
+<a class="module-pager-link module-pager-prev" href="panduan-1-asas-gemini.html"><i data-lucide="arrow-left"></i><span><small>Sebelum</small>Panduan 1: Asas Gemini</span></a>
+<a class="module-pager-hub" href="panduan.html"><i data-lucide="grid-3x3"></i> Semua Panduan</a>
+<a class="module-pager-link module-pager-next" href="panduan-3-canvas.html"><span><small>Seterusnya</small>Panduan 3: Gemini Canvas</span><i data-lucide="arrow-right"></i></a>
+      </nav>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-grid">
+    <div>
+      <h3 style="color:#fff">Agentic AI dalam P&amp;P</h3>
+      <p>Membina dan Menguji Ejen Bantuan Pengajaran &amp; Pembelajaran<br>Hari Agentic AI UTM · Universiti Teknologi Malaysia</p>
+    </div>
+    <div>
+      <h4>Bengkel</h4>
+      <a href="index.html#tentang">Tentang Sesi</a>
+      <a href="generatif-vs-agentic.html">Generatif vs Agentic</a>
+      <a href="tentatif.html">Tentatif</a>
+      <a href="index.html#penceramah">Penceramah</a>
+    </div>
+    <div>
+      <h4>Sumber</h4>
+      <a href="latihan.html">Latihan</a>
+      <a href="alat-ai.html">Alat AI</a>
+      <a href="prompt.html">Pusat Prompt</a>
+      <a href="permainan.html">Permainan</a>
+      <a href="slaid.html">Slaid</a>
+      <a href="panduan.html">Panduan Asas</a>
+      <a href="glosari.html">Glosari</a>
+    </div>
+    <div>
+      <h4>Acara</h4>
+      <span>30 Disember 2026</span>
+      <span>2.30 – 4.00 petang</span>
+      <span>Dewan Al-Ghazali, Pusat Islam UTM</span>
+      <span>Percuma · Staf akademik UTM semua fakulti</span>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© 2026 Agentic AI dalam P&amp;P · Hari Agentic AI UTM, Universiti Teknologi Malaysia.<br>Penceramah: Prof. Madya Ts. Dr. Mohd Shahizan bin Othman.</p>
+    <a class="visitor-badge" href="https://visitorbadge.io/status?path=https%3A%2F%2Fgithub.com%2Fdrshahizan" target="_blank" rel="noopener noreferrer">
+      <img src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fgithub.com%2Fdrshahizan&amp;labelColor=%23697689&amp;countColor=%23555555&amp;style=plastic" alt="Bilangan pelawat laman">
+    </a>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="Kembali ke atas"><i data-lucide="arrow-up"></i></button>
+
+</body>
+</html>

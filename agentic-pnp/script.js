@@ -1,0 +1,130 @@
+"use strict";
+document.addEventListener("DOMContentLoaded",()=>{
+  if(window.lucide)lucide.createIcons();
+  const root=document.documentElement,header=document.getElementById("siteHeader"),progress=document.getElementById("scrollProgress"),back=document.getElementById("backTop"),menu=document.getElementById("menuToggle"),nav=document.getElementById("navLinks"),theme=document.getElementById("themeToggle");
+
+  // Tema terang / gelap
+  let saved=null;try{saved=localStorage.getItem("pnp-theme")}catch(e){}
+  if(saved)root.dataset.theme=saved;
+  const icon=()=>{if(!theme)return;theme.innerHTML=`<i data-lucide="${root.dataset.theme==="dark"?"sun":"moon"}"></i>`;if(window.lucide)lucide.createIcons()};
+  icon();
+  theme?.addEventListener("click",()=>{root.dataset.theme=root.dataset.theme==="dark"?"light":"dark";try{localStorage.setItem("pnp-theme",root.dataset.theme)}catch(e){}icon()});
+
+  // Menu mudah alih
+  menu?.addEventListener("click",()=>{const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open))});
+  nav?.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>nav.classList.remove("open")));
+
+  // Bar kemajuan tatal dan butang ke atas
+  const scroll=()=>{
+    const top=scrollY,max=document.documentElement.scrollHeight-innerHeight;
+    header?.classList.toggle("compact",top>25);
+    back?.classList.toggle("visible",top>500);
+    if(progress)progress.style.width=`${max>0?top/max*100:0}%`;
+  };
+  scroll();
+  addEventListener("scroll",scroll,{passive:true});
+  back?.addEventListener("click",()=>scrollTo({top:0,behavior:"smooth"}));
+
+  // Animasi muncul
+  const observer=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");observer.unobserve(e.target)}}),{threshold:.1});
+  document.querySelectorAll(".reveal").forEach(e=>observer.observe(e));
+
+  // Lightbox poster
+  const lightbox=document.getElementById("posterLightbox"),open=document.getElementById("posterOpen"),close=document.getElementById("posterClose");
+  const shut=()=>{if(lightbox){lightbox.hidden=true;document.body.style.overflow=""}};
+  open?.addEventListener("click",()=>{lightbox.hidden=false;document.body.style.overflow="hidden";close.focus()});
+  close?.addEventListener("click",shut);
+  lightbox?.addEventListener("click",e=>{if(e.target===lightbox)shut()});
+  addEventListener("keydown",e=>{if(e.key==="Escape")shut()});
+
+  // Butang salin prompt
+  document.addEventListener("click",async e=>{
+    const btn=e.target.closest("[data-copy]");if(!btn)return;
+    const src=document.getElementById(btn.dataset.copy);if(!src)return;
+    const text=src.innerText.trim();
+    try{await navigator.clipboard.writeText(text)}catch{const area=document.createElement("textarea");area.value=text;area.style.cssText="position:fixed;opacity:0";document.body.append(area);area.select();document.execCommand("copy");area.remove()}
+    const label=btn.querySelector("span"),old=label?label.textContent:"";
+    btn.classList.add("copied");if(label)label.textContent="Disalin ✓";
+    setTimeout(()=>{btn.classList.remove("copied");if(label)label.textContent=old},1800);
+  });
+
+  // Senarai semak boleh ditanda
+  document.querySelectorAll(".tick-list li").forEach(li=>li.addEventListener("click",()=>li.classList.toggle("done")));
+
+  // Kiraan detik
+  const cd=document.getElementById("countdown");
+  if(cd){
+    const target=new Date("2026-12-30T14:30:00+08:00").getTime(),pad=n=>String(n).padStart(2,"0");
+    const tick=()=>{const d=target-Date.now();
+      if(d<=0){cd.innerHTML='<p class="countdown-done">Sesi sedang berlangsung atau telah tamat. Terima kasih atas penyertaan anda!</p>';return}
+      cd.querySelector("[data-d]").textContent=Math.floor(d/864e5);
+      cd.querySelector("[data-h]").textContent=pad(Math.floor(d%864e5/36e5));
+      cd.querySelector("[data-m]").textContent=pad(Math.floor(d%36e5/6e4));
+      cd.querySelector("[data-s]").textContent=pad(Math.floor(d%6e4/1e3));
+      setTimeout(tick,1000)};
+    tick();
+  }
+
+  // Status menu aktif
+  const page=(location.pathname.split("/").pop()||"index.html").toLowerCase();
+  const sectionFor=page.startsWith("latihan")?"latihan.html":page.startsWith("permainan")?"permainan.html":page.startsWith("panduan")?"panduan.html":page;
+  nav?.querySelectorAll("a").forEach(a=>{
+    const [target,anchor]=(a.getAttribute("href")||"").toLowerCase().split("#");
+    const active=target===sectionFor&&!anchor;
+    a.classList.toggle("active",active);
+    if(active)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
+  });
+
+  // Breadcrumb
+  const pageNames={
+    "tentatif.html":"Tentatif","generatif-vs-agentic.html":"Generatif AI vs Agentic AI","latihan.html":"Latihan",
+    "latihan-0-persediaan.html":"Latihan 0: Persediaan","latihan-1-kenali-agentic.html":"Latihan 1: Kenali Agentic AI",
+    "latihan-2-pembantu-kursus.html":"Latihan 2: Pembantu Kursus","latihan-3a-cari-kesilapan-pipeline.html":"Latihan 3A: Cari Kesilapan Pipeline",
+    "latihan-3b-soalan-clo.html":"Latihan 3B: Soalan Selaras CLO","latihan-3c-temu-bual-pengguna.html":"Latihan 3C: Temu Bual Pengguna",
+    "latihan-4-uji-silang.html":"Latihan 4: Uji Silang","latihan-5-rancang-penggunaan.html":"Latihan 5: Rancang Penggunaan",
+    "latihan-6-lanjutan.html":"Latihan 6: Lanjutan",
+    "alat-ai.html":"Alat AI","prompt.html":"Pusat Prompt","permainan.html":"Permainan","panduan.html":"Panduan Asas","panduan-1-asas-gemini.html":"Panduan 1: Asas Gemini","panduan-2-cipta-gem.html":"Panduan 2: Cipta Gem","panduan-3-canvas.html":"Panduan 3: Gemini Canvas","panduan-4-notebooklm.html":"Panduan 4: NotebookLM","panduan-kad-rujukan.html":"Kad Rujukan Pantas","glosari.html":"Glosari","slaid.html":"Slaid","permainan-chatbot-atau-ejen.html":"Chatbot atau Ejen?","permainan-simulator-agentic.html":"Simulator Gelung Agentic","permainan-pembina-arahan.html":"Pembina Arahan Ejen","permainan-hakim-ejen.html":"Hakim Ejen","permainan-cari-kesilapan-pipeline.html":"Cari Kesilapan Pipeline","permainan-kalkulator-kualiti-data.html":"Kalkulator Kualiti Data","permainan-hukum-ohm.html":"Demo Hukum Ohm","etika.html":"Etika & Guna"
+  };
+  if(page!=="index.html"&&page!=="404.html"&&pageNames[page]){
+    const hero=document.querySelector("main > section:first-child");
+    const group=sectionFor!==page?`<a href="${sectionFor}">${pageNames[sectionFor]}</a><span aria-hidden="true">›</span>`:"";
+    const crumb=document.createElement("nav");
+    crumb.className="breadcrumbs";crumb.setAttribute("aria-label","Breadcrumb");
+    crumb.innerHTML=`<div class="container"><a href="index.html">Laman Utama</a><span aria-hidden="true">›</span>${group}<span aria-current="page">${pageNames[page]}</span></div>`;
+    hero?.before(crumb);
+  }
+
+  // Carian laman
+  const searchItems=Object.entries(pageNames).map(([url,title])=>({url,title,terms:(title+" "+url.replaceAll("-"," ")).toLowerCase()}));
+  const navActions=document.querySelector(".nav-actions");
+  if(navActions){
+    const sb=document.createElement("button");
+    sb.className="icon-button site-search-button";sb.type="button";
+    sb.setAttribute("aria-label","Cari dalam laman ini");sb.innerHTML='<i data-lucide="search"></i>';
+    navActions.prepend(sb);
+    const dialog=document.createElement("dialog");dialog.className="site-search-dialog";
+    dialog.innerHTML='<form method="dialog" class="site-search-head"><label for="siteSearchInput">Cari dalam laman ini</label><button class="icon-button" value="cancel" aria-label="Tutup carian"><i data-lucide="x"></i></button></form><div class="site-search-field"><i data-lucide="search"></i><input id="siteSearchInput" type="search" placeholder="Cari aktiviti, alat dan prompt…" autocomplete="off"></div><div class="site-search-results"><p>Mula menaip untuk mencari halaman.</p></div>';
+    document.body.append(dialog);
+    const input=dialog.querySelector("input"),results=dialog.querySelector(".site-search-results");
+    const render=()=>{const q=input.value.trim().toLowerCase();const m=q?searchItems.filter(x=>x.terms.includes(q)).slice(0,8):[];results.innerHTML=m.length?m.map(x=>`<a href="${x.url}"><span>${x.title}</span><i data-lucide="arrow-right"></i></a>`).join(""):(q?"<p>Tiada halaman sepadan.</p>":"<p>Mula menaip untuk mencari halaman.</p>");window.lucide?.createIcons()};
+    sb.addEventListener("click",()=>{dialog.showModal();setTimeout(()=>input.focus(),20)});
+    input.addEventListener("input",render);
+  }
+  // Demo slideshow (Panduan)
+  const ds=document.querySelector("[data-demo]");
+  if(ds){
+    const steps=[...document.querySelectorAll(".pstep")].filter(s=>s.querySelector("figure"));
+    if(steps.length){
+      ds.hidden=false;let k=0,playing=!matchMedia("(prefers-reduced-motion: reduce)").matches,t;
+      const stage=ds.querySelector(".ds-stage"),cap=ds.querySelector(".ds-cap"),cnt=ds.querySelector(".ds-count"),pb=ds.querySelector(".ds-play");
+      const show=()=>{const s=steps[k];stage.innerHTML=s.querySelector("figure .mk-win").outerHTML;const n=s.querySelector(".sub-id").textContent,h=s.querySelector("h3").textContent;cap.innerHTML=`<b>Langkah ${n}:</b> ${h}`;cnt.textContent=`${k+1}/${steps.length}`};
+      const go=d=>{k=(k+d+steps.length)%steps.length;show()};
+      const loop=()=>{clearInterval(t);if(playing)t=setInterval(()=>go(1),3500);pb.textContent=playing?"⏸ Jeda":"▶ Main"};
+      ds.querySelector(".ds-prev").onclick=()=>{go(-1);playing=false;loop()};
+      ds.querySelector(".ds-next").onclick=()=>{go(1);playing=false;loop()};
+      pb.onclick=()=>{playing=!playing;loop()};
+      show();loop();
+    }
+  }
+  if(window.lucide)lucide.createIcons();
+});

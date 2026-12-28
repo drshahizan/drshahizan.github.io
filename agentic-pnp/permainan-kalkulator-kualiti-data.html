@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ms" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kalkulator Pencapaian CLO · Agentic AI dalam P&amp;P</title>
+<meta name="description" content="Bengkel hands-on Hari Agentic AI UTM: membina dan menguji ejen bantuan Pengajaran &amp; Pembelajaran menggunakan Google Gemini dan NotebookLM. 30 Disember 2026, Dewan Al-Ghazali, Pusat Islam UTM.">
+<meta name="theme-color" content="#8a1538">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Agentic AI dalam P&amp;P · Hari Agentic AI UTM">
+<meta property="og:url" content="https://drshahizan.github.io/agentic-pnp/permainan-kalkulator-kualiti-data.html">
+<meta property="og:title" content="Kalkulator Pencapaian CLO · Agentic AI dalam P&amp;P">
+<meta property="og:description" content="Bengkel hands-on Hari Agentic AI UTM: membina dan menguji ejen bantuan Pengajaran &amp; Pembelajaran menggunakan Google Gemini dan NotebookLM. 30 Disember 2026, Dewan Al-Ghazali, Pusat Islam UTM.">
+<meta property="og:image" content="https://drshahizan.github.io/agentic-pnp/assets/images/poster-agentic-pnp.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://drshahizan.github.io/agentic-pnp/permainan-kalkulator-kualiti-data.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="custom.css">
+<script defer src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script defer src="script.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Langkau ke kandungan utama</a>
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<header class="site-header" id="siteHeader">
+  <div class="nav-wrap">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">AI</span>
+      <span><b>Agentic AI dalam P&amp;P</b><small>Hari Agentic AI UTM</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Buka navigasi" aria-expanded="false"><i data-lucide="menu"></i></button>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Laman Utama</a>
+      <a href="tentatif.html">Tentatif</a>
+      <a href="generatif-vs-agentic.html">Konsep</a>
+      <a href="latihan.html">Latihan</a>
+      <a href="alat-ai.html">Alat AI</a>
+      <a href="prompt.html">Pusat Prompt</a>
+      <a href="permainan.html">Permainan</a>
+      <a href="etika.html">Etika &amp; Guna</a>
+      <a href="slaid.html">Slaid</a>
+      <a href="panduan.html">Panduan</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-button" id="themeToggle" aria-label="Tukar tema"><i data-lucide="moon"></i></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-hero">
+    <div class="container page-hero-grid">
+      <div>
+      <p class="eyebrow">PERMAINAN 6 · OBE · SEMUA FAKULTI</p>
+      <h1>Kalkulator Pencapaian CLO</h1>
+      <p>Untuk semua pensyarah yang menyediakan laporan CQI. Gerakkan gelangsar untuk melihat peratus pencapaian CLO, sasaran dan jurang secara langsung, kemudian cuba lima cabaran.</p>
+      
+      </div>
+      <aside class="hero-facts reveal" aria-label="Tentang Permainan">
+        <p class="hf-title">Tentang Permainan</p>
+        <ul>
+        <li><span class="hf-icon"><i data-lucide="sliders-horizontal"></i></span><span><small>Gelangsar</small><b>Pelajar, mencapai ambang, ambang, sasaran</b></span></li>
+        <li><span class="hf-icon"><i data-lucide="sigma"></i></span><span><small>Formula</small><b>Pencapaian = mencapai ÷ jumlah × 100</b></span></li>
+        <li><span class="hf-icon"><i data-lucide="target"></i></span><span><small>Keluaran</small><b>Status CLO dan jurang pelajar</b></span></li>
+        <li><span class="hf-icon"><i data-lucide="trophy"></i></span><span><small>Cabaran</small><b>5 soalan + lencana</b></span></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="demo-grid" id="gameQuality">
+        <div class="demo-card">
+          <p class="game-label">KALKULATOR CLO</p>
+          <label class="rng"><span>Jumlah pelajar <b data-v="n"></b></span><input type="range" name="n" min="10" max="300" step="1" value="60"></label><label class="rng"><span>Pelajar mencapai ambang <b data-v="ok"></b></span><input type="range" name="ok" min="0" max="300" step="1" value="23"></label><label class="rng"><span>Ambang markah CLO <b data-v="th"></b>%</span><input type="range" name="th" min="40" max="70" step="5" value="50"></label><label class="rng"><span>Sasaran pencapaian <b data-v="tg"></b>%</span><input type="range" name="tg" min="40" max="90" step="5" value="60"></label>
+          <div class="q-gaugewrap"><span class="q-gauge"></span><i class="q-line" title="Sasaran"></i></div>
+          <div class="calc"><div class="q-comp"></div><div class="q-dup"></div><div class="q-thr"></div></div>
+          <div class="q-rules"><div class="q-rule q-r1"></div></div>
+          <div class="q-status"></div>
+        </div>
+        <div class="demo-card">
+          <div class="score"><span>Cabaran <b class="qc-n">1</b>/5</span><span>Markah: <b class="qc-s">0</b></span></div>
+          <p class="qtext qc-q"></p>
+          <div class="answer-row qc-row"><input class="qc-in" inputmode="decimal" placeholder="Jawapan anda" aria-label="Jawapan"><button class="button qc-check" type="button">Semak</button></div>
+          <div class="qc-fb feedback" aria-live="polite"></div>
+          <button class="button button-outline qc-next" type="button" hidden>Cabaran seterusnya →</button>
+          <p class="prose game-foot">Ambang dan sasaran berbeza mengikut program. Semak dokumen OBE fakulti anda. Untuk mengira semua CLO sekali gus daripada fail markah, gunakan Ejen Laporan CQI dalam <a href="latihan-6-lanjutan.html">Latihan 6.3</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section final-cta">
+    <div class="container">
+      <p class="eyebrow">PERMAINAN SETERUSNYA</p>
+      <h2>Lihat contoh simulasi formula.</h2>
+      <p>Semua permainan menggunakan contoh pelbagai bidang dan data dummy.</p>
+      <a class="button" href="permainan-hukum-ohm.html">Main Demo Hukum Ohm</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-grid">
+    <div>
+      <h3 style="color:#fff">Agentic AI dalam P&amp;P</h3>
+      <p>Membina dan Menguji Ejen Bantuan Pengajaran &amp; Pembelajaran<br>Hari Agentic AI UTM · Universiti Teknologi Malaysia</p>
+    </div>
+    <div>
+      <h4>Bengkel</h4>
+      <a href="index.html#tentang">Tentang Sesi</a>
+      <a href="generatif-vs-agentic.html">Generatif vs Agentic</a>
+      <a href="tentatif.html">Tentatif</a>
+      <a href="index.html#penceramah">Penceramah</a>
+    </div>
+    <div>
+      <h4>Sumber</h4>
+      <a href="latihan.html">Latihan</a>
+      <a href="alat-ai.html">Alat AI</a>
+      <a href="prompt.html">Pusat Prompt</a>
+      <a href="permainan.html">Permainan</a>
+      <a href="slaid.html">Slaid</a>
+      <a href="panduan.html">Panduan Asas</a>
+      <a href="glosari.html">Glosari</a>
+    </div>
+    <div>
+      <h4>Acara</h4>
+      <span>30 Disember 2026</span>
+      <span>2.30 – 4.00 petang</span>
+      <span>Dewan Al-Ghazali, Pusat Islam UTM</span>
+      <span>Percuma · Staf akademik UTM semua fakulti</span>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© 2026 Agentic AI dalam P&amp;P · Hari Agentic AI UTM, Universiti Teknologi Malaysia.<br>Penceramah: Prof. Madya Ts. Dr. Mohd Shahizan bin Othman.</p>
+    <a class="visitor-badge" href="https://visitorbadge.io/status?path=https%3A%2F%2Fgithub.com%2Fdrshahizan" target="_blank" rel="noopener noreferrer">
+      <img src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fgithub.com%2Fdrshahizan&amp;labelColor=%23697689&amp;countColor=%23555555&amp;style=plastic" alt="Bilangan pelawat laman">
+    </a>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="Kembali ke atas"><i data-lucide="arrow-up"></i></button>
+
+<script defer src="assets/js/permainan.js"></script>
+</body>
+</html>

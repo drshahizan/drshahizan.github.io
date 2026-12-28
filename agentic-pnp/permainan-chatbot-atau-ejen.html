@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ms" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chatbot atau Ejen? · Agentic AI dalam P&amp;P</title>
+<meta name="description" content="Bengkel hands-on Hari Agentic AI UTM: membina dan menguji ejen bantuan Pengajaran &amp; Pembelajaran menggunakan Google Gemini dan NotebookLM. 30 Disember 2026, Dewan Al-Ghazali, Pusat Islam UTM.">
+<meta name="theme-color" content="#8a1538">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Agentic AI dalam P&amp;P · Hari Agentic AI UTM">
+<meta property="og:url" content="https://drshahizan.github.io/agentic-pnp/permainan-chatbot-atau-ejen.html">
+<meta property="og:title" content="Chatbot atau Ejen? · Agentic AI dalam P&amp;P">
+<meta property="og:description" content="Bengkel hands-on Hari Agentic AI UTM: membina dan menguji ejen bantuan Pengajaran &amp; Pembelajaran menggunakan Google Gemini dan NotebookLM. 30 Disember 2026, Dewan Al-Ghazali, Pusat Islam UTM.">
+<meta property="og:image" content="https://drshahizan.github.io/agentic-pnp/assets/images/poster-agentic-pnp.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://drshahizan.github.io/agentic-pnp/permainan-chatbot-atau-ejen.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="custom.css">
+<script defer src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script defer src="script.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Langkau ke kandungan utama</a>
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<header class="site-header" id="siteHeader">
+  <div class="nav-wrap">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">AI</span>
+      <span><b>Agentic AI dalam P&amp;P</b><small>Hari Agentic AI UTM</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Buka navigasi" aria-expanded="false"><i data-lucide="menu"></i></button>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Laman Utama</a>
+      <a href="tentatif.html">Tentatif</a>
+      <a href="generatif-vs-agentic.html">Konsep</a>
+      <a href="latihan.html">Latihan</a>
+      <a href="alat-ai.html">Alat AI</a>
+      <a href="prompt.html">Pusat Prompt</a>
+      <a href="permainan.html">Permainan</a>
+      <a href="etika.html">Etika &amp; Guna</a>
+      <a href="slaid.html">Slaid</a>
+      <a href="panduan.html">Panduan</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-button" id="themeToggle" aria-label="Tukar tema"><i data-lucide="moon"></i></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-hero">
+    <div class="container page-hero-grid">
+      <div>
+      <p class="eyebrow">PERMAINAN 1 · PEMANAS · 3 MINIT</p>
+      <h1>Chatbot atau Ejen?</h1>
+      <p>Sepuluh senario pengajaran daripada pelbagai fakulti. Untuk setiap satu, pilih sama ada ia Generatif AI, Separa Agentic atau Agentic AI.</p>
+      
+      </div>
+      <aside class="hero-facts reveal" aria-label="Tentang Permainan">
+        <p class="hf-title">Tentang Permainan</p>
+        <ul>
+        <li><span class="hf-icon"><i data-lucide="timer"></i></span><span><small>Masa</small><b>3 minit</b></span></li>
+        <li><span class="hf-icon"><i data-lucide="list-ordered"></i></span><span><small>Soalan</small><b>10 senario</b></span></li>
+        <li><span class="hf-icon"><i data-lucide="users"></i></span><span><small>Sesuai untuk</small><b>Pemanas badan sebelum Latihan 1</b></span></li>
+        <li><span class="hf-icon"><i data-lucide="lightbulb"></i></span><span><small>Konsep</small><b>Spektrum autonomi</b></span></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container narrow">
+      <div class="game-panel" id="gameChatbot">
+        <div class="game-hud"><span>Soalan <b class="cg-count">1</b></span><span>Markah: <b class="cg-score">0</b></span></div><div class="progress"><span class="progress-fill"></span></div>
+        <div class="cg-card"></div>
+        <div class="cg-choices choice-row">
+          <button class="choice" type="button" data-a="g"><i data-lucide="message-square"></i> Generatif AI</button>
+          <button class="choice" type="button" data-a="s"><i data-lucide="gem"></i> Separa Agentic</button>
+          <button class="choice" type="button" data-a="a"><i data-lucide="bot"></i> Agentic AI</button>
+        </div>
+        <div class="cg-feedback feedback" aria-live="polite"></div>
+        <button class="button cg-next" type="button" hidden>Senario seterusnya →</button>
+        <button class="button button-outline cg-again" type="button" hidden>Main semula</button>
+      </div>
+      <p class="prose game-foot">Panduan: <b>Generatif</b> = satu prompt, satu kandungan. <b>Separa Agentic</b> = peranan, sumber dan peraturan yang kekal, tetapi menunggu arahan. <b>Agentic</b> = mengejar matlamat melalui pelbagai langkah dengan kelulusan manusia. Lihat <a href="generatif-vs-agentic.html">Generatif vs Agentic</a>.</p>
+    </div>
+  </section>
+  <section class="section final-cta">
+    <div class="container">
+      <p class="eyebrow">PERMAINAN SETERUSNYA</p>
+      <h2>Lihat ejen bekerja langkah demi langkah.</h2>
+      <p>Semua permainan menggunakan contoh pelbagai bidang dan data dummy.</p>
+      <a class="button" href="permainan-simulator-agentic.html">Main Simulator Gelung Agentic</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-grid">
+    <div>
+      <h3 style="color:#fff">Agentic AI dalam P&amp;P</h3>
+      <p>Membina dan Menguji Ejen Bantuan Pengajaran &amp; Pembelajaran<br>Hari Agentic AI UTM · Universiti Teknologi Malaysia</p>
+    </div>
+    <div>
+      <h4>Bengkel</h4>
+      <a href="index.html#tentang">Tentang Sesi</a>
+      <a href="generatif-vs-agentic.html">Generatif vs Agentic</a>
+      <a href="tentatif.html">Tentatif</a>
+      <a href="index.html#penceramah">Penceramah</a>
+    </div>
+    <div>
+      <h4>Sumber</h4>
+      <a href="latihan.html">Latihan</a>
+      <a href="alat-ai.html">Alat AI</a>
+      <a href="prompt.html">Pusat Prompt</a>
+      <a href="permainan.html">Permainan</a>
+      <a href="slaid.html">Slaid</a>
+      <a href="panduan.html">Panduan Asas</a>
+      <a href="glosari.html">Glosari</a>
+    </div>
+    <div>
+      <h4>Acara</h4>
+      <span>30 Disember 2026</span>
+      <span>2.30 – 4.00 petang</span>
+      <span>Dewan Al-Ghazali, Pusat Islam UTM</span>
+      <span>Percuma · Staf akademik UTM semua fakulti</span>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© 2026 Agentic AI dalam P&amp;P · Hari Agentic AI UTM, Universiti Teknologi Malaysia.<br>Penceramah: Prof. Madya Ts. Dr. Mohd Shahizan bin Othman.</p>
+    <a class="visitor-badge" href="https://visitorbadge.io/status?path=https%3A%2F%2Fgithub.com%2Fdrshahizan" target="_blank" rel="noopener noreferrer">
+      <img src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fgithub.com%2Fdrshahizan&amp;labelColor=%23697689&amp;countColor=%23555555&amp;style=plastic" alt="Bilangan pelawat laman">
+    </a>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="Kembali ke atas"><i data-lucide="arrow-up"></i></button>
+
+<script defer src="assets/js/permainan.js"></script>
+</body>
+</html>
