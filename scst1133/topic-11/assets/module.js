@@ -1,7 +1,7 @@
 const moduleNav=document.querySelector('.module-nav');
 const topNav=document.querySelector('.top-nav');
 document.querySelector('.menu')?.addEventListener('click',()=>topNav?.classList.toggle('open'));
-const pages=[['index.html','Overview'],['about-the-speaker.html','About the Speaker'],['key-ideas.html','Key Ideas Before the Talk'],['standards-and-laws.html','Standards and Laws'],['careers-in-data-trust.html','Careers in Data Trust'],['prepare-and-notes.html','Prepare and Take Notes'],['glossary.html','Glossary'],['reflection.html','Reflection']];
+const pages=[['index.html','Overview'],['talk-slides.html','Talk Slides and Recap'],['about-the-speaker.html','About the Speaker'],['key-ideas.html','Key Ideas Before the Talk'],['standards-and-laws.html','Standards and Laws'],['careers-in-data-trust.html','Careers in Data Trust'],['prepare-and-notes.html','Prepare and Take Notes'],['glossary.html','Glossary'],['reflection.html','Reflection']];
 const current=location.pathname.split('/').pop()||'index.html';
 if(moduleNav){moduleNav.innerHTML='<p>Topic 11 Learning Path</p>'+pages.map((p,i)=>`<a href="${p[0]}" class="${current===p[0]?'active':''}"><span>${String(i+1).padStart(2,'0')}</span>${p[1]}</a>`).join('')}
 const position=Math.max(1,pages.findIndex(p=>p[0]===current)+1);document.documentElement.style.setProperty('--progress',`${position/pages.length*100}%`);
