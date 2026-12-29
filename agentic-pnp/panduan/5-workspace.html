@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ms" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Panduan 5: Sambung Workspace · Agentic AI dalam P&amp;P</title>
+<meta name="description" content="Bengkel hands-on Hari Agentic AI UTM: membina dan menguji ejen bantuan Pengajaran &amp; Pembelajaran menggunakan Google Gemini dan Gemini Notebook. 30 Disember 2026, Dewan Al-Ghazali, Pusat Islam UTM.">
+<meta name="theme-color" content="#8a1538">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Agentic AI dalam P&amp;P · Hari Agentic AI UTM">
+<meta property="og:url" content="https://drshahizan.github.io/agentic-pnp/panduan/5-workspace.html">
+<meta property="og:title" content="Panduan 5: Sambung Workspace · Agentic AI dalam P&amp;P">
+<meta property="og:description" content="Bengkel hands-on Hari Agentic AI UTM: membina dan menguji ejen bantuan Pengajaran &amp; Pembelajaran menggunakan Google Gemini dan Gemini Notebook. 30 Disember 2026, Dewan Al-Ghazali, Pusat Islam UTM.">
+<meta property="og:image" content="https://drshahizan.github.io/agentic-pnp/assets/images/poster-agentic-pnp.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://drshahizan.github.io/agentic-pnp/panduan/5-workspace.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../custom.css">
+<script defer src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script defer src="../assets/js/tetapan.js"></script>
+<script defer src="../assets/js/halaman.js"></script>
+<script defer src="../script.js"></script>
+</head>
+<body data-root="../" data-page="panduan/5-workspace.html">
+<a class="skip-link" href="#main">Langkau ke kandungan utama</a>
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<header class="site-header" id="siteHeader">
+  <div class="nav-wrap">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">AI</span>
+      <span><b>Agentic AI dalam P&amp;P</b><small>Hari Agentic AI UTM</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Buka navigasi" aria-expanded="false"><i data-lucide="menu"></i></button>
+    <nav class="nav-links" id="navLinks">
+      <a href="../index.html">Laman Utama</a>
+      <a href="../bengkel/tentatif.html">Tentatif</a>
+      <a href="../bengkel/generatif-vs-agentic.html">Konsep</a>
+      <a href="../latihan/index.html">Latihan</a>
+      <a href="../bengkel/alat-ai.html">Alat AI</a>
+      <a href="../sumber/prompt.html">Pusat Prompt</a>
+      <a href="../permainan/index.html">Permainan</a>
+      <a href="../bengkel/etika.html">Etika &amp; Guna</a>
+      <a href="../sumber/bank-idea.html">Bank Idea</a>
+      <a href="../sumber/slaid.html">Slaid</a>
+      <a href="../panduan/index.html">Panduan</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-button" id="themeToggle" aria-label="Tukar tema"><i data-lucide="moon"></i></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-hero">
+    <div class="container page-hero-grid">
+      <div>
+      <p class="eyebrow">PANDUAN ASAS · UNTUK PENGGUNA BAHARU</p>
+      <h1>Sambung Workspace</h1>
+      <p>Sambungkan Gemini kepada Gmail, Google Drive dan Google Calendar supaya Gemini boleh menggunakan emel, fail dan jadual anda sebagai sumber. Panduan ini digunakan dalam Latihan Permulaan.</p>
+      <div class="button-row" style="margin-top:22px"><a class="button" href="#langkah-1">Mula Langkah 1 <i data-lucide="arrow-down"></i></a><a class="button button-outline" href="../panduan/kad-rujukan.html">Kad Rujukan Pantas</a></div>
+      </div>
+      <aside class="hero-facts reveal" aria-label="Ringkasan Panduan">
+        <p class="hf-title">Ringkasan Panduan</p>
+        <ul>
+        <li><span class="hf-icon"><i data-lucide="timer"></i></span><span><small>Masa</small><b>5 minit</b></span></li>
+        <li><span class="hf-icon"><i data-lucide="link"></i></span><span><small>Sambungan</small><b>Gmail, Drive, Docs, Calendar, Keep, Tasks</b></span></li>
+        <li><span class="hf-icon"><i data-lucide="list-ordered"></i></span><span><small>Langkah</small><b>7 langkah</b></span></li>
+        <li><span class="hf-icon"><i data-lucide="signal"></i></span><span><small>Tahap</small><b>Pemula</b></span></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="demo-show" data-demo hidden><div class="ds-head"><b><i data-lucide="play-circle"></i> Tonton demo ringkas</b><span class="ds-count"></span></div><div class="ds-stage"></div><p class="ds-cap"></p><div class="ds-ctrl"><button type="button" class="chip ds-prev">◀ Sebelum</button><button type="button" class="chip ds-play">⏸ Jeda</button><button type="button" class="chip ds-next">Seterusnya ▶</button></div></div>
+      <div class="alert" style="margin:0 0 28px"><i data-lucide="info"></i><p><b>Cara mengikut panduan ini:</b> buka laman ini di sebelah tab Gemini atau Gemini Notebook. Buat satu langkah, semak tanda <b>✓</b>, kemudian teruskan ke langkah seterusnya. Rajah ialah lakaran ringkas untuk menunjukkan kedudukan butang. Nombor dalam bulatan merah menunjukkan tempat untuk diklik.</p></div>
+      
+      <article class="pstep reveal" id="langkah-1">
+        <div class="pstep-text"><header><span class="sub-id">1</span><h3>Buka Gemini dengan akaun UTM</h3></header><div class="sub-body"><p>Pergi ke <code>gemini.google.com</code> dan pastikan bulatan profil di kanan atas menunjukkan <b>emel UTM</b> anda (Panduan 1, langkah 4). Sambungan Workspace hanya berfungsi dengan akaun yang sama.</p></div></div>
+        <figure class="mk"><div class="mk-win mk-split"><div class="mk-side"><span class="mk-ic">☰</span><span class="mk-item">✎ New chat</span><span class="mk-item">◆ Explore Gems</span><span class="mk-sub">Recent</span><span class="mk-item">Kuiz Topik 10…</span><span class="mk-item">Soalan CLO…</span></div><div class="mk-main"><div class="mk-row"><span></span><span class="mk-avatar hl" data-n="1">A</span></div><div class="mk-center"><div class="mk-hello">Hello</div><div class="mk-prompt"><span class="mk-plus">+</span><span class="mk-ph">Ask Gemini</span><span class="mk-send">➤</span></div></div></div></div><figcaption>Rajah ringkas. Paparan sebenar mungkin sedikit berbeza.</figcaption></figure>
+      </article>
+      <article class="pstep reveal" id="langkah-2">
+        <div class="pstep-text"><header><span class="sub-id">2</span><h3>Buka Settings, kemudian Apps</h3></header><div class="sub-body"><p>Di bahagian <b>bawah panel kiri</b>, klik <b>Settings</b> (ikon gear ⚙, kadangkala dilabel <i>Settings &amp; help</i>). Daripada menu, klik <b>Apps</b>.</p></div><p class="pcheck">✓ Senarai aplikasi yang boleh disambungkan dipaparkan.</p></div>
+        <figure class="mk"><div class="mk-win mk-split"><div class="mk-side"><span class="mk-item">✎ New chat</span><span class="mk-item">◆ Explore Gems</span><span class="mk-sub">Recent</span><span class="mk-item">…</span><span class="mk-item" style="margin-top:auto">⚙ Settings &amp; help</span></div><div class="mk-main"><div class="mk-menu" style="margin-top:40px"><span>Activity</span><span class="hl" data-n="2">🔌 Apps</span><span>Saved info</span><span>Theme</span><span>Help</span></div></div></div><figcaption>Settings di bahagian bawah panel kiri, kemudian Apps.</figcaption></figure>
+      </article>
+      <article class="pstep reveal" id="langkah-3">
+        <div class="pstep-text"><header><span class="sub-id">3</span><h3>Hidupkan Google Workspace</h3></header><div class="sub-body"><p>Cari <b>Google Workspace</b> dan pastikan suisnya <b>hidup</b>. Ini menyambungkan Gmail, Drive, Docs, Calendar, Keep dan Tasks sekali gus.</p><p>Jika suis tidak boleh dihidupkan atau tiada, pentadbir UTM belum membenarkan ciri ini. Maklumkan kepada fasilitator.</p></div><p class="pcheck">✓ Suis Google Workspace berwarna (hidup).</p></div>
+        <figure class="mk"><div class="mk-win"><div class="mk-title">Apps</div><div class="mk-list"><span class="mk-item hl" data-n="3">▣ Google Workspace <i class="mk-tog on">●</i></span><span class="mk-item">  ✉ Gmail · 📁 Drive · 📄 Docs · 📅 Calendar · Keep · Tasks</span><span class="mk-item">▶ YouTube <i class="mk-tog">●</i></span><span class="mk-item">🗺 Google Maps <i class="mk-tog">●</i></span></div></div><figcaption>Hidupkan Google Workspace.</figcaption></figure>
+      </article>
+      <article class="pstep reveal" id="langkah-4">
+        <div class="pstep-text"><header><span class="sub-id">4</span><h3>Mulakan sembang baharu dan taip @</h3></header><div class="sub-body"><p>Kembali ke halaman utama dan klik <b>New chat</b>. Dalam kotak prompt, taip <b>@</b>. Menu sumber akan muncul. Pilih <b>Gmail</b>, <b>Google Drive</b> atau <b>Google Calendar</b>.</p><p>Anda juga boleh terus menulis <i>@Gmail</i> atau <i>@Google Drive</i> dalam prompt yang disalin dari laman ini.</p></div><p class="pcheck">✓ Nama aplikasi muncul dalam kotak prompt.</p></div>
+        <figure class="mk"><div class="mk-win"><div class="mk-center"><div class="mk-menu"><span class="hl" data-n="4">✉ Gmail</span><span class="">📁 Google Drive</span><span>📅 Google Calendar</span><span>▣ Google Workspace</span></div><div class="mk-prompt"><span class="mk-plus">+</span><span class="mk-ph" style="color:#334155">@|</span><span class="mk-send">➤</span></div></div></div><figcaption>Taip @ untuk memilih sumber.</figcaption></figure>
+      </article>
+      <article class="pstep reveal" id="langkah-5">
+        <div class="pstep-text"><header><span class="sub-id">5</span><h3>Benarkan sambungan (kali pertama)</h3></header><div class="sub-body"><p>Kali pertama anda menggunakan Gmail atau Drive, Gemini mungkin meminta kebenaran. Baca mesejnya, kemudian klik <b>Connect</b> atau <b>Allow</b>.</p></div></div>
+        <figure class="mk"><div class="mk-win"><div class="mk-title">Connect Google Workspace?</div><p style="margin:6px 0 10px">Gemini will be able to find info in your Gmail, Drive, Docs, Calendar…</p><div class="mk-row"><span class="mk-btn">Cancel</span><span class="mk-btn primary hl" data-n="5">Connect</span></div></div><figcaption>Kali pertama sahaja. Paparan sebenar mungkin berbeza.</figcaption></figure>
+      </article>
+      <article class="pstep reveal" id="langkah-6">
+        <div class="pstep-text"><header><span class="sub-id">6</span><h3>Tanya soalan dan semak sumber</h3></header><div class="sub-body"><p>Tampal prompt latihan dan tekan <kbd>Enter</kbd>. Selepas jawapan, semak senarai <b>sumber</b> (emel atau fail) yang digunakan. Klik untuk membuka sumber asal dan sahkan jawapan.</p></div><p class="pcheck">✓ Jawapan merujuk fail dan emel [LATIHAN-AGENTIC].</p></div>
+        <figure class="mk"><div class="mk-win"><div class="mk-bub">Tugasan 1 perlu dihantar pada 22 Januari 2027, 5.00 petang…</div><div class="mk-list"><span class="mk-item hl" data-n="6">📄 LATIHAN-AGENTIC Rancangan Kursus DEMO1013</span><span class="mk-item">✉ [LATIHAN-AGENTIC] Soalan tarikh akhir Tugasan 1</span></div></div><figcaption>Sumber yang digunakan dipaparkan bersama jawapan.</figcaption></figure>
+      </article>
+      <article class="pstep reveal" id="langkah-7">
+        <div class="pstep-text"><header><span class="sub-id">7</span><h3>Putuskan sambungan jika perlu</h3></header><div class="sub-body"><p>Untuk menghentikan akses: <b>Settings</b> → <b>Apps</b> → matikan suis <b>Google Workspace</b>. Mematikan sambungan tidak memadam emel atau fail anda.</p></div></div>
+        <figure class="mk"><div class="mk-win"><div class="mk-title">Apps</div><div class="mk-list"><span class="mk-item hl" data-n="7">▣ Google Workspace <i class="mk-tog on">●</i></span><span class="mk-item">  ✉ Gmail · 📁 Drive · 📄 Docs · 📅 Calendar · Keep · Tasks</span><span class="mk-item">▶ YouTube <i class="mk-tog">●</i></span><span class="mk-item">🗺 Google Maps <i class="mk-tog">●</i></span></div></div><figcaption>Hidupkan Google Workspace.</figcaption></figure>
+      </article>
+      
+    </div>
+  </section>
+  <section class="section section-tint">
+    <div class="container">
+      <div class="section-heading"><p class="eyebrow">JIKA TERSEKAT</p><h2>Masalah lazim</h2></div>
+      <div class="reading-groups">
+<details><summary>Tiada Apps dalam Settings</summary><div><p>Pastikan anda log masuk dengan akaun UTM, bukan Gmail peribadi. Label menu boleh berubah; cari perkataan Apps, Connected apps atau Extensions.</p></div></details>
+<details><summary>Suis Google Workspace kelabu atau tiada</summary><div><p>Pentadbir Google Workspace UTM perlu membenarkan sambungan Gemini kepada Workspace. Gunakan alternatif: muat naik fail terus melalui + dalam kotak prompt.</p></div></details>
+<details><summary>Gmail boleh tetapi Drive tidak</summary><div><p>Sesetengah edisi Google Workspace for Education tidak membenarkan Drive dan Docs dalam aplikasi Gemini. Gunakan + → Upload files untuk fail.</p></div></details>
+<details><summary>Gemini meminta tetapan lain dihidupkan</summary><div><p>Ikut arahan pada skrin. Sambungan Workspace mungkin memerlukan tetapan aktiviti Gemini dan ciri pintar Gmail dihidupkan.</p></div></details>
+      </div>
+      <div class="verification-banner"><i data-lucide="hand-helping"></i><div><b>Masih tersekat semasa bengkel?</b><br><span>Angkat tangan atau letakkan kad merah di atas meja. Fasilitator akan datang membantu.</span></div></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <nav class="module-pager" aria-label="Navigasi panduan">
+<a class="module-pager-link module-pager-prev" href="../panduan/4-notebooklm.html"><i data-lucide="arrow-left"></i><span><small>Sebelum</small>Panduan 4: Gemini Notebook</span></a>
+<a class="module-pager-hub" href="../panduan/index.html"><i data-lucide="grid-3x3"></i> Semua Panduan</a>
+<a class="module-pager-link module-pager-next" href="../panduan/6-canvas-ke-web.html"><span><small>Seterusnya</small>Panduan 6: Dari Canvas ke Laman Web</span><i data-lucide="arrow-right"></i></a>
+      </nav>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-grid">
+    <div>
+      <h3 style="color:#fff">Agentic AI dalam P&amp;P</h3>
+      <p>Membina dan Menguji Ejen Bantuan Pengajaran &amp; Pembelajaran<br>Hari Agentic AI UTM · Universiti Teknologi Malaysia</p>
+    </div>
+    <div>
+      <h4>Bengkel</h4>
+      <a href="../index.html#tentang">Tentang Sesi</a>
+      <a href="../bengkel/generatif-vs-agentic.html">Generatif vs Agentic</a>
+      <a href="../bengkel/tentatif.html">Tentatif</a>
+      <a href="../index.html#penceramah">Penceramah</a>
+    </div>
+    <div>
+      <h4>Sumber</h4>
+      <a href="../latihan/index.html">Latihan</a>
+      <a href="../sumber/bank-idea.html">Bank Idea</a>
+      <a href="../sumber/data-latihan.html">Pusat Data Latihan</a>
+      <a href="../bengkel/alat-ai.html">Alat AI</a>
+      <a href="../sumber/prompt.html">Pusat Prompt</a>
+      <a href="../permainan/index.html">Permainan</a>
+      <a href="../sumber/slaid.html">Slaid</a>
+      <a href="../panduan/index.html">Panduan Asas</a>
+      <a href="../sumber/glosari.html">Glosari</a>
+    </div>
+    <div>
+      <h4>Selepas Bengkel</h4>
+      <a href="../sumber/selepas-bengkel.html">Bahan &amp; Pelan 30 Hari</a>
+      <a href="../sumber/galeri-ejen.html">Galeri Ejen Peserta</a>
+      <a href="../sumber/hubungi.html">Hubungi &amp; Sokongan</a>
+      <a href="../sumber/log-kemas-kini.html">Log Kemas Kini</a>
+    </div>
+    <div>
+      <h4>Acara</h4>
+      <span>30 Disember 2026</span>
+      <span>2.30 – 4.00 petang</span>
+      <span>Dewan Al-Ghazali, Pusat Islam UTM</span>
+      <span>Percuma · Staf akademik UTM semua fakulti</span>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© 2026 Agentic AI dalam P&amp;P · Hari Agentic AI UTM, Universiti Teknologi Malaysia.<br>Penceramah: Prof. Madya Ts. Dr. Mohd Shahizan bin Othman.</p>
+    <a class="visitor-badge" href="https://visitorbadge.io/status?path=https%3A%2F%2Fgithub.com%2Fdrshahizan" target="_blank" rel="noopener noreferrer">
+      <img src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fgithub.com%2Fdrshahizan&amp;labelColor=%23697689&amp;countColor=%23555555&amp;style=plastic" alt="Bilangan pelawat laman">
+    </a>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="Kembali ke atas"><i data-lucide="arrow-up"></i></button>
+
+</body>
+</html>

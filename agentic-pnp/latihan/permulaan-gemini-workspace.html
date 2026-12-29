@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="ms" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Latihan Permulaan: Gemini + Workspace · Agentic AI dalam P&amp;P</title>
+<meta name="description" content="Bengkel hands-on Hari Agentic AI UTM: membina dan menguji ejen bantuan Pengajaran &amp; Pembelajaran menggunakan Google Gemini dan Gemini Notebook. 30 Disember 2026, Dewan Al-Ghazali, Pusat Islam UTM.">
+<meta name="theme-color" content="#8a1538">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Agentic AI dalam P&amp;P · Hari Agentic AI UTM">
+<meta property="og:url" content="https://drshahizan.github.io/agentic-pnp/latihan/permulaan-gemini-workspace.html">
+<meta property="og:title" content="Latihan Permulaan: Gemini + Workspace · Agentic AI dalam P&amp;P">
+<meta property="og:description" content="Bengkel hands-on Hari Agentic AI UTM: membina dan menguji ejen bantuan Pengajaran &amp; Pembelajaran menggunakan Google Gemini dan Gemini Notebook. 30 Disember 2026, Dewan Al-Ghazali, Pusat Islam UTM.">
+<meta property="og:image" content="https://drshahizan.github.io/agentic-pnp/assets/images/poster-agentic-pnp.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://drshahizan.github.io/agentic-pnp/latihan/permulaan-gemini-workspace.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../custom.css">
+<script defer src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script defer src="../assets/js/tetapan.js"></script>
+<script defer src="../assets/js/halaman.js"></script>
+<script defer src="../script.js"></script>
+</head>
+<body data-root="../" data-page="latihan/permulaan-gemini-workspace.html">
+<a class="skip-link" href="#main">Langkau ke kandungan utama</a>
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<header class="site-header" id="siteHeader">
+  <div class="nav-wrap">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">AI</span>
+      <span><b>Agentic AI dalam P&amp;P</b><small>Hari Agentic AI UTM</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Buka navigasi" aria-expanded="false"><i data-lucide="menu"></i></button>
+    <nav class="nav-links" id="navLinks">
+      <a href="../index.html">Laman Utama</a>
+      <a href="../bengkel/tentatif.html">Tentatif</a>
+      <a href="../bengkel/generatif-vs-agentic.html">Konsep</a>
+      <a href="../latihan/index.html">Latihan</a>
+      <a href="../bengkel/alat-ai.html">Alat AI</a>
+      <a href="../sumber/prompt.html">Pusat Prompt</a>
+      <a href="../permainan/index.html">Permainan</a>
+      <a href="../bengkel/etika.html">Etika &amp; Guna</a>
+      <a href="../sumber/bank-idea.html">Bank Idea</a>
+      <a href="../sumber/slaid.html">Slaid</a>
+      <a href="../panduan/index.html">Panduan</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-button" id="themeToggle" aria-label="Tukar tema"><i data-lucide="moon"></i></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-hero">
+    <div class="container page-hero-grid">
+      <div>
+      <p class="eyebrow">LATIHAN PERMULAAN · SEBELUM HADIR ATAU SEMASA PEMBUKAAN</p>
+      <h1>Gemini + Google Workspace</h1>
+      <p>Sambungkan Gemini kepada Gmail, Google Drive dan Google Calendar, kemudian gunakan ketiga-tiganya sebagai sumber data. Latihan ini menggunakan bahan dummy bertanda [LATIHAN-AGENTIC].</p>
+      <div class="button-row" style="margin-top:22px"><a class="button" href="#langkah">Mula Latihan <i data-lucide="arrow-right"></i></a><a class="button button-outline" href="#selesai">Selesai jika…</a></div>
+      </div>
+      <aside class="hero-facts reveal" aria-label="Ringkasan Latihan">
+        <p class="hf-title">Ringkasan Latihan</p>
+        <ul>
+        <li><span class="hf-icon"><i data-lucide="timer"></i></span><span><small>Anggaran masa</small><b>15 minit + 5 minit sediakan bahan</b></span></li>
+        <li><span class="hf-icon"><i data-lucide="signal"></i></span><span><small>Tahap</small><b>Asas · pemula</b></span></li>
+        <li><span class="hf-icon"><i data-lucide="link"></i></span><span><small>Sumber</small><b>Gmail, Drive, Calendar</b></span></li>
+        <li><span class="hf-icon"><i data-lucide="package-check"></i></span><span><small>Hasil</small><b>Gemini menjawab daripada data anda</b></span></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+  <section class="section section-tint">
+    <div class="container">
+      <div class="about-grid">
+        <div>
+          <div class="section-heading"><p class="eyebrow">OBJEKTIF</p><h2>Faham bagaimana Gemini menggunakan emel, fail dan jadual anda sebagai sumber data.</h2></div>
+          <div class="prose"><p>Kebanyakan bahan pengajaran pensyarah sudah ada dalam Google Workspace: Rancangan Kursus dalam Drive, soalan pelajar dalam Gmail, dan mesyuarat dalam Calendar. Apabila Gemini disambungkan, anda tidak perlu memuat naik fail atau menyalin emel. Gemini mencarinya sendiri, menggabungkan beberapa sumber, dan menghasilkan jawapan.</p><p>Ini langkah pertama ke arah ejen agentic: <b>ejen yang boleh membaca sumber anda</b>.</p></div>
+          <div class="trainer-tip"><img class="trainer-tip-photo" src="../assets/images/penceramah.jpg" alt="" width="52" height="52"><div><p class="trainer-tip-label">Tip Penceramah, Dr. Shahizan</p><p>Dalam prompt, sentiasa sebut sumber dengan jelas (@Gmail, @Google Drive, @Google Calendar) dan gunakan kata kunci yang unik. Ini menghadkan apa yang dibaca Gemini dan menjadikan jawapan lebih tepat.</p></div></div>
+        </div>
+        <aside class="integrity-card reveal"><i data-lucide="shield-check"></i><h3>Bahan dummy sahaja</h3><p>Kursus rekaan DEMO1013, 4 emel, 2 fail dan 2 acara bertanda [LATIHAN-AGENTIC]. Sediakan bahan di bahagian seterusnya sebelum memulakan langkah P.2.</p></aside>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="section" id="bahan">
+    <div class="container">
+      <div class="section-heading"><p class="eyebrow">SUMBER BAHAN LATIHAN</p><h2>Sediakan bahan dummy dalam akaun anda</h2>
+        <p class="prose">Semua bahan ialah <b>rekaan</b> dan bertanda <b>[LATIHAN-AGENTIC]</b>. Prompt latihan hanya mencari bahan bertanda ini, jadi Gemini tidak perlu membaca emel atau fail sebenar anda.</p></div>
+      <div class="ws-grid">
+        <div class="ws-box"><h3><i data-lucide="hard-drive"></i> A. Dua fail ke Google Drive</h3>
+          <ol class="mini-steps"><li>Muat turun kedua-dua fail di bawah.</li><li>Buka <b>drive.google.com</b> → <b>＋ New</b> → <b>File upload</b>, kemudian pilih kedua-dua fail.</li><li>Klik kanan setiap fail → <b>Open with</b> → <b>Google Docs</b> supaya mudah dibaca oleh Gemini.</li></ol>
+          <div class="ws-item"><div><b>Rancangan Kursus DEMO1013</b><span>Pentaksiran, tarikh akhir, polisi lanjutan</span></div><a class="button" href="../assets/data/workspace/LATIHAN-AGENTIC_Rancangan_Kursus_DEMO1013.docx" download><i data-lucide="download"></i> .docx</a></div>
+          <div class="ws-item"><div><b>Nota Topik 3</b><span>Pentaksiran selaras</span></div><a class="button" href="../assets/data/workspace/LATIHAN-AGENTIC_Nota_Topik_3.docx" download><i data-lucide="download"></i> .docx</a></div>
+        </div>
+        <div class="ws-box"><h3><i data-lucide="mail"></i> B. Empat emel kepada diri sendiri</h3>
+          <ol class="mini-steps"><li>Klik <b>Buka draf Gmail</b>. Subjek dan isi sudah diisi.</li><li>Di ruangan <b>To</b>, taip <b>emel UTM anda sendiri</b>.</li><li>Klik <b>Send</b>. Ulang untuk keempat-empat emel.</li></ol>
+          <div class="ws-item"><div><b>Emel 1</b><span>[LATIHAN-AGENTIC] Soalan tarikh akhir Tugasan 1</span></div><a class="button button-outline" href="https://mail.google.com/mail/?view=cm&fs=1&su=%5BLATIHAN-AGENTIC%5D%20Soalan%20tarikh%20akhir%20Tugasan%201&body=Assalamualaikum%20Dr.%2C%0A%0ASaya%20Aina%2C%20pelajar%20DEMO1013%20Seksyen%2001%20%28pelajar%20rekaan%20untuk%20latihan%29.%0A%0ABoleh%20saya%20tahu%20bila%20tarikh%20akhir%20Tugasan%201%20dan%20apakah%20format%20penghantarannya%3F%0A%0ATerima%20kasih.%0AAina" target="_blank" rel="noopener"><i data-lucide="mail"></i> Buka draf Gmail</a></div><div class="ws-item"><div><b>Emel 2</b><span>[LATIHAN-AGENTIC] Mohon lanjutan Tugasan 1</span></div><a class="button button-outline" href="https://mail.google.com/mail/?view=cm&fs=1&su=%5BLATIHAN-AGENTIC%5D%20Mohon%20lanjutan%20Tugasan%201&body=Salam%20sejahtera%20Dr.%2C%0A%0ASaya%20Ravi%20dari%20DEMO1013%20Seksyen%2002%20%28pelajar%20rekaan%20untuk%20latihan%29.%0A%0ASaya%20demam%20sejak%20semalam%20dan%20ada%20sijil%20sakit.%20Bolehkah%20saya%20memohon%20lanjutan%20tempoh%20untuk%20Tugasan%201%3F%20Berapa%20lama%20lanjutan%20yang%20dibenarkan%3F%0A%0ATerima%20kasih.%0ARavi" target="_blank" rel="noopener"><i data-lucide="mail"></i> Buka draf Gmail</a></div><div class="ws-item"><div><b>Emel 3</b><span>[LATIHAN-AGENTIC] Soalan tentang Topik 3</span></div><a class="button button-outline" href="https://mail.google.com/mail/?view=cm&fs=1&su=%5BLATIHAN-AGENTIC%5D%20Soalan%20tentang%20Topik%203&body=Hai%20Dr.%2C%0A%0ASaya%20Mei%20Ling%2C%20pelajar%20DEMO1013%20%28pelajar%20rekaan%20untuk%20latihan%29.%0A%0ASaya%20masih%20keliru%20tentang%20pentaksiran%20selaras%20dalam%20Topik%203.%20Kenapa%20kuiz%20definisi%20tidak%20sesuai%20untuk%20hasil%20pembelajaran%20aras%20menilai%3F%0A%0ATerima%20kasih.%0AMei%20Ling" target="_blank" rel="noopener"><i data-lucide="mail"></i> Buka draf Gmail</a></div><div class="ws-item"><div><b>Emel 4</b><span>[LATIHAN-AGENTIC] Laporan CQI DEMO1013 perlu dihantar</span></div><a class="button button-outline" href="https://mail.google.com/mail/?view=cm&fs=1&su=%5BLATIHAN-AGENTIC%5D%20Laporan%20CQI%20DEMO1013%20perlu%20dihantar&body=Salam%20Dr.%2C%0A%0AIni%20peringatan%20daripada%20Penyelaras%20Program%20%28rekaan%20untuk%20latihan%29.%0A%0ALaporan%20CQI%20bagi%20kursus%20DEMO1013%20perlu%20dihantar%20sebelum%20Jumaat%2C%2015%20Januari%202027%2C%205.00%20petang.%20Mesyuarat%20penyelarasan%20CQI%20akan%20diadakan%20pada%20Selasa%2C%2012%20Januari%202027%2C%2010.00%20pagi.%0A%0ASila%20bawa%20draf%20awal%20ke%20mesyuarat.%0A%0ATerima%20kasih.%0APenyelaras%20Program" target="_blank" rel="noopener"><i data-lucide="mail"></i> Buka draf Gmail</a></div>
+        </div>
+        <div class="ws-box"><h3><i data-lucide="calendar-days"></i> C. Dua acara ke Google Calendar</h3>
+          <ol class="mini-steps"><li>Klik <b>Tambah ke Calendar</b>. Tajuk, tarikh dan masa sudah diisi.</li><li>Klik <b>Save</b>. Ulang untuk acara kedua.</li></ol>
+          <div class="ws-item"><div><b>[LATIHAN-AGENTIC] Mesyuarat CQI Program</b><span>12/01/2027 · 10.00</span></div><a class="button button-outline" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=%5BLATIHAN-AGENTIC%5D%20Mesyuarat%20CQI%20Program&dates=20270112T100000/20270112T110000&ctz=Asia/Kuala_Lumpur&details=Mesyuarat%20penyelarasan%20CQI%20%28acara%20rekaan%20untuk%20latihan%29." target="_blank" rel="noopener"><i data-lucide="calendar-plus"></i> Tambah ke Calendar</a></div><div class="ws-item"><div><b>[LATIHAN-AGENTIC] Bengkel Fakulti sepanjang hari</b><span>14/01/2027 · 09.00</span></div><a class="button button-outline" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=%5BLATIHAN-AGENTIC%5D%20Bengkel%20Fakulti%20sepanjang%20hari&dates=20270114T090000/20270114T170000&ctz=Asia/Kuala_Lumpur&details=Bengkel%20fakulti%20%28acara%20rekaan%20untuk%20latihan%29." target="_blank" rel="noopener"><i data-lucide="calendar-plus"></i> Tambah ke Calendar</a></div>
+        </div>
+      </div>
+      <div class="alert"><i data-lucide="info"></i><p><b>Pautan Gmail tidak dibuka?</b> Salin subjek dan isi emel daripada bahagian <a href="#isi-emel">Isi emel</a> di bawah, dan hantar secara manual.</p></div>
+      <details class="reading-groups" id="isi-emel" style="margin-top:14px"><summary>Isi emel (salin secara manual)</summary><div>
+      <div class="notebook-config-prompt">
+        <div class="notebook-config-head"><div><p class="eyebrow">EMEL 1</p><h3>[LATIHAN-AGENTIC] Soalan tarikh akhir Tugasan 1</h3></div><button class="copy-output" type="button" data-copy="wsE0"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+<pre id="wsE0">Assalamualaikum Dr.,
+
+Saya Aina, pelajar DEMO1013 Seksyen 01 (pelajar rekaan untuk latihan).
+
+Boleh saya tahu bila tarikh akhir Tugasan 1 dan apakah format penghantarannya?
+
+Terima kasih.
+Aina</pre>
+      </div>
+      <div class="notebook-config-prompt">
+        <div class="notebook-config-head"><div><p class="eyebrow">EMEL 2</p><h3>[LATIHAN-AGENTIC] Mohon lanjutan Tugasan 1</h3></div><button class="copy-output" type="button" data-copy="wsE1"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+<pre id="wsE1">Salam sejahtera Dr.,
+
+Saya Ravi dari DEMO1013 Seksyen 02 (pelajar rekaan untuk latihan).
+
+Saya demam sejak semalam dan ada sijil sakit. Bolehkah saya memohon lanjutan tempoh untuk Tugasan 1? Berapa lama lanjutan yang dibenarkan?
+
+Terima kasih.
+Ravi</pre>
+      </div>
+      <div class="notebook-config-prompt">
+        <div class="notebook-config-head"><div><p class="eyebrow">EMEL 3</p><h3>[LATIHAN-AGENTIC] Soalan tentang Topik 3</h3></div><button class="copy-output" type="button" data-copy="wsE2"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+<pre id="wsE2">Hai Dr.,
+
+Saya Mei Ling, pelajar DEMO1013 (pelajar rekaan untuk latihan).
+
+Saya masih keliru tentang pentaksiran selaras dalam Topik 3. Kenapa kuiz definisi tidak sesuai untuk hasil pembelajaran aras menilai?
+
+Terima kasih.
+Mei Ling</pre>
+      </div>
+      <div class="notebook-config-prompt">
+        <div class="notebook-config-head"><div><p class="eyebrow">EMEL 4</p><h3>[LATIHAN-AGENTIC] Laporan CQI DEMO1013 perlu dihantar</h3></div><button class="copy-output" type="button" data-copy="wsE3"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+<pre id="wsE3">Salam Dr.,
+
+Ini peringatan daripada Penyelaras Program (rekaan untuk latihan).
+
+Laporan CQI bagi kursus DEMO1013 perlu dihantar sebelum Jumaat, 15 Januari 2027, 5.00 petang. Mesyuarat penyelarasan CQI akan diadakan pada Selasa, 12 Januari 2027, 10.00 pagi.
+
+Sila bawa draf awal ke mesyuarat.
+
+Terima kasih.
+Penyelaras Program</pre>
+      </div></div></details>
+    </div>
+  </section>
+  <section class="section" id="langkah">
+    <div class="container">
+      <div class="section-heading"><p class="eyebrow">LANGKAH LATIHAN</p><h2>Ikut mengikut nombor</h2></div>
+      <div class="pan-banner"><i data-lucide="life-buoy"></i><div><b>Belum pernah menggunakan alat ini?</b><br>Ikut <a href="../panduan/1-asas-gemini.html">Panduan 1: Asas Gemini</a> dan <a href="../panduan/5-workspace.html">Panduan 5: Sambung Workspace</a> dahulu. Setiap klik ditunjukkan dengan rajah.</div></div>
+      
+      <article class="sub-ex reveal" id="lp-1">
+        <header><span class="sub-id">P.1</span><h3>Sambungkan Gemini kepada Workspace</h3><span class="time-tag">~3 min</span></header>
+        <div class="sub-body"><p>Di <b>gemini.google.com</b>, klik <b>Settings</b> di bahagian bawah kiri → <b>Apps</b>. Pastikan <b>Google Workspace</b> dihidupkan. Langkah terperinci ada dalam <a href="../panduan/5-workspace.html">Panduan 5</a>.</p></div>
+        
+      </article>
+      <article class="sub-ex reveal" id="lp-2">
+        <header><span class="sub-id">P.2</span><h3>Drive: baca Rancangan Kursus</h3><span class="time-tag">~2 min</span></header>
+        <div class="sub-body"><p>Mulakan <b>New chat</b>. Taip <b>@</b> dan pilih <b>Google Drive</b>, atau tampal prompt di bawah terus.</p></div>
+        
+      <div class="notebook-config-prompt">
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT DRIVE</p><h3>Cari dan ringkaskan dokumen</h3></div><button class="copy-output" type="button" data-copy="lp2"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+<pre id="lp2">@Google Drive Cari dokumen bertajuk LATIHAN-AGENTIC Rancangan Kursus DEMO1013. Senaraikan semua pentaksiran, pemberat dan tarikh akhir dalam bentuk jadual.</pre>
+      </div>
+      </article>
+      <article class="sub-ex reveal" id="lp-3">
+        <header><span class="sub-id">P.3</span><h3>Gmail: senaraikan soalan pelajar</h3><span class="time-tag">~2 min</span></header>
+        <div class="sub-body"><p>Gemini mencari emel bertanda [LATIHAN-AGENTIC] dan menyusunnya dalam jadual.</p></div>
+        
+      <div class="notebook-config-prompt">
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT GMAIL</p><h3>Ringkaskan emel</h3></div><button class="copy-output" type="button" data-copy="lp3"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+<pre id="lp3">@Gmail Cari semua emel dengan subjek [LATIHAN-AGENTIC]. Senaraikan dalam jadual: nama pengirim (seperti dalam badan emel), perkara yang ditanya, dan tindakan yang diperlukan daripada saya.</pre>
+      </div>
+      </article>
+      <article class="sub-ex reveal" id="lp-4">
+        <header><span class="sub-id">P.4</span><h3>Gabungkan Gmail + Drive: draf jawapan</h3><span class="time-tag">~4 min</span></header>
+        <div class="sub-body"><p>Ini langkah paling penting. Gemini membaca soalan dalam Gmail, mencari jawapan dalam Drive, dan merangka balasan. <b>Gemini tidak menghantar emel.</b> Anda menyemak dan menghantar sendiri.</p></div>
+        
+      <div class="notebook-config-prompt">
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT GABUNGAN</p><h3>Gmail + Drive</h3></div><button class="copy-output" type="button" data-copy="lp4"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+<pre id="lp4">Untuk setiap emel pelajar dengan subjek [LATIHAN-AGENTIC] dalam @Gmail:
+1. Semak jawapannya dalam dokumen LATIHAN-AGENTIC Rancangan Kursus DEMO1013 dan LATIHAN-AGENTIC Nota Topik 3 dalam @Google Drive.
+2. Draf jawapan yang ringkas dan sopan dalam Bahasa Melayu bagi setiap emel.
+3. Nyatakan bahagian dokumen yang dirujuk bagi setiap jawapan.
+Jangan hantar apa-apa emel. Saya akan menyemak draf dahulu.</pre>
+      </div>
+      </article>
+      <article class="sub-ex reveal" id="lp-5">
+        <header><span class="sub-id">P.5</span><h3>Tambah Calendar: rancang masa</h3><span class="time-tag">~2 min</span></header>
+        <div class="sub-body"><p>Gemini menggabungkan tarikh akhir dalam emel dengan acara yang sudah ada dalam Calendar.</p></div>
+        
+      <div class="notebook-config-prompt">
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT CALENDAR</p><h3>Gmail + Calendar</h3></div><button class="copy-output" type="button" data-copy="lp5"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+<pre id="lp5">Berdasarkan emel [LATIHAN-AGENTIC] daripada Penyelaras Program dalam @Gmail dan jadual saya dalam @Google Calendar:
+1. Nyatakan tarikh akhir laporan CQI dan tarikh mesyuarat.
+2. Kenal pasti hari yang sudah penuh dengan acara.
+3. Cadangkan dua slot masa (2 jam setiap satu) untuk saya menyiapkan draf laporan sebelum mesyuarat.
+Jangan cipta acara dalam Calendar sehingga saya bersetuju.</pre>
+      </div>
+      </article>
+      <article class="sub-ex reveal" id="lp-6">
+        <header><span class="sub-id">P.6</span><h3>Cabaran agentic: rancang minggu anda</h3><span class="time-tag">~2 min</span></header>
+        <div class="sub-body"><p>Satu matlamat, tiga sumber. Perhatikan bagaimana Gemini merancang, menggabungkan data, dan bertanya sebelum bertindak.</p></div>
+        
+      <div class="notebook-config-prompt">
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT AGENTIC</p><h3>Gmail + Drive + Calendar</h3></div><button class="copy-output" type="button" data-copy="lp6"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+<pre id="lp6">Anda pembantu perancang kerja saya. Gunakan @Gmail, @Google Drive dan @Google Calendar.
+MATLAMAT: Pastikan semua urusan [LATIHAN-AGENTIC] selesai sebelum tarikh akhir.
+1. Senaraikan semua tugasan yang perlu saya lakukan berdasarkan emel, dokumen dan jadual.
+2. Susun mengikut tarikh akhir dan keutamaan.
+3. Cadangkan pelan tindakan untuk 5 hari bekerja yang akan datang.
+4. Paparkan pelan dan tanya &quot;Teruskan?&quot; sebelum membuat apa-apa perubahan.</pre>
+      </div>
+      </article>
+      <div class="hasil-box"><p class="eyebrow">CONTOH HASIL YANG DIJANGKA</p><figure class="dgm result"><div class="rs-win"><div class="rs-head">✦ Gemini · Gmail + Google Drive</div><div class="rs-bub me">Untuk setiap emel pelajar [LATIHAN-AGENTIC] dalam @Gmail, semak Rancangan Kursus dalam @Google Drive dan draf jawapan…</div><div class="rs-bub"><b>Emel 2: Ravi, mohon lanjutan Tugasan 1</b><br>Draf: "Salam Ravi, semoga cepat sembuh. Mengikut polisi kursus, lanjutan maksimum 3 hari bekerja boleh diberi dengan sijil sakit, dan permohonan perlu dibuat sebelum 22 Januari 2027…"<br><small>📄 Rujukan: Rancangan Kursus DEMO1013 › Polisi Lanjutan Tempoh · ✉️ Emel: [LATIHAN-AGENTIC] Mohon lanjutan Tugasan 1</small></div><div class="rs-bub">Saya telah merangka 3 draf. <b>Tiada emel dihantar.</b> Mahu saya simpan sebagai draf dalam Gmail?</div></div><figcaption>Lakaran contoh hasil: Gemini menggabungkan emel dan dokumen Drive, merujuk sumber, dan tidak menghantar apa-apa tanpa kelulusan.</figcaption></figure></div>
+      
+      
+    </div>
+  </section>
+
+  <section class="section section-tint" id="kemas">
+    <div class="container">
+      <div class="section-heading"><p class="eyebrow">SELEPAS LATIHAN</p><h2>Kemas dan lindungi data anda</h2></div>
+      <ul class="check-list">
+        <li>Padam 4 emel <b>[LATIHAN-AGENTIC]</b> dalam Gmail (cari "LATIHAN-AGENTIC", pilih semua, padam).</li>
+        <li>Padam 2 fail dalam Drive dan 2 acara dalam Calendar, jika tidak diperlukan lagi.</li>
+        <li>Jika tidak mahu sambungan kekal: Gemini → <b>Settings</b> → <b>Apps</b> → matikan <b>Google Workspace</b>.</li>
+        <li>Dalam penggunaan sebenar, elakkan meminta Gemini merumus emel pelajar yang mengandungi maklumat peribadi atau kesihatan.</li>
+      </ul>
+    </div>
+  </section>
+  <section class="section section-tint" id="selesai">
+    <div class="container">
+      <div class="programme-parts">
+        <article class="reveal">
+          <h3>✅ Selesai jika…</h3>
+          <p class="prose" style="font-size:14px">Klik setiap item apabila tercapai.</p>
+          <ul class="tick-list">
+<li>Google Workspace dihidupkan dalam Settings → Apps</li>
+<li>Jadual pentaksiran daripada Drive tepat: Tugasan 1 pada 22 Januari 2027</li>
+<li>Empat emel [LATIHAN-AGENTIC] disenaraikan</li>
+<li>Draf jawapan merujuk polisi lanjutan maksimum 3 hari bekerja</li>
+<li>Slot cadangan tidak bertembung dengan acara 12 dan 14 Januari</li>
+<li>Gemini bertanya sebelum mencipta acara atau menghantar emel</li>
+          </ul>
+        </article>
+        <article class="reveal">
+          <h3>Masalah lazim</h3>
+          <div class="reading-groups faq-single">
+<details><summary>Gemini kata tidak dapat mengakses Gmail atau Drive</summary><div><p>Semak Settings → Apps → Google Workspace. Jika tiada pilihan atau tidak boleh dihidupkan, pentadbir UTM perlu membenarkannya. Ikut Panduan 5.</p></div></details>
+<details><summary>Gmail berfungsi tetapi Drive tidak</summary><div><p>Sesetengah edisi Google Workspace for Education tidak membenarkan Drive dan Docs dalam aplikasi Gemini. Gunakan alternatif: klik + dalam kotak prompt dan muat naik fail .docx terus, kemudian teruskan latihan.</p></div></details>
+<details><summary>Gemini tidak menjumpai emel</summary><div><p>Tunggu satu atau dua minit selepas menghantar emel. Pastikan subjek mengandungi [LATIHAN-AGENTIC], dan sebut @Gmail dalam prompt.</p></div></details>
+<details><summary>Gemini terus mencipta acara atau draf</summary><div><p>Tambah dalam prompt: <i>Jangan buat apa-apa perubahan sehingga saya bersetuju.</i></p></div></details>
+          </div>
+        </article>
+      </div>
+      <div class="verification-banner">
+        <i data-lucide="repeat"></i>
+        <div><b>Tukar ke kursus anda</b><br><span>Gantikan bahan dummy dengan Rancangan Kursus dan nota kursus anda sendiri dalam Drive. Untuk Gmail, gunakan hanya emel yang tidak mengandungi maklumat peribadi sensitif pelajar.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <nav class="module-pager" aria-label="Navigasi latihan">
+<a class="module-pager-link module-pager-prev" href="../latihan/0-persediaan.html"><i data-lucide="arrow-left"></i><span><small>Sebelum</small>Latihan 0: Persediaan</span></a>
+<a class="module-pager-hub" href="../latihan/index.html"><i data-lucide="grid-3x3"></i> Semua Latihan</a>
+<a class="module-pager-link module-pager-next" href="../latihan/1-kenali-agentic.html"><span><small>Seterusnya</small>Latihan 1: Kenali Agentic AI</span><i data-lucide="arrow-right"></i></a>
+      </nav>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-grid">
+    <div>
+      <h3 style="color:#fff">Agentic AI dalam P&amp;P</h3>
+      <p>Membina dan Menguji Ejen Bantuan Pengajaran &amp; Pembelajaran<br>Hari Agentic AI UTM · Universiti Teknologi Malaysia</p>
+    </div>
+    <div>
+      <h4>Bengkel</h4>
+      <a href="../index.html#tentang">Tentang Sesi</a>
+      <a href="../bengkel/generatif-vs-agentic.html">Generatif vs Agentic</a>
+      <a href="../bengkel/tentatif.html">Tentatif</a>
+      <a href="../index.html#penceramah">Penceramah</a>
+    </div>
+    <div>
+      <h4>Sumber</h4>
+      <a href="../latihan/index.html">Latihan</a>
+      <a href="../sumber/bank-idea.html">Bank Idea</a>
+      <a href="../sumber/data-latihan.html">Pusat Data Latihan</a>
+      <a href="../bengkel/alat-ai.html">Alat AI</a>
+      <a href="../sumber/prompt.html">Pusat Prompt</a>
+      <a href="../permainan/index.html">Permainan</a>
+      <a href="../sumber/slaid.html">Slaid</a>
+      <a href="../panduan/index.html">Panduan Asas</a>
+      <a href="../sumber/glosari.html">Glosari</a>
+    </div>
+    <div>
+      <h4>Selepas Bengkel</h4>
+      <a href="../sumber/selepas-bengkel.html">Bahan &amp; Pelan 30 Hari</a>
+      <a href="../sumber/galeri-ejen.html">Galeri Ejen Peserta</a>
+      <a href="../sumber/hubungi.html">Hubungi &amp; Sokongan</a>
+      <a href="../sumber/log-kemas-kini.html">Log Kemas Kini</a>
+    </div>
+    <div>
+      <h4>Acara</h4>
+      <span>30 Disember 2026</span>
+      <span>2.30 – 4.00 petang</span>
+      <span>Dewan Al-Ghazali, Pusat Islam UTM</span>
+      <span>Percuma · Staf akademik UTM semua fakulti</span>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© 2026 Agentic AI dalam P&amp;P · Hari Agentic AI UTM, Universiti Teknologi Malaysia.<br>Penceramah: Prof. Madya Ts. Dr. Mohd Shahizan bin Othman.</p>
+    <a class="visitor-badge" href="https://visitorbadge.io/status?path=https%3A%2F%2Fgithub.com%2Fdrshahizan" target="_blank" rel="noopener noreferrer">
+      <img src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fgithub.com%2Fdrshahizan&amp;labelColor=%23697689&amp;countColor=%23555555&amp;style=plastic" alt="Bilangan pelawat laman">
+    </a>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="Kembali ke atas"><i data-lucide="arrow-up"></i></button>
+
+</body>
+</html>

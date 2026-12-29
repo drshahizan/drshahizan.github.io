@@ -65,37 +65,31 @@ document.addEventListener("DOMContentLoaded",()=>{
     tick();
   }
 
-  // Status menu aktif
-  const page=(location.pathname.split("/").pop()||"index.html").toLowerCase();
-  const sectionFor=page.startsWith("latihan")?"latihan.html":page.startsWith("permainan")?"permainan.html":page.startsWith("panduan")?"panduan.html":page;
+  // Status menu aktif (laman disusun dalam folder: data-root & data-page pada <body>)
+  const ROOT=document.body.dataset.root||"",page=document.body.dataset.page||"index.html";
+  const rootURL=new URL(ROOT||"./",location.href),abs=p=>new URL(p,rootURL).href;
+  const folder=page.includes("/")?page.split("/")[0]:"";
+  const sectionFor=["latihan","permainan","panduan"].includes(folder)?folder+"/index.html":page;
   nav?.querySelectorAll("a").forEach(a=>{
-    const [target,anchor]=(a.getAttribute("href")||"").toLowerCase().split("#");
-    const active=target===sectionFor&&!anchor;
+    const raw=a.getAttribute("href")||"";
+    const active=!raw.includes("#")&&a.href===abs(sectionFor);
     a.classList.toggle("active",active);
     if(active)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
   });
 
   // Breadcrumb
-  const pageNames={
-    "tentatif.html":"Tentatif","generatif-vs-agentic.html":"Generatif AI vs Agentic AI","latihan.html":"Latihan",
-    "latihan-0-persediaan.html":"Latihan 0: Persediaan","latihan-1-kenali-agentic.html":"Latihan 1: Kenali Agentic AI",
-    "latihan-2-pembantu-kursus.html":"Latihan 2: Pembantu Kursus","latihan-3a-cari-kesilapan-pipeline.html":"Latihan 3A: Cari Kesilapan Pipeline",
-    "latihan-3b-soalan-clo.html":"Latihan 3B: Soalan Selaras CLO","latihan-3c-temu-bual-pengguna.html":"Latihan 3C: Temu Bual Pengguna",
-    "latihan-4-uji-silang.html":"Latihan 4: Uji Silang","latihan-5-rancang-penggunaan.html":"Latihan 5: Rancang Penggunaan",
-    "latihan-6-lanjutan.html":"Latihan 6: Lanjutan",
-    "alat-ai.html":"Alat AI","prompt.html":"Pusat Prompt","permainan.html":"Permainan","panduan.html":"Panduan Asas","panduan-1-asas-gemini.html":"Panduan 1: Asas Gemini","panduan-2-cipta-gem.html":"Panduan 2: Cipta Gem","panduan-3-canvas.html":"Panduan 3: Gemini Canvas","panduan-4-notebooklm.html":"Panduan 4: NotebookLM","panduan-kad-rujukan.html":"Kad Rujukan Pantas","glosari.html":"Glosari","slaid.html":"Slaid","permainan-chatbot-atau-ejen.html":"Chatbot atau Ejen?","permainan-simulator-agentic.html":"Simulator Gelung Agentic","permainan-pembina-arahan.html":"Pembina Arahan Ejen","permainan-hakim-ejen.html":"Hakim Ejen","permainan-cari-kesilapan-pipeline.html":"Cari Kesilapan Pipeline","permainan-kalkulator-kualiti-data.html":"Kalkulator Kualiti Data","permainan-hukum-ohm.html":"Demo Hukum Ohm","etika.html":"Etika & Guna"
-  };
+  const pageNames=window.PAGES||{};
   if(page!=="index.html"&&page!=="404.html"&&pageNames[page]){
     const hero=document.querySelector("main > section:first-child");
-    const group=sectionFor!==page?`<a href="${sectionFor}">${pageNames[sectionFor]}</a><span aria-hidden="true">›</span>`:"";
+    const group=sectionFor!==page?`<a href="${abs(sectionFor)}">${pageNames[sectionFor]}</a><span aria-hidden="true">›</span>`:"";
     const crumb=document.createElement("nav");
     crumb.className="breadcrumbs";crumb.setAttribute("aria-label","Breadcrumb");
-    crumb.innerHTML=`<div class="container"><a href="index.html">Laman Utama</a><span aria-hidden="true">›</span>${group}<span aria-current="page">${pageNames[page]}</span></div>`;
+    crumb.innerHTML=`<div class="container"><a href="${abs("index.html")}">Laman Utama</a><span aria-hidden="true">›</span>${group}<span aria-current="page">${pageNames[page]}</span></div>`;
     hero?.before(crumb);
   }
 
   // Carian laman
-  const searchItems=Object.entries(pageNames).map(([url,title])=>({url,title,terms:(title+" "+url.replaceAll("-"," ")).toLowerCase()}));
+  const searchItems=Object.entries(pageNames).map(([url,title])=>({url:abs(url),title,terms:(title+" "+url.replaceAll("-"," ")).toLowerCase()}));
   const navActions=document.querySelector(".nav-actions");
   if(navActions){
     const sb=document.createElement("button");
@@ -109,6 +103,43 @@ document.addEventListener("DOMContentLoaded",()=>{
     const render=()=>{const q=input.value.trim().toLowerCase();const m=q?searchItems.filter(x=>x.terms.includes(q)).slice(0,8):[];results.innerHTML=m.length?m.map(x=>`<a href="${x.url}"><span>${x.title}</span><i data-lucide="arrow-right"></i></a>`).join(""):(q?"<p>Tiada halaman sepadan.</p>":"<p>Mula menaip untuk mencari halaman.</p>");window.lucide?.createIcons()};
     sb.addEventListener("click",()=>{dialog.showModal();setTimeout(()=>input.focus(),20)});
     input.addEventListener("input",render);
+  }
+  // Tetapan laman (assets/js/tetapan.js)
+  const T=window.TETAPAN||{};
+  document.querySelectorAll("[data-cfg]").forEach(el=>{
+    const v=(T[el.dataset.cfg]||"").trim();if(!v)return;
+    const k=el.dataset.kind,lbl=el.dataset.label||v,a=document.createElement("a");
+    if(k==="mailto"){a.href="mailto:"+v;a.textContent=v}else{a.href=v;a.target="_blank";a.rel="noopener";a.textContent=lbl}
+    if(k==="button"){a.className="button";a.innerHTML='<i data-lucide="send"></i> '+lbl}
+    el.replaceWith(a);
+  });
+  if(T.ga_id&&/^G-[A-Z0-9]+$/.test(T.ga_id)){
+    const g=document.createElement("script");g.async=true;g.src="https://www.googletagmanager.com/gtag/js?id="+T.ga_id;document.head.append(g);
+    window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config",T.ga_id,{anonymize_ip:true});
+  }
+
+  // Kongsi halaman + kod QR
+  if(navActions){
+    const shb=document.createElement("button");
+    shb.className="icon-button site-share-button";shb.type="button";
+    shb.setAttribute("aria-label","Kongsi halaman ini");shb.innerHTML='<i data-lucide="share-2"></i>';
+    navActions.prepend(shb);
+    const url=(document.querySelector('link[rel="canonical"]')||{}).href||location.href.split("#")[0];
+    const sd=document.createElement("dialog");sd.className="site-search-dialog share-dialog";sd.setAttribute("aria-label","Kongsi halaman ini");
+    sd.innerHTML=`<form method="dialog" class="site-search-head"><label>Kongsi halaman ini</label><button class="icon-button" value="cancel" aria-label="Tutup"><i data-lucide="x"></i></button></form>
+      <p class="share-title"></p><div class="share-qr" aria-hidden="true"></div>
+      <div class="share-row"><input readonly aria-label="Pautan halaman"><button type="button" class="button share-copy"><i data-lucide="copy"></i> Salin</button></div>
+      <div class="share-row"><a class="button button-outline share-dl" download="qr-halaman.svg"><i data-lucide="download"></i> Muat turun QR</a><a class="button button-outline share-wa" target="_blank" rel="noopener"><i data-lucide="message-circle"></i> WhatsApp</a></div>`;
+    document.body.append(sd);
+    const inp=sd.querySelector("input");inp.value=url;
+    sd.querySelector(".share-title").textContent=document.title.split(" · ")[0];
+    sd.querySelector(".share-wa").href="https://wa.me/?text="+encodeURIComponent(document.title.split(" · ")[0]+" "+url);
+    const cp=sd.querySelector(".share-copy");
+    cp.addEventListener("click",()=>{(navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).catch(()=>{inp.select();document.execCommand("copy")}).finally(()=>{cp.textContent="Disalin ✓";setTimeout(()=>{cp.innerHTML='<i data-lucide="copy"></i> Salin';window.lucide&&lucide.createIcons()},1800)})});
+    const drawQR=()=>{const q=qrcode(0,"M");q.addData(url);q.make();const svg=q.createSvgTag({cellSize:5,margin:3,scalable:true});
+      sd.querySelector(".share-qr").innerHTML=svg;sd.querySelector(".share-dl").href="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg)};
+    shb.addEventListener("click",()=>{sd.showModal();
+      if(window.qrcode)drawQR();else{const sc=document.createElement("script");sc.src=abs("assets/js/qrcode.js");sc.onload=drawQR;document.head.append(sc)}});
   }
   // Demo slideshow (Panduan)
   const ds=document.querySelector("[data-demo]");

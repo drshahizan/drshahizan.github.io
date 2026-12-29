@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ms" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Panduan 6: Dari Canvas ke Laman Web · Agentic AI dalam P&amp;P</title>
+<meta name="description" content="Bengkel hands-on Hari Agentic AI UTM: membina dan menguji ejen bantuan Pengajaran &amp; Pembelajaran menggunakan Google Gemini dan Gemini Notebook. 30 Disember 2026, Dewan Al-Ghazali, Pusat Islam UTM.">
+<meta name="theme-color" content="#8a1538">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Agentic AI dalam P&amp;P · Hari Agentic AI UTM">
+<meta property="og:url" content="https://drshahizan.github.io/agentic-pnp/panduan/6-canvas-ke-web.html">
+<meta property="og:title" content="Panduan 6: Dari Canvas ke Laman Web · Agentic AI dalam P&amp;P">
+<meta property="og:description" content="Bengkel hands-on Hari Agentic AI UTM: membina dan menguji ejen bantuan Pengajaran &amp; Pembelajaran menggunakan Google Gemini dan Gemini Notebook. 30 Disember 2026, Dewan Al-Ghazali, Pusat Islam UTM.">
+<meta property="og:image" content="https://drshahizan.github.io/agentic-pnp/assets/images/poster-agentic-pnp.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://drshahizan.github.io/agentic-pnp/panduan/6-canvas-ke-web.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../custom.css">
+<script defer src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script defer src="../assets/js/tetapan.js"></script>
+<script defer src="../assets/js/halaman.js"></script>
+<script defer src="../script.js"></script>
+</head>
+<body data-root="../" data-page="panduan/6-canvas-ke-web.html">
+<a class="skip-link" href="#main">Langkau ke kandungan utama</a>
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<header class="site-header" id="siteHeader">
+  <div class="nav-wrap">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">AI</span>
+      <span><b>Agentic AI dalam P&amp;P</b><small>Hari Agentic AI UTM</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Buka navigasi" aria-expanded="false"><i data-lucide="menu"></i></button>
+    <nav class="nav-links" id="navLinks">
+      <a href="../index.html">Laman Utama</a>
+      <a href="../bengkel/tentatif.html">Tentatif</a>
+      <a href="../bengkel/generatif-vs-agentic.html">Konsep</a>
+      <a href="../latihan/index.html">Latihan</a>
+      <a href="../bengkel/alat-ai.html">Alat AI</a>
+      <a href="../sumber/prompt.html">Pusat Prompt</a>
+      <a href="../permainan/index.html">Permainan</a>
+      <a href="../bengkel/etika.html">Etika &amp; Guna</a>
+      <a href="../sumber/bank-idea.html">Bank Idea</a>
+      <a href="../sumber/slaid.html">Slaid</a>
+      <a href="../panduan/index.html">Panduan</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-button" id="themeToggle" aria-label="Tukar tema"><i data-lucide="moon"></i></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-hero">
+    <div class="container page-hero-grid">
+      <div>
+      <p class="eyebrow">PANDUAN ASAS · UNTUK PENGGUNA BAHARU</p>
+      <h1>Dari Canvas ke Laman Web</h1>
+      <p>Laman web kursus, dashboard dan aplikasi kecil yang dibina dalam Canvas boleh diterbitkan dalam tiga cara: pautan kongsi, Google Sites atau GitHub Pages. Panduan ini sesuai selepas anda mencuba aktiviti fasa Laman Web dan Dashboard dalam Bank Idea.</p>
+      <div class="button-row" style="margin-top:22px"><a class="button" href="#langkah-1">Mula Langkah 1 <i data-lucide="arrow-down"></i></a><a class="button button-outline" href="../panduan/kad-rujukan.html">Kad Rujukan Pantas</a></div>
+      </div>
+      <aside class="hero-facts reveal" aria-label="Ringkasan Panduan">
+        <p class="hf-title">Ringkasan Panduan</p>
+        <ul>
+        <li><span class="hf-icon"><i data-lucide="timer"></i></span><span><small>Masa</small><b>20 minit</b></span></li>
+        <li><span class="hf-icon"><i data-lucide="monitor"></i></span><span><small>Peranti</small><b>Komputer</b></span></li>
+        <li><span class="hf-icon"><i data-lucide="list-ordered"></i></span><span><small>Langkah</small><b>10 langkah</b></span></li>
+        <li><span class="hf-icon"><i data-lucide="signal"></i></span><span><small>Tahap</small><b>Pertengahan</b></span></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="demo-show" data-demo hidden><div class="ds-head"><b><i data-lucide="play-circle"></i> Tonton demo ringkas</b><span class="ds-count"></span></div><div class="ds-stage"></div><p class="ds-cap"></p><div class="ds-ctrl"><button type="button" class="chip ds-prev">◀ Sebelum</button><button type="button" class="chip ds-play">⏸ Jeda</button><button type="button" class="chip ds-next">Seterusnya ▶</button></div></div>
+      <div class="alert" style="margin:0 0 28px"><i data-lucide="info"></i><p><b>Cara mengikut panduan ini:</b> buka laman ini di sebelah tab Gemini atau Gemini Notebook. Buat satu langkah, semak tanda <b>✓</b>, kemudian teruskan ke langkah seterusnya. Rajah ialah lakaran ringkas untuk menunjukkan kedudukan butang. Nombor dalam bulatan merah menunjukkan tempat untuk diklik.</p></div>
+      
+      <article class="pstep reveal" id="langkah-1">
+        <div class="pstep-text"><header><span class="sub-id">1</span><h3>Bina dalam Canvas</h3></header><div class="sub-body"><p>Buka Canvas (lihat <a href='../panduan/3-canvas.html'>Panduan 3</a>). Salin prompt daripada <a href='../sumber/bank-idea.html#laman-kursus'>Bank Idea</a>, contohnya <b>Laman Web Kursus Satu Halaman</b>, dan tampal. Lampirkan Rancangan Kursus jika prompt memintanya.</p><p>Tambah ayat ini di hujung prompt supaya mudah diterbitkan: <code>Satu fail HTML sahaja, mesra telefon.</code></p></div><p class="pcheck">✓ Laman dipaparkan dalam tab Preview.</p></div>
+        <figure class="mk"><div class="mk-win"><div class="mk-row"><span><span class="mk-btn">&lt;/&gt; Code</span> <span class="mk-btn primary hl" data-n="1">▶ Preview</span></span><span><span class="mk-btn">⧉ Copy</span> <span class="mk-btn">⤴ Share</span></span></div><div class="mk-canvas" style="margin-top:8px;min-height:120px"><div class="mk-title">Kursus DEMO1013</div><div class="mk-row"><span class="mk-btn">CLO</span><span class="mk-btn">Jadual</span><span class="mk-btn">Pentaksiran</span></div><div class="mk-bub" style="margin-top:8px">Minggu 3 · Topik 2 ◀ minggu semasa</div></div></div><figcaption>Rajah ringkas. Paparan sebenar mungkin sedikit berbeza.</figcaption></figure>
+      </article>
+      <article class="pstep reveal" id="langkah-2">
+        <div class="pstep-text"><header><span class="sub-id">2</span><h3>Uji dan perbaiki</h3></header><div class="sub-body"><p>Klik setiap butang dan pautan. Kecilkan tetingkap pelayar untuk melihat paparan telefon. Minta perubahan satu demi satu, contohnya:</p><p><code>Jadual terlalu lebar pada telefon. Jadikan ia boleh ditatal ke kanan.</code></p></div><p class="pcheck">✓ Semua bahagian berfungsi dan tiada maklumat [ISI] yang tertinggal.</p></div>
+        <figure class="mk"><div class="mk-win"><div class="mk-row"><span><span class="mk-btn">&lt;/&gt; Code</span> <span class="mk-btn primary hl" data-n="2">▶ Preview</span></span><span><span class="mk-btn">⧉ Copy</span> <span class="mk-btn">⤴ Share</span></span></div><div class="mk-canvas" style="margin-top:8px;min-height:120px"><div class="mk-title">Kursus DEMO1013</div><div class="mk-row"><span class="mk-btn">CLO</span><span class="mk-btn">Jadual</span><span class="mk-btn">Pentaksiran</span></div><div class="mk-bub" style="margin-top:8px">Minggu 3 · Topik 2 ◀ minggu semasa</div></div></div><figcaption>Rajah ringkas. Paparan sebenar mungkin sedikit berbeza.</figcaption></figure>
+      </article>
+      <article class="pstep reveal" id="langkah-3">
+        <div class="pstep-text"><header><span class="sub-id">3</span><h3>Semak privasi sebelum diterbitkan</h3></header><div class="sub-body"><p>Laman yang diterbitkan boleh dilihat oleh sesiapa yang mempunyai pautan. Pastikan:</p><ul class='mini-steps'><li>Tiada nama, nombor matrik atau markah pelajar dalam laman.</li><li>Tiada nombor telefon peribadi.</li><li>Untuk <b>dashboard</b>, data dimuat naik semasa digunakan (butang <b>Muat naik CSV</b>), bukan dimasukkan ke dalam kod.</li></ul></div><p class="pcheck">✓ Dashboard dibuka kosong, dan hanya memaparkan data selepas CSV dimuat naik.</p></div>
+        <figure class="mk"><div class="mk-win"><div class="mk-title">Dashboard Pencapaian CLO</div><div class="mk-row"><span><span class="mk-btn primary hl" data-n="3">⬆ Muat naik CSV</span> <span class="mk-btn">Muat Data Contoh</span></span><span class="mk-sub">Data tidak disimpan</span></div><div class="mk-canvas" style="margin-top:8px;min-height:90px"><div class="mk-row"><span>CLO1 ███████████ 95%</span></div><div class="mk-row"><span>CLO2 ████████ 77%</span></div><div class="mk-row"><span>CLO3 ████ 38% ⚠</span></div></div></div><figcaption>Rajah ringkas. Paparan sebenar mungkin sedikit berbeza.</figcaption></figure>
+      </article>
+      <article class="pstep reveal" id="langkah-4">
+        <div class="pstep-text"><header><span class="sub-id">4</span><h3>Cara A: Kongsi pautan (paling cepat)</h3></header><div class="sub-body"><p>Klik <b>Share</b> di penjuru kanan atas panel Canvas, kemudian <b>Copy link</b>. Tampal pautan di UTM e-Learning, emel atau kumpulan kelas.</p><p>Sesuai untuk alat kelas, kuiz dan simulasi. Pautan akan memaparkan versi pada masa ia dikongsi.</p></div><p class="pcheck">✓ Pautan dibuka dalam tetingkap inkognito tanpa perlu log masuk.</p></div>
+        <figure class="mk"><div class="mk-win"><div class="mk-title">Share</div><p style="margin:4px 0 8px">Sesiapa yang mempunyai pautan boleh melihat kandungan ini.</p><div class="mk-input">https://g.co/gemini/share/…</div><div class="mk-row" style="margin-top:10px"><span></span><span class="mk-btn primary hl" data-n="4">Copy link</span></div></div><figcaption>Rajah ringkas. Paparan sebenar mungkin sedikit berbeza.</figcaption></figure>
+      </article>
+      <article class="pstep reveal" id="langkah-5">
+        <div class="pstep-text"><header><span class="sub-id">5</span><h3>Cara B: Salin kod dan simpan sebagai fail</h3></header><div class="sub-body"><p>Klik tab <b>Code</b>, kemudian <b>Copy</b> (atau klik dalam kod, tekan <kbd>Ctrl</kbd> + <kbd>A</kbd> dan <kbd>Ctrl</kbd> + <kbd>C</kbd>).</p><p>Buka <b>Notepad</b> (Windows) atau <b>TextEdit</b> dalam mod teks biasa (Mac). Tampal, kemudian simpan sebagai <code>index.html</code> dengan pengekodan <b>UTF-8</b>. Klik dua kali fail itu untuk menguji dalam pelayar.</p></div><p class="pcheck">✓ Fail index.html dibuka dalam pelayar dan kelihatan sama seperti dalam Canvas.</p></div>
+        <figure class="mk"><div class="mk-win"><div class="mk-row"><span><span class="mk-btn">&lt;/&gt; Code</span> <span class="mk-btn primary">▶ Preview</span></span><span><span class="mk-btn hl" data-n="5">⧉ Copy</span> <span class="mk-btn">⤴ Share</span></span></div><div class="mk-canvas" style="margin-top:8px;min-height:120px"><div class="mk-title">Kursus DEMO1013</div><div class="mk-row"><span class="mk-btn">CLO</span><span class="mk-btn">Jadual</span><span class="mk-btn">Pentaksiran</span></div><div class="mk-bub" style="margin-top:8px">Minggu 3 · Topik 2 ◀ minggu semasa</div></div></div><figcaption>Rajah ringkas. Paparan sebenar mungkin sedikit berbeza.</figcaption></figure><figure class="mk"><div class="mk-win"><div class="mk-title">Save As</div><label class="mk-sub">File name</label><div class="mk-input hl" data-n="5">index.html</div><label class="mk-sub">Encoding</label><div class="mk-input">UTF-8</div><div class="mk-row" style="margin-top:10px"><span></span><span class="mk-btn primary">Save</span></div></div><figcaption>Rajah ringkas. Paparan sebenar mungkin sedikit berbeza.</figcaption></figure>
+      </article>
+      <article class="pstep reveal" id="langkah-6">
+        <div class="pstep-text"><header><span class="sub-id">6</span><h3>Cara B1: Benamkan dalam Google Sites</h3></header><div class="sub-body"><p>Pergi ke <code>sites.google.com</code>, klik <b>Blank site</b>. Di panel kanan, klik <b>Insert → Embed</b>, pilih tab <b>Embed code</b>, tampal kod HTML, kemudian <b>Next → Insert</b>. Tarik bucu kotak untuk membesarkannya.</p><p>Klik <b>Publish</b>. Anda boleh memilih sama ada laman dilihat oleh warga UTM sahaja atau umum.</p></div><p class="pcheck">✓ Laman Sites memaparkan aplikasi anda dan mempunyai alamat sites.google.com/…</p></div>
+        <figure class="mk"><div class="mk-win mk-split2"><div class="mk-canvas" style="min-height:150px"><div class="mk-title">Laman Kursus DEMO1013</div><div class="mk-bub">Kotak terbenam</div></div><div class="mk-list"><span class="mk-sub">INSERT</span><span class="mk-item">T Text box</span><span class="mk-item">▣ Images</span><span class="mk-item">&lt;&gt; Embed</span><span class="mk-sub">EMBED FROM THE WEB</span><span class="mk-item"><span>By URL</span><span class="hl" data-n="6">Embed code</span></span><span class="mk-btn primary" style="align-self:flex-end;margin-top:6px">Publish</span></div></div><figcaption>Rajah ringkas. Paparan sebenar mungkin sedikit berbeza.</figcaption></figure>
+      </article>
+      <article class="pstep reveal" id="langkah-7">
+        <div class="pstep-text"><header><span class="sub-id">7</span><h3>Cara B2: Terbitkan di GitHub Pages</h3></header><div class="sub-body"><p>Log masuk ke <code>github.com</code> (daftar akaun percuma jika belum ada). Klik <b>New repository</b>, beri nama seperti <code>kursus-demo1013</code>, pilih <b>Public</b>, kemudian <b>Create repository</b>.</p><p>Klik <b>Add file → Upload files</b>, seret fail <code>index.html</code>, kemudian klik <b>Commit changes</b>.</p></div><p class="pcheck">✓ Fail index.html kelihatan dalam repositori.</p></div>
+        <figure class="mk"><div class="mk-win"><div class="mk-title">Create a new repository</div><label class="mk-sub">Repository name</label><div class="mk-input">kursus-demo1013</div><div class="mk-row" style="margin-top:8px"><span class="">◉ Public ○ Private</span><span class="mk-btn primary">Create repository</span></div><div class="mk-row" style="margin-top:8px"><span></span><span class="mk-btn hl" data-n="7">Add file ▾ → Upload files</span></div></div><figcaption>Rajah ringkas. Paparan sebenar mungkin sedikit berbeza.</figcaption></figure>
+      </article>
+      <article class="pstep reveal" id="langkah-8">
+        <div class="pstep-text"><header><span class="sub-id">8</span><h3>Hidupkan GitHub Pages</h3></header><div class="sub-body"><p>Dalam repositori, klik <b>Settings → Pages</b>. Di bawah <b>Source</b>, pilih <b>Deploy from a branch</b>. Pilih <b>main</b> dan <b>/ (root)</b>, kemudian <b>Save</b>.</p><p>Tunggu 1–3 minit. Alamat laman anda ialah <code>https://NAMA-AKAUN.github.io/kursus-demo1013/</code>. Laman bengkel ini juga diterbitkan dengan cara yang sama.</p></div><p class="pcheck">✓ Alamat laman dibuka dan memaparkan aplikasi anda.</p></div>
+        <figure class="mk"><div class="mk-win mk-split"><div class="mk-side"><span class="mk-item">General</span><span class="mk-item">Branches</span><span class="mk-item">Pages</span></div><div><div class="mk-title">GitHub Pages</div><label class="mk-sub">Source</label><div class="mk-input">Deploy from a branch</div><label class="mk-sub">Branch</label><div class="mk-row"><span class="mk-input">main ▾ &nbsp; / (root) ▾</span><span class="mk-btn primary hl" data-n="8">Save</span></div><div class="mk-bub" style="margin-top:8px">Your site is live at https://nama.github.io/kursus-demo1013/</div></div></div><figcaption>Rajah ringkas. Paparan sebenar mungkin sedikit berbeza.</figcaption></figure>
+      </article>
+      <article class="pstep reveal" id="langkah-9">
+        <div class="pstep-text"><header><span class="sub-id">9</span><h3>Kemas kini laman</h3></header><div class="sub-body"><p>Minta perubahan dalam sembang Canvas yang sama, salin kod baharu, kemudian:</p><ul class='mini-steps'><li><b>Cara A:</b> klik Share sekali lagi untuk pautan versi baharu.</li><li><b>Google Sites:</b> klik kotak terbenam → ikon pensel → tampal kod baharu → <b>Publish</b>.</li><li><b>GitHub:</b> <b>Add file → Upload files</b> dengan nama <code>index.html</code> yang sama → <b>Commit</b>.</li></ul></div></div>
+        
+      </article>
+      <article class="pstep reveal" id="langkah-10">
+        <div class="pstep-text"><header><span class="sub-id">10</span><h3>Kongsi di UTM e-Learning</h3></header><div class="sub-body"><p>Dalam kursus anda di UTM e-Learning, hidupkan mod edit, klik <b>Add an activity or resource → URL</b>, tampal alamat laman, dan simpan. Pelajar kini boleh membuka laman daripada halaman kursus.</p></div><p class="pcheck">✓ Pautan dibuka daripada halaman kursus e-Learning.</p></div>
+        
+      </article>
+      
+    </div>
+  </section>
+  <section class="section section-tint">
+    <div class="container">
+      <div class="section-heading"><p class="eyebrow">JIKA TERSEKAT</p><h2>Masalah lazim</h2></div>
+      <div class="reading-groups">
+<details><summary>Saya tidak nampak tab Code atau butang Copy</summary><div><p>Butang mungkin dalam menu ⋮ di atas panel Canvas. Anda juga boleh menaip: <i>Paparkan kod penuh dalam satu blok</i>, kemudian salin daripada sembang.</p></div></details>
+<details><summary>Laman dalam Google Sites terlalu kecil atau ada bar tatal</summary><div><p>Tarik bucu kotak terbenam supaya lebih tinggi. Untuk aplikasi besar, gunakan GitHub Pages atau letakkan pautan Cara A sebagai butang.</p></div></details>
+<details><summary>GitHub Pages memaparkan 404</summary><div><p>Tunggu beberapa minit. Pastikan fail dinamakan tepat <code>index.html</code> (huruf kecil) dan berada di akar repositori, bukan dalam folder.</p></div></details>
+<details><summary>Huruf Bahasa Melayu atau simbol kelihatan pelik</summary><div><p>Simpan semula fail dengan pengekodan UTF-8.</p></div></details>
+<details><summary>Dashboard tidak memuatkan CSV saya</summary><div><p>Semak nama lajur sama seperti dalam prompt. Simpan fail sebagai CSV (UTF-8), bukan .xlsx.</p></div></details>
+<details><summary>Bolehkah pelajar menghantar data melalui laman ini?</summary><div><p>Tidak. Laman Canvas, Sites dan GitHub Pages adalah laman paparan sahaja. Gunakan Google Forms atau UTM e-Learning untuk mengumpul jawapan.</p></div></details>
+      </div>
+      <div class="verification-banner"><i data-lucide="hand-helping"></i><div><b>Masih tersekat semasa bengkel?</b><br><span>Angkat tangan atau letakkan kad merah di atas meja. Fasilitator akan datang membantu.</span></div></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <nav class="module-pager" aria-label="Navigasi panduan">
+<a class="module-pager-link module-pager-prev" href="../panduan/5-workspace.html"><i data-lucide="arrow-left"></i><span><small>Sebelum</small>Panduan 5: Sambung Workspace</span></a>
+<a class="module-pager-hub" href="../panduan/index.html"><i data-lucide="grid-3x3"></i> Semua Panduan</a>
+<a class="module-pager-link module-pager-next" href="../panduan/kad-rujukan.html"><span><small>Seterusnya</small>Kad Rujukan Pantas</span><i data-lucide="arrow-right"></i></a>
+      </nav>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-grid">
+    <div>
+      <h3 style="color:#fff">Agentic AI dalam P&amp;P</h3>
+      <p>Membina dan Menguji Ejen Bantuan Pengajaran &amp; Pembelajaran<br>Hari Agentic AI UTM · Universiti Teknologi Malaysia</p>
+    </div>
+    <div>
+      <h4>Bengkel</h4>
+      <a href="../index.html#tentang">Tentang Sesi</a>
+      <a href="../bengkel/generatif-vs-agentic.html">Generatif vs Agentic</a>
+      <a href="../bengkel/tentatif.html">Tentatif</a>
+      <a href="../index.html#penceramah">Penceramah</a>
+    </div>
+    <div>
+      <h4>Sumber</h4>
+      <a href="../latihan/index.html">Latihan</a>
+      <a href="../sumber/bank-idea.html">Bank Idea</a>
+      <a href="../sumber/data-latihan.html">Pusat Data Latihan</a>
+      <a href="../bengkel/alat-ai.html">Alat AI</a>
+      <a href="../sumber/prompt.html">Pusat Prompt</a>
+      <a href="../permainan/index.html">Permainan</a>
+      <a href="../sumber/slaid.html">Slaid</a>
+      <a href="../panduan/index.html">Panduan Asas</a>
+      <a href="../sumber/glosari.html">Glosari</a>
+    </div>
+    <div>
+      <h4>Selepas Bengkel</h4>
+      <a href="../sumber/selepas-bengkel.html">Bahan &amp; Pelan 30 Hari</a>
+      <a href="../sumber/galeri-ejen.html">Galeri Ejen Peserta</a>
+      <a href="../sumber/hubungi.html">Hubungi &amp; Sokongan</a>
+      <a href="../sumber/log-kemas-kini.html">Log Kemas Kini</a>
+    </div>
+    <div>
+      <h4>Acara</h4>
+      <span>30 Disember 2026</span>
+      <span>2.30 – 4.00 petang</span>
+      <span>Dewan Al-Ghazali, Pusat Islam UTM</span>
+      <span>Percuma · Staf akademik UTM semua fakulti</span>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© 2026 Agentic AI dalam P&amp;P · Hari Agentic AI UTM, Universiti Teknologi Malaysia.<br>Penceramah: Prof. Madya Ts. Dr. Mohd Shahizan bin Othman.</p>
+    <a class="visitor-badge" href="https://visitorbadge.io/status?path=https%3A%2F%2Fgithub.com%2Fdrshahizan" target="_blank" rel="noopener noreferrer">
+      <img src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fgithub.com%2Fdrshahizan&amp;labelColor=%23697689&amp;countColor=%23555555&amp;style=plastic" alt="Bilangan pelawat laman">
+    </a>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="Kembali ke atas"><i data-lucide="arrow-up"></i></button>
+
+</body>
+</html>

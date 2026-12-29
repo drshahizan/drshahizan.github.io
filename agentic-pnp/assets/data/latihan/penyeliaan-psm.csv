@@ -1,0 +1,11 @@
+Kod,Tajuk,Bab_Semasa,Status_Bab1,Status_Bab2,Status_Bab3,Status_Bab4,Status_Bab5,Pertemuan_Terakhir,Tarikh_Akhir
+PSM01,Sistem cadangan kursus,2,3,1,0,0,0,2027-01-08,2027-02-24
+PSM02,Analisis sentimen ulasan produk,3,3,3,2,0,0,2027-01-05,2027-01-25
+PSM03,Aplikasi kehadiran QR,2,3,2,0,0,0,2026-12-18,2027-03-16
+PSM04,Dashboard kualiti udara,3,3,3,2,0,0,2027-01-10,2027-01-22
+PSM05,Chatbot FAQ fakulti,4,3,3,3,1,0,2027-01-01,2027-02-14
+PSM06,Ramalan permintaan kafe,2,3,1,0,0,0,2026-12-11,2027-02-05
+PSM07,Pengesanan plagiat kod,4,3,3,3,1,0,2027-01-06,2027-01-28
+PSM08,Peta interaktif kampus,2,3,1,0,0,0,2027-01-12,2027-03-06
+PSM09,Sistem tempahan makmal,4,3,3,3,1,0,2027-01-03,2027-03-01
+PSM10,Analisis data trafik,3,3,3,2,0,0,2027-01-09,2027-04-15

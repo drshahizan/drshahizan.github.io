@@ -3,25 +3,48 @@
 Laman bengkel untuk pensyarah UTM semua fakulti: **Membina dan Menguji Ejen Bantuan Pengajaran & Pembelajaran (P&P)**
 30 Disember 2026 · 2.30 – 4.00 petang · Dewan Al-Ghazali, Pusat Islam UTM
 
-## Halaman
-| Fail | Kandungan |
+## Struktur folder
+```
+agentic-pnp/
+├── index.html            Laman utama (poster, objektif, penceramah, soalan lazim)
+├── 404.html              Halaman ralat + pengalihan pautan lama (contoh kod QR dalam slaid)
+├── style.css, custom.css, script.js
+├── bengkel/              Tentang sesi
+│   ├── tentatif.html
+│   ├── generatif-vs-agentic.html
+│   ├── alat-ai.html
+│   └── etika.html
+├── latihan/              Latihan bengkel
+│   ├── index.html        Hab latihan
+│   ├── permulaan-gemini-workspace.html
+│   └── 0-persediaan.html … 7-dashboard-clo.html
+├── permainan/            7 permainan interaktif (index.html = hab)
+├── panduan/              Panduan 1–6 klik demi klik + kad-rujukan.html (index.html = hab)
+├── sumber/
+│   ├── bank-idea.html    Bank Idea Agentic P&P (73 aktiviti, 10 fasa)
+│   ├── prompt.html       Pusat Prompt
+│   ├── slaid.html        Paparan slaid (41)
+│   ├── glosari.html
+│   ├── selepas-bengkel.html  Bahan sesi + Pelan 30 Hari
+│   ├── data-latihan.html Pusat Data Latihan (dataset rekaan + kunci jawapan)
+│   ├── galeri-ejen.html  Galeri Ejen Peserta
+│   ├── hubungi.html      Hubungi & Sokongan
+│   └── log-kemas-kini.html
+└── assets/
+    ├── data/             Data REKAAN: CSV, workspace/, latihan/ (10 dataset Bank Idea + latihan privasi)
+    ├── downloads/        Slaid PPTX/PDF, Pek_Bengkel_Agentic_PnP.pdf, Pek_Data_Latihan.zip
+    ├── images/  slides/
+    └── js/               permainan.js, halaman.js, qrcode.js (MIT), tetapan.js, galeri.js
+```
+
+## Kemas kini tanpa membina semula
+| Fail | Untuk apa |
 |---|---|
-| index.html | Laman utama: poster, objektif, tiga fasa, penceramah, persediaan, soalan lazim |
-| tentatif.html | Jadual 2.30 – 4.00 petang dipetakan kepada Latihan 0–6 |
-| generatif-vs-agentic.html | Konsep: tiga kajian kes SCST1133 dengan prompt dan data dummy |
-| latihan.html | Hab latihan dan maklumat kajian kes SCST1133 |
-| latihan-0 … latihan-6 | Latihan bernombor (persediaan, kenali agentic, pembantu kursus, 3A/3B/3C, uji silang, rancang penggunaan, lanjutan) |
-| alat-ai.html | NotebookLM, Gemini Gems, Gemini Canvas |
-| prompt.html | Pusat Prompt mengikut nombor latihan |
-| permainan.html | Hab 7 permainan interaktif |
-| permainan-*.html | Chatbot atau Ejen?, Simulator Gelung Agentic, Pembina Arahan Ejen, Hakim Ejen, Cari Kesilapan Pelbagai Bidang, Kalkulator Pencapaian CLO, Demo Hukum Ohm |
-| assets/js/permainan.js | Logik semua permainan |
-| panduan.html, panduan-1 … panduan-4 | Panduan Asas klik demi klik (Gemini, Gem, Canvas, NotebookLM) dengan rajah |
-| panduan-kad-rujukan.html | Kad Rujukan Pantas untuk dicetak |
-| glosari.html | Glosari 22 istilah |
-| slaid.html | Paparan slaid (38) dengan nota penceramah; muat turun PPTX dan PDF dalam assets/downloads |
-| etika.html | Etika, cara berkongsi dan idea lanjutan |
-| assets/data/*.csv | Data DUMMY (rekaan) untuk Latihan 6 dan halaman Konsep |
+| `assets/js/tetapan.js` | Pautan borang Galeri, rakaman sesi, emel, kumpulan komuniti, dan ID Google Analytics (pilihan). Kosong = "Akan dimaklumkan". |
+| `assets/js/galeri.js` | Senarai ejen dalam Galeri Ejen Peserta. Salin satu blok `{ ... }` untuk menambah ejen. |
+| `sumber/log-kemas-kini.html` | Rekod perubahan laman. |
+
+Pautan lama (contoh `latihan-2-pembantu-kursus.html`) dihalakan secara automatik ke lokasi baharu melalui `404.html`.
 
 ## Penerbitan di GitHub Pages
 Salin folder ini ke repositori `drshahizan.github.io` sebagai `agentic-pnp/`, kemudian commit dan push.

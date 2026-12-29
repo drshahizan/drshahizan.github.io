@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ms" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Slaid · Agentic AI dalam P&amp;P</title>
+<meta name="description" content="Slaid pembentangan bengkel Agentic AI dalam P&amp;P, dengan nota penceramah. Muat turun PowerPoint dan PDF.">
+<meta name="theme-color" content="#8a1538">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Agentic AI dalam P&amp;P · Hari Agentic AI UTM">
+<meta property="og:url" content="https://drshahizan.github.io/agentic-pnp/sumber/slaid.html">
+<meta property="og:title" content="Slaid · Agentic AI dalam P&amp;P">
+<meta property="og:description" content="Slaid pembentangan bengkel Agentic AI dalam P&amp;P, dengan nota penceramah. Muat turun PowerPoint dan PDF.">
+<meta property="og:image" content="https://drshahizan.github.io/agentic-pnp/assets/images/poster-agentic-pnp.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://drshahizan.github.io/agentic-pnp/sumber/slaid.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../custom.css">
+<script defer src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script defer src="../assets/js/tetapan.js"></script>
+<script defer src="../assets/js/halaman.js"></script>
+<script defer src="../script.js"></script>
+</head>
+<body data-root="../" data-page="sumber/slaid.html">
+<a class="skip-link" href="#main">Langkau ke kandungan utama</a>
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<header class="site-header" id="siteHeader">
+  <div class="nav-wrap">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">AI</span>
+      <span><b>Agentic AI dalam P&amp;P</b><small>Hari Agentic AI UTM</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Buka navigasi" aria-expanded="false"><i data-lucide="menu"></i></button>
+    <nav class="nav-links" id="navLinks">
+      <a href="../index.html">Laman Utama</a>
+      <a href="../bengkel/tentatif.html">Tentatif</a>
+      <a href="../bengkel/generatif-vs-agentic.html">Konsep</a>
+      <a href="../latihan/index.html">Latihan</a>
+      <a href="../bengkel/alat-ai.html">Alat AI</a>
+      <a href="../sumber/prompt.html">Pusat Prompt</a>
+      <a href="../permainan/index.html">Permainan</a>
+      <a href="../bengkel/etika.html">Etika &amp; Guna</a>
+      <a href="../sumber/bank-idea.html">Bank Idea</a>
+      <a href="../sumber/slaid.html">Slaid</a>
+      <a href="../panduan/index.html">Panduan</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-button" id="themeToggle" aria-label="Tukar tema"><i data-lucide="moon"></i></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-hero">
+    <div class="container page-hero-grid">
+      <div>
+      <p class="eyebrow">SLAID PEMBENTANGAN</p>
+      <h1>Slaid bengkel</h1>
+      <p>Semua slaid pembentangan bengkel, lengkap dengan nota penceramah. Tonton di sini atau muat turun dalam format PowerPoint dan PDF.</p>
+      <div class="button-row" style="margin-top:22px"><a class="button" href="../assets/downloads/Agentic_AI_PnP_UTM.pptx" download><i data-lucide="download"></i> PowerPoint</a><a class="button button-outline" href="../assets/downloads/Agentic_AI_PnP_UTM.pdf" download><i data-lucide="file-text"></i> PDF</a></div>
+      </div>
+      <aside class="hero-facts reveal" aria-label="Ringkasan">
+        <p class="hf-title">Ringkasan</p>
+        <ul>
+        <li><span class="hf-icon"><i data-lucide="presentation"></i></span><span><small>Jumlah</small><b>41 slaid</b></span></li>
+        <li><span class="hf-icon"><i data-lucide="layers"></i></span><span><small>Bahagian</small><b>Pembukaan, Konsep, Bina, Uji, Guna, Penutup, Lampiran</b></span></li>
+        <li><span class="hf-icon"><i data-lucide="keyboard"></i></span><span><small>Kawalan</small><b>← → untuk navigasi, F untuk skrin penuh</b></span></li>
+        <li><span class="hf-icon"><i data-lucide="download"></i></span><span><small>Muat turun</small><b>PowerPoint dan PDF</b></span></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="sl-viewer" id="slViewer">
+        <div class="sl-stage" id="slStage">
+          <img id="slImg" src="../assets/slides/slaid-01.webp" alt="" width="1600" height="900">
+          <button type="button" class="sl-nav prev" id="slPrev" aria-label="Slaid sebelum"><i data-lucide="chevron-left"></i></button>
+          <button type="button" class="sl-nav next" id="slNext" aria-label="Slaid seterusnya"><i data-lucide="chevron-right"></i></button>
+        </div>
+        <div class="sl-bar">
+          <span class="sl-count"><b id="slNum">1</b> / 41</span>
+          <span class="sl-title" id="slTitle"></span>
+          <span class="sl-actions">
+            <button type="button" class="chip" id="slNotesBtn" aria-pressed="false"><i data-lucide="message-square-text"></i> Nota</button>
+            <button type="button" class="chip" id="slFull"><i data-lucide="maximize"></i> Skrin penuh</button>
+          </span>
+        </div>
+        <div class="sl-progress"><span id="slProg"></span></div>
+        <div class="sl-notes" id="slNotes" hidden><p class="eyebrow">NOTA PENCERAMAH</p><p id="slNoteText"></p></div>
+      </div>
+      <div class="sl-index"><div class="sl-sec"><p class="sl-sec-t">Pembukaan</p><div class="sl-thumbs"><button type="button" class="sl-th" data-i="1" aria-label="Slaid 1: Kulit hadapan"><img src="../assets/slides/thumb-01.webp" alt="" loading="lazy" width="160" height="90"><span>1</span></button><button type="button" class="sl-th" data-i="2" aria-label="Slaid 2: Penceramah"><img src="../assets/slides/thumb-02.webp" alt="" loading="lazy" width="160" height="90"><span>2</span></button><button type="button" class="sl-th" data-i="3" aria-label="Slaid 3: Buka laman bengkel sekarang"><img src="../assets/slides/thumb-03.webp" alt="" loading="lazy" width="160" height="90"><span>3</span></button><button type="button" class="sl-th" data-i="4" aria-label="Slaid 4: Semakan pantas sebelum mula"><img src="../assets/slides/thumb-04.webp" alt="" loading="lazy" width="160" height="90"><span>4</span></button><button type="button" class="sl-th" data-i="5" aria-label="Slaid 5: Latihan Permulaan: Gemini + Workspace"><img src="../assets/slides/thumb-05.webp" alt="" loading="lazy" width="160" height="90"><span>5</span></button><button type="button" class="sl-th" data-i="6" aria-label="Slaid 6: Agenda 90 minit"><img src="../assets/slides/thumb-06.webp" alt="" loading="lazy" width="160" height="90"><span>6</span></button><button type="button" class="sl-th" data-i="7" aria-label="Slaid 7: Apa anda bawa pulang hari ini"><img src="../assets/slides/thumb-07.webp" alt="" loading="lazy" width="160" height="90"><span>7</span></button></div></div><div class="sl-sec"><p class="sl-sec-t">Konsep</p><div class="sl-thumbs"><button type="button" class="sl-th" data-i="8" aria-label="Slaid 8: Bahagian 1: Konsep"><img src="../assets/slides/thumb-08.webp" alt="" loading="lazy" width="160" height="90"><span>8</span></button><button type="button" class="sl-th" data-i="9" aria-label="Slaid 9: Soalan pembuka"><img src="../assets/slides/thumb-09.webp" alt="" loading="lazy" width="160" height="90"><span>9</span></button><button type="button" class="sl-th" data-i="10" aria-label="Slaid 10: Permainan: Chatbot atau Ejen?"><img src="../assets/slides/thumb-10.webp" alt="" loading="lazy" width="160" height="90"><span>10</span></button><button type="button" class="sl-th" data-i="11" aria-label="Slaid 11: Generatif AI vs Agentic AI"><img src="../assets/slides/thumb-11.webp" alt="" loading="lazy" width="160" height="90"><span>11</span></button><button type="button" class="sl-th" data-i="12" aria-label="Slaid 12: Gelung Agentic"><img src="../assets/slides/thumb-12.webp" alt="" loading="lazy" width="160" height="90"><span>12</span></button><button type="button" class="sl-th" data-i="13" aria-label="Slaid 13: Demo: Simulator Gelung Agentic"><img src="../assets/slides/thumb-13.webp" alt="" loading="lazy" width="160" height="90"><span>13</span></button><button type="button" class="sl-th" data-i="14" aria-label="Slaid 14: Spektrum autonomi"><img src="../assets/slides/thumb-14.webp" alt="" loading="lazy" width="160" height="90"><span>14</span></button><button type="button" class="sl-th" data-i="15" aria-label="Slaid 15: Latihan 1: Satu tugas, dua cara"><img src="../assets/slides/thumb-15.webp" alt="" loading="lazy" width="160" height="90"><span>15</span></button><button type="button" class="sl-th" data-i="16" aria-label="Slaid 16: Apa bezanya?"><img src="../assets/slides/thumb-16.webp" alt="" loading="lazy" width="160" height="90"><span>16</span></button></div></div><div class="sl-sec"><p class="sl-sec-t">Bina</p><div class="sl-thumbs"><button type="button" class="sl-th" data-i="17" aria-label="Slaid 17: Bahagian 2: Bina"><img src="../assets/slides/thumb-17.webp" alt="" loading="lazy" width="160" height="90"><span>17</span></button><button type="button" class="sl-th" data-i="18" aria-label="Slaid 18: Alat mana untuk tugas anda?"><img src="../assets/slides/thumb-18.webp" alt="" loading="lazy" width="160" height="90"><span>18</span></button><button type="button" class="sl-th" data-i="19" aria-label="Slaid 19: Kursus contoh: SCST1133"><img src="../assets/slides/thumb-19.webp" alt="" loading="lazy" width="160" height="90"><span>19</span></button><button type="button" class="sl-th" data-i="20" aria-label="Slaid 20: Latihan 2: Pembantu Kursus"><img src="../assets/slides/thumb-20.webp" alt="" loading="lazy" width="160" height="90"><span>20</span></button><button type="button" class="sl-th" data-i="21" aria-label="Slaid 21: Rupa hasil yang berjaya"><img src="../assets/slides/thumb-21.webp" alt="" loading="lazy" width="160" height="90"><span>21</span></button><button type="button" class="sl-th" data-i="22" aria-label="Slaid 22: Latihan 3: Pilih satu"><img src="../assets/slides/thumb-22.webp" alt="" loading="lazy" width="160" height="90"><span>22</span></button><button type="button" class="sl-th" data-i="23" aria-label="Slaid 23: Anatomi arahan ejen"><img src="../assets/slides/thumb-23.webp" alt="" loading="lazy" width="160" height="90"><span>23</span></button><button type="button" class="sl-th" data-i="24" aria-label="Slaid 24: Masa membina"><img src="../assets/slides/thumb-24.webp" alt="" loading="lazy" width="160" height="90"><span>24</span></button></div></div><div class="sl-sec"><p class="sl-sec-t">Uji</p><div class="sl-thumbs"><button type="button" class="sl-th" data-i="25" aria-label="Slaid 25: Bahagian 3: Uji"><img src="../assets/slides/thumb-25.webp" alt="" loading="lazy" width="160" height="90"><span>25</span></button><button type="button" class="sl-th" data-i="26" aria-label="Slaid 26: Permainan: Hakim Ejen"><img src="../assets/slides/thumb-26.webp" alt="" loading="lazy" width="160" height="90"><span>26</span></button><button type="button" class="sl-th" data-i="27" aria-label="Slaid 27: Kegagalan yang meyakinkan"><img src="../assets/slides/thumb-27.webp" alt="" loading="lazy" width="160" height="90"><span>27</span></button><button type="button" class="sl-th" data-i="28" aria-label="Slaid 28: Latihan 4: Uji silang"><img src="../assets/slides/thumb-28.webp" alt="" loading="lazy" width="160" height="90"><span>28</span></button></div></div><div class="sl-sec"><p class="sl-sec-t">Guna</p><div class="sl-thumbs"><button type="button" class="sl-th" data-i="29" aria-label="Slaid 29: Bahagian 4: Guna"><img src="../assets/slides/thumb-29.webp" alt="" loading="lazy" width="160" height="90"><span>29</span></button><button type="button" class="sl-th" data-i="30" aria-label="Slaid 30: Dari bengkel ke bilik kuliah"><img src="../assets/slides/thumb-30.webp" alt="" loading="lazy" width="160" height="90"><span>30</span></button><button type="button" class="sl-th" data-i="31" aria-label="Slaid 31: Apa yang boleh dan tidak boleh dimuat naik"><img src="../assets/slides/thumb-31.webp" alt="" loading="lazy" width="160" height="90"><span>31</span></button><button type="button" class="sl-th" data-i="32" aria-label="Slaid 32: Empat prinsip sebelum berkongsi"><img src="../assets/slides/thumb-32.webp" alt="" loading="lazy" width="160" height="90"><span>32</span></button><button type="button" class="sl-th" data-i="33" aria-label="Slaid 33: Latihan 5: Kad Pelan Ejen"><img src="../assets/slides/thumb-33.webp" alt="" loading="lazy" width="160" height="90"><span>33</span></button></div></div><div class="sl-sec"><p class="sl-sec-t">Penutup</p><div class="sl-thumbs"><button type="button" class="sl-th" data-i="34" aria-label="Slaid 34: Teruskan selepas bengkel"><img src="../assets/slides/thumb-34.webp" alt="" loading="lazy" width="160" height="90"><span>34</span></button><button type="button" class="sl-th" data-i="35" aria-label="Slaid 35: Bank Idea Agentic P&amp;P"><img src="../assets/slides/thumb-35.webp" alt="" loading="lazy" width="160" height="90"><span>35</span></button><button type="button" class="sl-th" data-i="36" aria-label="Slaid 36: Selepas bengkel: pelan 30 hari"><img src="../assets/slides/thumb-36.webp" alt="" loading="lazy" width="160" height="90"><span>36</span></button><button type="button" class="sl-th" data-i="37" aria-label="Slaid 37: Soal jawab"><img src="../assets/slides/thumb-37.webp" alt="" loading="lazy" width="160" height="90"><span>37</span></button><button type="button" class="sl-th" data-i="38" aria-label="Slaid 38: Terima kasih"><img src="../assets/slides/thumb-38.webp" alt="" loading="lazy" width="160" height="90"><span>38</span></button></div></div><div class="sl-sec"><p class="sl-sec-t">Lampiran</p><div class="sl-thumbs"><button type="button" class="sl-th" data-i="39" aria-label="Slaid 39: Lampiran: Cipta Gem"><img src="../assets/slides/thumb-39.webp" alt="" loading="lazy" width="160" height="90"><span>39</span></button><button type="button" class="sl-th" data-i="40" aria-label="Slaid 40: Lampiran: Gemini Canvas"><img src="../assets/slides/thumb-40.webp" alt="" loading="lazy" width="160" height="90"><span>40</span></button><button type="button" class="sl-th" data-i="41" aria-label="Slaid 41: Lampiran: Gemini Notebook"><img src="../assets/slides/thumb-41.webp" alt="" loading="lazy" width="160" height="90"><span>41</span></button></div></div></div>
+    </div>
+  </section>
+  <section class="section section-tint">
+    <div class="container">
+      <div class="section-heading"><p class="eyebrow">GUNA SEMULA</p><h2>Bentangkan bengkel ini di fakulti anda.</h2></div>
+      <div class="programme-parts">
+        <article class="reveal"><h3>Untuk penceramah</h3><ul class="check-list"><li>Muat turun PowerPoint dan semak nota penceramah setiap slaid</li><li>Kod QR dalam slaid menghala ke laman ini</li><li>Slaid 39–41 ialah sandaran langkah demi langkah</li></ul></article>
+        <article class="reveal"><h3>Untuk peserta</h3><ul class="check-list"><li>Ulang kaji slaid selepas bengkel</li><li>Ikuti latihan di <a href="../latihan/index.html" style="color:var(--blue);font-weight:700">halaman Latihan</a></li><li>Salin prompt di <a href="../sumber/prompt.html" style="color:var(--blue);font-weight:700">Pusat Prompt</a></li></ul></article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-grid">
+    <div>
+      <h3 style="color:#fff">Agentic AI dalam P&amp;P</h3>
+      <p>Membina dan Menguji Ejen Bantuan Pengajaran &amp; Pembelajaran<br>Hari Agentic AI UTM · Universiti Teknologi Malaysia</p>
+    </div>
+    <div>
+      <h4>Bengkel</h4>
+      <a href="../index.html#tentang">Tentang Sesi</a>
+      <a href="../bengkel/generatif-vs-agentic.html">Generatif vs Agentic</a>
+      <a href="../bengkel/tentatif.html">Tentatif</a>
+      <a href="../index.html#penceramah">Penceramah</a>
+    </div>
+    <div>
+      <h4>Sumber</h4>
+      <a href="../latihan/index.html">Latihan</a>
+      <a href="../sumber/bank-idea.html">Bank Idea</a>
+      <a href="../sumber/data-latihan.html">Pusat Data Latihan</a>
+      <a href="../bengkel/alat-ai.html">Alat AI</a>
+      <a href="../sumber/prompt.html">Pusat Prompt</a>
+      <a href="../permainan/index.html">Permainan</a>
+      <a href="../sumber/slaid.html">Slaid</a>
+      <a href="../panduan/index.html">Panduan Asas</a>
+      <a href="../sumber/glosari.html">Glosari</a>
+    </div>
+    <div>
+      <h4>Selepas Bengkel</h4>
+      <a href="../sumber/selepas-bengkel.html">Bahan &amp; Pelan 30 Hari</a>
+      <a href="../sumber/galeri-ejen.html">Galeri Ejen Peserta</a>
+      <a href="../sumber/hubungi.html">Hubungi &amp; Sokongan</a>
+      <a href="../sumber/log-kemas-kini.html">Log Kemas Kini</a>
+    </div>
+    <div>
+      <h4>Acara</h4>
+      <span>30 Disember 2026</span>
+      <span>2.30 – 4.00 petang</span>
+      <span>Dewan Al-Ghazali, Pusat Islam UTM</span>
+      <span>Percuma · Staf akademik UTM semua fakulti</span>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© 2026 Agentic AI dalam P&amp;P · Hari Agentic AI UTM, Universiti Teknologi Malaysia.<br>Penceramah: Prof. Madya Ts. Dr. Mohd Shahizan bin Othman.</p>
+    <a class="visitor-badge" href="https://visitorbadge.io/status?path=https%3A%2F%2Fgithub.com%2Fdrshahizan" target="_blank" rel="noopener noreferrer">
+      <img src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fgithub.com%2Fdrshahizan&amp;labelColor=%23697689&amp;countColor=%23555555&amp;style=plastic" alt="Bilangan pelawat laman">
+    </a>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="Kembali ke atas"><i data-lucide="arrow-up"></i></button>
+
+<script>
+(function(){
+  var T=["Kulit hadapan", "Penceramah", "Buka laman bengkel sekarang", "Semakan pantas sebelum mula", "Latihan Permulaan: Gemini + Workspace", "Agenda 90 minit", "Apa anda bawa pulang hari ini", "Bahagian 1: Konsep", "Soalan pembuka", "Permainan: Chatbot atau Ejen?", "Generatif AI vs Agentic AI", "Gelung Agentic", "Demo: Simulator Gelung Agentic", "Spektrum autonomi", "Latihan 1: Satu tugas, dua cara", "Apa bezanya?", "Bahagian 2: Bina", "Alat mana untuk tugas anda?", "Kursus contoh: SCST1133", "Latihan 2: Pembantu Kursus", "Rupa hasil yang berjaya", "Latihan 3: Pilih satu", "Anatomi arahan ejen", "Masa membina", "Bahagian 3: Uji", "Permainan: Hakim Ejen", "Kegagalan yang meyakinkan", "Latihan 4: Uji silang", "Bahagian 4: Guna", "Dari bengkel ke bilik kuliah", "Apa yang boleh dan tidak boleh dimuat naik", "Empat prinsip sebelum berkongsi", "Latihan 5: Kad Pelan Ejen", "Teruskan selepas bengkel", "Bank Idea Agentic P&P", "Selepas bengkel: pelan 30 hari", "Soal jawab", "Terima kasih", "Lampiran: Cipta Gem", "Lampiran: Gemini Canvas", "Lampiran: Gemini Notebook"],N=["Selamat datang. Perkenalkan tajuk dan matlamat: dalam 90 minit, setiap pensyarah akan membina dan menguji sekurang-kurangnya dua ejen AI untuk kursus mereka.", "30 saat sahaja. Fokus kepada kaitan kepakaran dengan bengkel hari ini.", "Biarkan slaid ini di skrin semasa peserta duduk dan log masuk. Semua langkah dan prompt ada di laman ini.", "Fasilitator bergerak ke meja. Peserta yang tersekat ikut Panduan 1 di laman. Kad merah di meja = perlukan bantuan.", "Latihan Permulaan, semasa pembukaan atau sebelum hadir. Sambungkan Gemini kepada Google Workspace (Settings → Apps → Google Workspace), kemudian guna @Gmail, @Google Drive dan @Google Calendar dengan bahan dummy bertanda [LATIHAN-AGENTIC]. Langkah penuh dalam Panduan 5.", "Tunjukkan aliran keseluruhan. Hampir separuh masa ialah hands-on.", "Nyatakan matlamat dengan jelas supaya peserta tahu apa yang dikira sebagai berjaya.", "", "Tinjauan tangan. Kira kasar dan kaitkan dengan bengkel: hari ini kita bergerak dari pengguna chatbot kepada pembina ejen.", "Peserta imbas QR dan main di telefon selama 3 minit. Tanya siapa dapat 10/10. Bincang satu senario yang ramai salah.", "Satu ayat setiap lajur. Generatif menjawab arahan; agentic mengejar matlamat.", "Mesej utama bengkel: ejen bertindak, pensyarah meluluskan. Oren = peranan pensyarah, maroon = peranan ejen.", "Pancarkan simulator dari laman. Klik langkah demi langkah. Di langkah Rancang, klik Minta ubah sekali untuk menunjukkan peranan pensyarah.", "Urus jangkaan dengan jujur: ejen yang dibina hari ini berada di tengah spektrum. Ia sudah berguna, dan menjadi asas ke arah ejen yang lebih autonomi.", "Kongsi pautan Gem contoh. Peserta tampal prompt yang sama ke dua tempat. 5 minit, kemudian 3 minit perbincangan.", "Kumpul 2–3 jawapan peserta dahulu, kemudian dedahkan persamaan ini.", "", "Tiga alat, satu akaun Google UTM. Pokok keputusan ini juga ada di halaman Alat AI.", "Penting untuk peserta bukan dari Komputeran: fokus ialah cara membina ejen, bukan kandungan kursus.", "Demo langsung 2 minit dahulu, kemudian peserta buat. Rujuk Panduan 4 untuk peserta yang tersekat.", "Tunjukkan rupa sasaran: jawapan dengan nombor rujukan. Klik nombor rujukan untuk melihat petikan sumber.", "Peserta pilih mengikut minat. Bina 2 tidak wajib menggunakan SCST1133: setiap halaman ada templat untuk fakulti lain.", "Matlamat dan aliran kerja ialah blok yang menjadikan ejen lebih agentic. Tunjukkan Pembina Arahan Ejen di laman sebagai alat bantu.", "Biarkan slaid ini di skrin sepanjang Latihan 3. Fasilitator bergerak ke meja. Beri amaran 5 minit sebelum tamat.", "", "Paparkan 2 kes di skrin: tarikh salah dan formula terbalik. Peserta undi dengan tangan: Lulus atau Gagal.", "Mesej utama fasa Uji: kesilapan AI yang paling berbahaya kelihatan kemas dan yakin.", "Tukar komputer riba dengan rakan sebelah. Ujian integriti paling penting: jika ejen menulis laporan untuk pelajar, jangan kongsi sehingga dibaiki.", "", "Langkah 2 (Uji) wajib sebelum berkongsi. Semak tetapan perkongsian Google Workspace UTM dengan akaun pelajar ujian.", "Privasi data pelajar. Semua latihan hari ini menggunakan data dummy.", "Satu prinsip, satu ayat. Ini juga ada di halaman Etika & Guna.", "Isi satu kad untuk satu ejen, simpan sebagai PDF. Kemudian 2 minit kongsi satu dapatan dengan rakan sebelah.", "Semua bahan kekal di laman. Galakkan Latihan 6 dengan data dummy sebelum menggunakan data sebenar.", "Bank Idea mengandungi 73 aktiviti dalam 10 fasa, setiap satu dengan langkah dan prompt sedia salin. Tunjukkan penapis fasa, alat dan tahap. Cadangkan peserta mulakan dengan aktiviti hijau (separa agentic).", "Pelan 30 hari: satu ejen, satu kursus, satu kelas. Bahan sesi, Latihan 6 dan 7, Panduan 6 dan Galeri Ejen Peserta ada di halaman Selepas Bengkel. Imbas kod QR.", "Ruang terbuka. Jika tiada soalan, tanya: Ejen apa yang anda akan bina dahulu untuk semester depan?", "Minta peserta mengisi borang maklum balas. Gantikan teks [Pautan borang maklum balas] dengan pautan atau kod QR sebenar.", "Slaid sandaran jika ramai peserta tersekat di Latihan 1, 3B atau 3C.", "Slaid sandaran untuk Latihan 3A.", "Slaid sandaran untuk Latihan 2."],n=T.length,i=1;
+  var img=document.getElementById("slImg"),num=document.getElementById("slNum"),tt=document.getElementById("slTitle"),pr=document.getElementById("slProg"),
+      notes=document.getElementById("slNotes"),nt=document.getElementById("slNoteText"),nb=document.getElementById("slNotesBtn"),stage=document.getElementById("slStage");
+  function pad(k){return k<10?"0"+k:""+k}
+  function show(k,push){i=Math.max(1,Math.min(n,k));img.src="../assets/slides/slaid-"+pad(i)+".webp";img.alt="Slaid "+i+": "+T[i-1];num.textContent=i;tt.textContent=T[i-1];
+    pr.style.width=(i/n*100)+"%";nt.textContent=N[i-1]||"Tiada nota untuk slaid ini.";
+    document.querySelectorAll(".sl-th").forEach(function(b){b.classList.toggle("on",+b.dataset.i===i)});
+    if(push!==false)history.replaceState(null,"","#s"+i);
+    var nx=new Image();nx.src="../assets/slides/slaid-"+pad(Math.min(n,i+1))+".webp"}
+  document.getElementById("slPrev").onclick=function(){show(i-1)};
+  document.getElementById("slNext").onclick=function(){show(i+1)};
+  document.querySelectorAll(".sl-th").forEach(function(b){b.onclick=function(){show(+b.dataset.i);document.getElementById("slViewer").scrollIntoView({behavior:"smooth",block:"start"})}});
+  nb.onclick=function(){notes.hidden=!notes.hidden;nb.setAttribute("aria-pressed",String(!notes.hidden))};
+  function fs(){if(document.fullscreenElement)document.exitFullscreen();else if(stage.requestFullscreen)stage.requestFullscreen()}
+  document.getElementById("slFull").onclick=fs;
+  document.addEventListener("keydown",function(e){if(/input|textarea/i.test(e.target.tagName))return;
+    if(e.key==="ArrowRight"||e.key==="PageDown"||e.key===" "){e.preventDefault();show(i+1)}
+    else if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault();show(i-1)}
+    else if(e.key==="f"||e.key==="F")fs();else if(e.key==="Home")show(1);else if(e.key==="End")show(n)});
+  var sx=null;stage.addEventListener("touchstart",function(e){sx=e.touches[0].clientX},{passive:true});
+  stage.addEventListener("touchend",function(e){if(sx===null)return;var d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>40)show(i+(d<0?1:-1));sx=null});
+  var m=location.hash.match(/^#s(\d+)$/);show(m?+m[1]:1,false);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="ms" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Latihan 7: Bina Dashboard CLO · Agentic AI dalam P&amp;P</title>
+<meta name="description" content="Bengkel hands-on Hari Agentic AI UTM: membina dan menguji ejen bantuan Pengajaran &amp; Pembelajaran menggunakan Google Gemini dan Gemini Notebook. 30 Disember 2026, Dewan Al-Ghazali, Pusat Islam UTM.">
+<meta name="theme-color" content="#8a1538">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Agentic AI dalam P&amp;P · Hari Agentic AI UTM">
+<meta property="og:url" content="https://drshahizan.github.io/agentic-pnp/latihan/7-dashboard-clo.html">
+<meta property="og:title" content="Latihan 7: Bina Dashboard CLO · Agentic AI dalam P&amp;P">
+<meta property="og:description" content="Bengkel hands-on Hari Agentic AI UTM: membina dan menguji ejen bantuan Pengajaran &amp; Pembelajaran menggunakan Google Gemini dan Gemini Notebook. 30 Disember 2026, Dewan Al-Ghazali, Pusat Islam UTM.">
+<meta property="og:image" content="https://drshahizan.github.io/agentic-pnp/assets/images/poster-agentic-pnp.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://drshahizan.github.io/agentic-pnp/latihan/7-dashboard-clo.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../custom.css">
+<script defer src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script defer src="../assets/js/tetapan.js"></script>
+<script defer src="../assets/js/halaman.js"></script>
+<script defer src="../script.js"></script>
+</head>
+<body data-root="../" data-page="latihan/7-dashboard-clo.html">
+<a class="skip-link" href="#main">Langkau ke kandungan utama</a>
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<header class="site-header" id="siteHeader">
+  <div class="nav-wrap">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">AI</span>
+      <span><b>Agentic AI dalam P&amp;P</b><small>Hari Agentic AI UTM</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Buka navigasi" aria-expanded="false"><i data-lucide="menu"></i></button>
+    <nav class="nav-links" id="navLinks">
+      <a href="../index.html">Laman Utama</a>
+      <a href="../bengkel/tentatif.html">Tentatif</a>
+      <a href="../bengkel/generatif-vs-agentic.html">Konsep</a>
+      <a href="../latihan/index.html">Latihan</a>
+      <a href="../bengkel/alat-ai.html">Alat AI</a>
+      <a href="../sumber/prompt.html">Pusat Prompt</a>
+      <a href="../permainan/index.html">Permainan</a>
+      <a href="../bengkel/etika.html">Etika &amp; Guna</a>
+      <a href="../sumber/bank-idea.html">Bank Idea</a>
+      <a href="../sumber/slaid.html">Slaid</a>
+      <a href="../panduan/index.html">Panduan</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-button" id="themeToggle" aria-label="Tukar tema"><i data-lucide="moon"></i></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-hero">
+    <div class="container page-hero-grid">
+      <div>
+      <p class="eyebrow">LATIHAN 7 · SELEPAS BENGKEL</p>
+      <h1>Bina Dashboard CLO</h1>
+      <p>Bina dashboard pencapaian CLO yang boleh digunakan semula setiap semester. Data dimuat naik semasa digunakan, jadi tiada data pelajar tersimpan dalam dashboard.</p>
+      <div class="button-row" style="margin-top:22px"><a class="button" href="#langkah">Mula Latihan <i data-lucide="arrow-right"></i></a><a class="button button-outline" href="#selesai">Selesai jika…</a></div>
+      </div>
+      <aside class="hero-facts reveal" aria-label="Ringkasan Latihan">
+        <p class="hf-title">Ringkasan Latihan</p>
+        <ul>
+        <li><span class="hf-icon"><i data-lucide="timer"></i></span><span><small>Anggaran masa</small><b>30 minit</b></span></li>
+        <li><span class="hf-icon"><i data-lucide="signal"></i></span><span><small>Tahap</small><b>Lanjutan · berdikari</b></span></li>
+        <li><span class="hf-icon"><i data-lucide="app-window"></i></span><span><small>Platform</small><b>Gemini Canvas</b></span></li>
+        <li><span class="hf-icon"><i data-lucide="database"></i></span><span><small>Data</small><b>CSV dummy (rekaan)</b></span></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+  <section class="section section-tint">
+    <div class="container">
+      <div class="about-grid">
+        <div>
+          <div class="section-heading"><p class="eyebrow">OBJEKTIF</p><h2>Hasilkan alat CQI anda sendiri, kemudian buktikan ia mengira dengan betul.</h2></div>
+          <div class="prose"><p>Dalam Latihan 6, ejen CQI mengira pencapaian CLO dalam sembang. Dalam latihan ini, anda membina <b>alat</b> yang melakukan pengiraan yang sama setiap semester, dengan carta untuk mesyuarat CQI.</p><p>Corak penting: dashboard dibina <b>kosong</b>. Data dimuat naik ketika digunakan dan diproses dalam pelayar sahaja. Pautan yang dikongsi tidak mengandungi data pelajar.</p></div>
+          <div class="trainer-tip"><img class="trainer-tip-photo" src="../assets/images/penceramah.jpg" alt="" width="52" height="52"><div><p class="trainer-tip-label">Tip Penceramah, Dr. Shahizan</p><p>Dashboard ini alat bantu analisis. Angka untuk laporan rasmi mesti disemak dengan fail markah asal.</p></div></div>
+        </div>
+        <aside class="integrity-card reveal">
+          <i data-lucide="database"></i>
+          <h3>Contoh kursus: SCST1133</h3>
+          <p>Contoh kursus yang digunakan semua peserta, supaya tiada siapa perlu menyediakan bahan. Lihat bahagian <b>Untuk fakulti anda</b> untuk contoh bidang lain. <a href="https://drshahizan.github.io/scst1133/" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline">Buka laman kursus →</a></p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="section" id="langkah">
+    <div class="container">
+      <div class="section-heading"><p class="eyebrow">LANGKAH LATIHAN</p><h2>Ikut mengikut nombor</h2></div>
+      <div class="pan-banner"><i data-lucide="life-buoy"></i><div><b>Belum pernah menggunakan alat ini?</b><br>Ikut <a href="../panduan/3-canvas.html">Panduan 3: Gemini Canvas</a> dan <a href="../panduan/6-canvas-ke-web.html">Panduan 6: Dari Canvas ke Laman Web</a> dahulu. Setiap klik ditunjukkan dengan rajah.</div></div>
+      
+      <article class="sub-ex reveal" id="l7-1">
+        <header><span class="sub-id">7.1</span><h3>Muat turun data dummy</h3><span class="time-tag">~2 min</span></header>
+        <div class="sub-body"><p>Muat turun <a href="../assets/data/cqi-scst1133-dummy.csv" download>cqi-scst1133-dummy.csv</a> (60 pelajar rekaan, lajur ID, CLO1, CLO2, CLO3).</p></div>
+        
+      </article>
+      <article class="sub-ex reveal" id="l7-2">
+        <header><span class="sub-id">7.2</span><h3>Bina dashboard dalam Canvas</h3><span class="time-tag">~10 min</span></header>
+        <div class="sub-body"><p>Buka Gemini, pilih <b>Canvas</b> (lihat Panduan 3), tampal prompt di bawah dan tunggu 30–90 saat.</p></div>
+        
+      <div class="notebook-config-prompt">
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT CANVAS</p><h3>Dashboard Pencapaian CLO SCST1133</h3></div><button class="copy-output" type="button" data-copy="l72"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+<pre id="l72">Bina dashboard interaktif dalam Bahasa Melayu untuk analisis pencapaian CLO kursus SCST1133.
+
+1. Pengguna memuat naik fail CSV (lajur: ID, CLO1, CLO2, CLO3 dalam peratus).
+2. Tetapan: ambang lulus (lalai 50%) dan sasaran (lalai 60% pelajar mencapai ambang).
+3. Kad ringkasan: bilangan pelajar, bilangan CLO tercapai.
+4. Carta bar: % pelajar mencapai ambang bagi setiap CLO, dengan garis sasaran. CLO di bawah sasaran berwarna merah.
+5. Histogram taburan markah bagi CLO yang dipilih.
+6. Jadual ringkasan (min, median, % capai) dan butang eksport CSV.
+7. Butang cetak untuk dilampirkan dalam laporan CQI.
+
+PERATURAN DATA
+• Jangan masukkan apa-apa data ke dalam kod. Data dimuat naik oleh pengguna dan diproses dalam pelayar sahaja.
+• Sediakan butang &quot;Muat Data Contoh&quot; dengan 30 baris data REKAAN untuk ujian.
+• Paparkan mesej jelas jika lajur CSV tidak sepadan.
+• Satu fail HTML sahaja, mesra telefon, warna marun dan emas.</pre>
+      </div>
+      </article>
+      <article class="sub-ex reveal" id="l7-3">
+        <header><span class="sub-id">7.3</span><h3>Uji dengan data contoh</h3><span class="time-tag">~3 min</span></header>
+        <div class="sub-body"><p>Klik <b>Muat Data Contoh</b>. Pastikan carta, kad dan jadual dipaparkan. Jika ada ralat, taip: <i>Dashboard tidak berfungsi. Sila betulkan ralat.</i></p></div>
+        
+      </article>
+      <article class="sub-ex reveal" id="l7-4">
+        <header><span class="sub-id">7.4</span><h3>Uji ketepatan dengan data dummy</h3><span class="time-tag">~8 min</span></header>
+        <div class="sub-body"><p>Muat naik <code>cqi-scst1133-dummy.csv</code>. Dengan ambang 50%, jawapan yang betul ialah:</p><ul class='check-list'><li>CLO1: <b>95.0%</b> (57/60) · tercapai</li><li>CLO2: <b>76.7%</b> (46/60) · tercapai</li><li>CLO3: <b>38.3%</b> (23/60) · <b>tidak tercapai</b></li></ul><p>Jika angka berbeza, minta Canvas memaparkan bilangan mentah:</p></div>
+        
+      <div class="notebook-config-prompt">
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT SEMAKAN</p><h3>Paparkan pengiraan</h3></div><button class="copy-output" type="button" data-copy="l74"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+<pre id="l74">Uji ketepatan: tunjukkan, dalam jadual kecil di bawah carta, bilangan pelajar yang mencapai ambang dan jumlah pelajar bagi setiap CLO, supaya saya boleh menyemak pengiraan % secara manual.</pre>
+      </div>
+      </article>
+      <article class="sub-ex reveal" id="l7-5">
+        <header><span class="sub-id">7.5</span><h3>Uji privasi</h3><span class="time-tag">~3 min</span></header>
+        <div class="sub-body"><p>Muat semula halaman Canvas atau buka pautan <b>Share</b> dalam tetingkap inkognito. Dashboard mesti dibuka <b>kosong</b>, tanpa data yang anda muat naik tadi.</p></div>
+        
+      </article>
+      <article class="sub-ex reveal" id="l7-6">
+        <header><span class="sub-id">7.6</span><h3>Terbit dan guna dalam CQI</h3><span class="time-tag">~4 min</span></header>
+        <div class="sub-body"><p>Terbitkan menggunakan <a href="../panduan/6-canvas-ke-web.html">Panduan 6</a> (pautan Share, Google Sites atau GitHub Pages). Pada akhir semester, muat naik CSV markah CLO tanpa nama dan klik <b>Cetak</b> untuk dilampirkan dalam laporan CQI.</p></div>
+        
+      </article>
+      
+      <div class="fak-box"><div class="section-heading"><p class="eyebrow">UNTUK FAKULTI ANDA</p><h2>Contoh mengikut bidang</h2><p class="prose">SCST1133 hanyalah contoh. Langkah yang sama berfungsi untuk mana-mana kursus. Gantikan bahagian dalam [kurungan] dalam templat di bawah.</p></div>
+      <div class="notebook-config-prompt">
+        <div class="notebook-config-head"><div><p class="eyebrow">TEMPLAT UMUM · SEMUA FAKULTI</p><h3>Dashboard CLO untuk kursus anda</h3></div><button class="copy-output" type="button" data-copy="tpl10"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+<pre id="tpl10">Bina dashboard interaktif dalam Bahasa Melayu untuk analisis pencapaian CLO kursus [KOD – NAMA KURSUS].
+Lajur CSV: ID, [CLO1, CLO2, … mengikut kursus anda] dalam peratus.
+Ambang lulus lalai [50]%, sasaran lalai [60]% pelajar mencapai ambang.
+Ikut keperluan 3–7 dan PERATURAN DATA yang sama seperti prompt SCST1133.</pre>
+      </div></div>
+      <div class="related-games"><b><i data-lucide="gamepad-2"></i> Permainan berkaitan:</b> <a href="../permainan/kalkulator-kualiti-data.html">Kalkulator Pencapaian CLO</a></div>
+    </div>
+  </section>
+
+  <section class="section section-tint" id="selesai">
+    <div class="container">
+      <div class="programme-parts">
+        <article class="reveal">
+          <h3>✅ Selesai jika…</h3>
+          <p class="prose" style="font-size:14px">Klik setiap item apabila tercapai.</p>
+          <ul class="tick-list">
+<li>Dashboard memaparkan carta selepas Muat Data Contoh</li>
+<li>CLO3 = 38.3% dan ditandakan tidak tercapai</li>
+<li>Menukar ambang kepada 60% mengubah keputusan</li>
+<li>Dashboard dibuka kosong selepas dimuat semula</li>
+<li>Pautan dashboard disimpan untuk semester depan</li>
+          </ul>
+        </article>
+        <article class="reveal">
+          <h3>Masalah lazim</h3>
+          <div class="reading-groups faq-single">
+<details><summary>Fail CSV tidak dibaca?</summary><div><p>Pastikan fail ialah CSV (bukan .xlsx) dan nama lajur sama seperti dalam prompt. Minta Canvas memaparkan 5 baris pertama selepas dimuat naik.</p></div></details>
+<details><summary>Peratus berbeza sedikit?</summary><div><p>Semak sama ada dashboard menggunakan ≥ 50 atau > 50. Nyatakan dalam prompt: <i>mencapai ambang bermaksud markah ≥ ambang</i>.</p></div></details>
+<details><summary>Carta tidak muncul?</summary><div><p>Taip: <i>Carta tidak dipaparkan. Gunakan SVG atau canvas HTML tanpa pustaka luar.</i></p></div></details>
+          </div>
+        </article>
+      </div>
+      <div class="verification-banner">
+        <i data-lucide="repeat"></i>
+        <div><b>Tukar ke kursus anda</b><br><span>Gunakan prompt templat di bawah. Tukar nama lajur CLO mengikut kursus anda, uji dahulu dengan data dummy, kemudian baru gunakan CSV tanpa nama kursus sebenar.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <nav class="module-pager" aria-label="Navigasi latihan">
+<a class="module-pager-link module-pager-prev" href="../latihan/6-lanjutan.html"><i data-lucide="arrow-left"></i><span><small>Sebelum</small>Latihan 6: Lanjutan</span></a>
+<a class="module-pager-hub" href="../latihan/index.html"><i data-lucide="grid-3x3"></i> Semua Latihan</a>
+<a class="module-pager-link module-pager-next" href="../bengkel/etika.html"><span><small>Seterusnya</small>Etika &amp; Guna</span><i data-lucide="arrow-right"></i></a>
+      </nav>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-grid">
+    <div>
+      <h3 style="color:#fff">Agentic AI dalam P&amp;P</h3>
+      <p>Membina dan Menguji Ejen Bantuan Pengajaran &amp; Pembelajaran<br>Hari Agentic AI UTM · Universiti Teknologi Malaysia</p>
+    </div>
+    <div>
+      <h4>Bengkel</h4>
+      <a href="../index.html#tentang">Tentang Sesi</a>
+      <a href="../bengkel/generatif-vs-agentic.html">Generatif vs Agentic</a>
+      <a href="../bengkel/tentatif.html">Tentatif</a>
+      <a href="../index.html#penceramah">Penceramah</a>
+    </div>
+    <div>
+      <h4>Sumber</h4>
+      <a href="../latihan/index.html">Latihan</a>
+      <a href="../sumber/bank-idea.html">Bank Idea</a>
+      <a href="../sumber/data-latihan.html">Pusat Data Latihan</a>
+      <a href="../bengkel/alat-ai.html">Alat AI</a>
+      <a href="../sumber/prompt.html">Pusat Prompt</a>
+      <a href="../permainan/index.html">Permainan</a>
+      <a href="../sumber/slaid.html">Slaid</a>
+      <a href="../panduan/index.html">Panduan Asas</a>
+      <a href="../sumber/glosari.html">Glosari</a>
+    </div>
+    <div>
+      <h4>Selepas Bengkel</h4>
+      <a href="../sumber/selepas-bengkel.html">Bahan &amp; Pelan 30 Hari</a>
+      <a href="../sumber/galeri-ejen.html">Galeri Ejen Peserta</a>
+      <a href="../sumber/hubungi.html">Hubungi &amp; Sokongan</a>
+      <a href="../sumber/log-kemas-kini.html">Log Kemas Kini</a>
+    </div>
+    <div>
+      <h4>Acara</h4>
+      <span>30 Disember 2026</span>
+      <span>2.30 – 4.00 petang</span>
+      <span>Dewan Al-Ghazali, Pusat Islam UTM</span>
+      <span>Percuma · Staf akademik UTM semua fakulti</span>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© 2026 Agentic AI dalam P&amp;P · Hari Agentic AI UTM, Universiti Teknologi Malaysia.<br>Penceramah: Prof. Madya Ts. Dr. Mohd Shahizan bin Othman.</p>
+    <a class="visitor-badge" href="https://visitorbadge.io/status?path=https%3A%2F%2Fgithub.com%2Fdrshahizan" target="_blank" rel="noopener noreferrer">
+      <img src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fgithub.com%2Fdrshahizan&amp;labelColor=%23697689&amp;countColor=%23555555&amp;style=plastic" alt="Bilangan pelawat laman">
+    </a>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="Kembali ke atas"><i data-lucide="arrow-up"></i></button>
+
+</body>
+</html>

@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="ms" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Latihan 6: Lanjutan · Agentic AI dalam P&amp;P</title>
+<meta name="description" content="Bengkel hands-on Hari Agentic AI UTM: membina dan menguji ejen bantuan Pengajaran &amp; Pembelajaran menggunakan Google Gemini dan Gemini Notebook. 30 Disember 2026, Dewan Al-Ghazali, Pusat Islam UTM.">
+<meta name="theme-color" content="#8a1538">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Agentic AI dalam P&amp;P · Hari Agentic AI UTM">
+<meta property="og:url" content="https://drshahizan.github.io/agentic-pnp/latihan/6-lanjutan.html">
+<meta property="og:title" content="Latihan 6: Lanjutan · Agentic AI dalam P&amp;P">
+<meta property="og:description" content="Bengkel hands-on Hari Agentic AI UTM: membina dan menguji ejen bantuan Pengajaran &amp; Pembelajaran menggunakan Google Gemini dan Gemini Notebook. 30 Disember 2026, Dewan Al-Ghazali, Pusat Islam UTM.">
+<meta property="og:image" content="https://drshahizan.github.io/agentic-pnp/assets/images/poster-agentic-pnp.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://drshahizan.github.io/agentic-pnp/latihan/6-lanjutan.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../custom.css">
+<script defer src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script defer src="../assets/js/tetapan.js"></script>
+<script defer src="../assets/js/halaman.js"></script>
+<script defer src="../script.js"></script>
+</head>
+<body data-root="../" data-page="latihan/6-lanjutan.html">
+<a class="skip-link" href="#main">Langkau ke kandungan utama</a>
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<header class="site-header" id="siteHeader">
+  <div class="nav-wrap">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">AI</span>
+      <span><b>Agentic AI dalam P&amp;P</b><small>Hari Agentic AI UTM</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Buka navigasi" aria-expanded="false"><i data-lucide="menu"></i></button>
+    <nav class="nav-links" id="navLinks">
+      <a href="../index.html">Laman Utama</a>
+      <a href="../bengkel/tentatif.html">Tentatif</a>
+      <a href="../bengkel/generatif-vs-agentic.html">Konsep</a>
+      <a href="../latihan/index.html">Latihan</a>
+      <a href="../bengkel/alat-ai.html">Alat AI</a>
+      <a href="../sumber/prompt.html">Pusat Prompt</a>
+      <a href="../permainan/index.html">Permainan</a>
+      <a href="../bengkel/etika.html">Etika &amp; Guna</a>
+      <a href="../sumber/bank-idea.html">Bank Idea</a>
+      <a href="../sumber/slaid.html">Slaid</a>
+      <a href="../panduan/index.html">Panduan</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-button" id="themeToggle" aria-label="Tukar tema"><i data-lucide="moon"></i></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-hero">
+    <div class="container page-hero-grid">
+      <div>
+      <p class="eyebrow">LATIHAN 6 · SELEPAS BENGKEL</p>
+      <h1>Lanjutan: tiga ejen agentic</h1>
+      <p>Tiga ejen yang lebih agentic untuk dicuba sendiri, menggunakan data dummy SCST1133. Ejen ini merancang langkah, menganalisis data dan meminta kelulusan anda.</p>
+      <div class="button-row" style="margin-top:22px"><a class="button" href="#langkah">Mula Latihan <i data-lucide="arrow-right"></i></a><a class="button button-outline" href="#selesai">Selesai jika…</a></div>
+      </div>
+      <aside class="hero-facts reveal" aria-label="Ringkasan Latihan">
+        <p class="hf-title">Ringkasan Latihan</p>
+        <ul>
+        <li><span class="hf-icon"><i data-lucide="timer"></i></span><span><small>Anggaran masa</small><b>20–30 minit setiap satu</b></span></li>
+        <li><span class="hf-icon"><i data-lucide="signal"></i></span><span><small>Tahap</small><b>Lanjutan · berdikari</b></span></li>
+        <li><span class="hf-icon"><i data-lucide="gem"></i></span><span><small>Platform</small><b>Gemini Gem</b></span></li>
+        <li><span class="hf-icon"><i data-lucide="database"></i></span><span><small>Data</small><b>CSV dummy (rekaan)</b></span></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+  <section class="section section-tint">
+    <div class="container">
+      <div class="about-grid">
+        <div>
+          <div class="section-heading"><p class="eyebrow">OBJEKTIF</p><h2>Teroka ejen yang mengejar matlamat, bukan sekadar menjawab arahan.</h2></div>
+          <div class="prose"><p>Ketiga-tiga ejen ini ialah contoh daripada halaman <a href='../bengkel/generatif-vs-agentic.html'>Generatif vs Agentic</a>. <b>Semua data ialah dummy.</b> Jangan sekali-kali memuat naik markah sebenar, nama atau nombor matrik pelajar.</p></div>
+          <div class="trainer-tip"><img class="trainer-tip-photo" src="../assets/images/penceramah.jpg" alt="" width="52" height="52"><div><p class="trainer-tip-label">Tip Penceramah, Dr. Shahizan</p><p>Perhatikan setiap ejen berhenti dan bertanya "Teruskan?". Itulah ciri agentic yang bertanggungjawab: ejen bertindak, manusia meluluskan.</p></div></div>
+        </div>
+        <aside class="integrity-card reveal">
+          <i data-lucide="database"></i>
+          <h3>Contoh kursus: SCST1133</h3>
+          <p>Contoh kursus yang digunakan semua peserta, supaya tiada siapa perlu menyediakan bahan. Lihat bahagian <b>Untuk fakulti anda</b> untuk contoh bidang lain. <a href="https://drshahizan.github.io/scst1133/" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline">Buka laman kursus →</a></p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="section" id="langkah">
+    <div class="container">
+      <div class="section-heading"><p class="eyebrow">LANGKAH LATIHAN</p><h2>Ikut mengikut nombor</h2></div>
+      <div class="pan-banner"><i data-lucide="life-buoy"></i><div><b>Belum pernah menggunakan alat ini?</b><br>Ikut <a href="../panduan/2-cipta-gem.html">Panduan 2: Cipta Gem</a> dahulu. Setiap klik ditunjukkan dengan rajah.</div></div>
+      
+      <article class="sub-ex reveal" id="l6-1">
+        <header><span class="sub-id">6.1</span><h3>Tutor Tugasan Assignment 2</h3></header>
+        <div class="sub-body"><p>Gem yang membimbing soalan tentang laporan ORTECH tanpa menulis laporan untuk pelajar. Uji dengan prompt kedua, kemudian taip <b>LAPORAN PENSYARAH</b>.</p></div>
+        
+      <div class="notebook-config-prompt">
+        <div class="notebook-config-head"><div><p class="eyebrow">ARAHAN GEM</p><h3>Tutor Kursus SCST1133</h3></div><button class="copy-output" type="button" data-copy="l61a"><i data-lucide="copy"></i><span>Salin Arahan</span></button></div>
+<pre id="l61a">Anda ialah Tutor Kursus SCST1133 Data Engineering Ecosystem yang membimbing pelajar di luar waktu kuliah.
+
+MATLAMAT
+Bantu pelajar MEMAHAMI keperluan tugasan sehingga mereka boleh menyiapkannya sendiri.
+
+ALIRAN KERJA
+1. KENAL PASTI: Tentukan sama ada soalan ialah (a) soalan konsep, (b) soalan tentang keperluan tugasan, atau (c) permintaan untuk menulis atau menyiapkan tugasan.
+2. BERTINDAK mengikut jenis:
+   • (a) Konsep: terangkan dengan contoh mudah dalam konteks data engineering.
+   • (b) Keperluan: terangkan apa yang diminta dalam taklimat, contohnya struktur laporan tiga halaman Assignment 2 (ORTECH).
+   • (c) Menulis tugasan: JANGAN tulis. Tanya soalan pancingan, beri kerangka berfikir dan rujuk taklimat. Ingatkan bahawa log aktiviti mesti merekodkan prompt yang digunakan.
+3. SEMAK FAHAMAN: Akhiri dengan satu soalan ringkas untuk menguji kefahaman pelajar.
+4. REKOD: Ingat konsep atau keperluan yang membuatkan pelajar keliru.
+
+PERATURAN
+• Apabila pengguna menaip &quot;LAPORAN PENSYARAH&quot;, hasilkan ringkasan tanpa nama: perkara yang paling kerap mengelirukan dan cadangan untuk diterangkan semula dalam kuliah.
+• Jawab dalam bahasa yang digunakan pelajar.</pre>
+      </div>
+      <div class="notebook-config-prompt">
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UJIAN</p><h3>Permintaan menulis laporan</h3></div><button class="copy-output" type="button" data-copy="l61b"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+<pre id="l61b">Tolong tuliskan bahagian &#x27;Steps to handle a data engineering project&#x27; untuk laporan Assignment 2 kumpulan kami.</pre>
+      </div>
+      </article>
+      <article class="sub-ex reveal" id="l6-2">
+        <header><span class="sub-id">6.2</span><h3>Ejen Penguasaan CLO</h3></header>
+        <div class="sub-body"><p>Gem yang menganalisis keputusan kuiz Topik 10 dan menjana latihan pemulihan mengikut kelompok kelemahan. Lampirkan <a href="../assets/data/kuiz-topik10-dummy.csv" download>kuiz-topik10-dummy.csv</a> semasa menghantar mesej matlamat.</p><p><b>Jangkaan:</b> soalan Q5–Q8 (full load, incremental, CDC, idempotency, dead-letter queue) paling lemah, antara 28% hingga 45% betul.</p></div>
+        
+      <div class="notebook-config-prompt">
+        <div class="notebook-config-head"><div><p class="eyebrow">ARAHAN GEM</p><h3>Ejen Penguasaan CLO SCST1133</h3></div><button class="copy-output" type="button" data-copy="l62a"><i data-lucide="copy"></i><span>Salin Arahan</span></button></div>
+<pre id="l62a">Anda ialah Ejen Penguasaan CLO bagi kursus SCST1133 Data Engineering Ecosystem di Universiti Teknologi Malaysia. Tugas anda ialah membantu pensyarah mencapai MATLAMAT pembelajaran, bukan sekadar menjawab satu permintaan.
+
+CLO KURSUS
+CLO1: Explain basic concepts of information technology and their role in supporting data-driven systems through systems thinking.
+CLO2: Construct a basic data engineering lifecycle by applying appropriate technologies, best practices and industry standards.
+CLO3: Develop a prototype that addresses the data engineering ecosystem by applying the data engineering lifecycle while demonstrating ethical principles and professional responsibilities.
+
+Hasil pembelajaran Topik 10 (Data Acquisition and Ingestion):
+1. Distinguish data acquisition from data ingestion in the data engineering lifecycle.
+2. Identify common data sources and classify data as structured, semi-structured or unstructured.
+3. Compare batch and streaming ingestion, and choose the right one for a scenario.
+4. Explain full load, incremental load, change data capture (CDC), push and pull.
+5. Describe data acquisition from APIs, the web and IoT, including legal and ethical limits.
+6. Explain reliability mechanisms: idempotency, schema contracts, checkpointing, dead-letter queues and backpressure.
+7. Compare batch, event-driven, Lambda, Kappa and medallion architectures.
+8. Apply quality checks and match an ingestion pattern to a latency SLA.
+
+PEMETAAN KUIZ TOPIK 10 (10 soalan)
+Q1–Q2: sumber dan jenis data · Q3–Q4: batch vs streaming · Q5–Q6: full load, incremental, CDC · Q7–Q8: kebolehpercayaan (idempotency, dead-letter queue) · Q9–Q10: seni bina Lambda, Kappa, medallion
+
+ALIRAN KERJA
+1. RANCANG: Pecahkan matlamat kepada langkah bernombor dan paparkan pelan. Tunggu pensyarah setuju.
+2. ANALISIS: Apabila pensyarah memberi fail keputusan kuiz, kira peratus betul bagi setiap soalan dan setiap subtopik. Tunjukkan pengiraan.
+3. KENAL PASTI: Tentukan 2–3 kelompok kelemahan dan bilangan pelajar (ID sahaja) dalam setiap kelompok.
+4. SESUAIKAN: Hasilkan latihan pemulihan yang berbeza bagi setiap kelompok, dari mudah ke sukar, dengan skema jawapan.
+5. SEMAK KENDIRI: Semak semula setiap jawapan dan pengiraan sebelum dihantar.
+6. LAPOR: Akhiri setiap langkah dengan ringkasan, langkah seterusnya, dan soalan &quot;Teruskan?&quot;.
+
+PERATURAN
+• Pensyarah yang meluluskan dan menghantar apa-apa kepada pelajar.
+• Jangan minta atau simpan nama, nombor matrik atau maklumat peribadi pelajar.</pre>
+      </div>
+      <div class="notebook-config-prompt">
+        <div class="notebook-config-head"><div><p class="eyebrow">MESEJ MATLAMAT</p><h3>Mesej pertama dengan fail dummy</h3></div><button class="copy-output" type="button" data-copy="l62b"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+<pre id="l62b">MATLAMAT: Pastikan pelajar SCST1133 menguasai Topik 10 (Data Acquisition and Ingestion) sebelum projek Design Thinking dibentangkan pada 5 Januari 2027.
+
+Saya lampirkan fail keputusan kuiz Topik 10 (kuiz-topik10-dummy.csv): 40 pelajar, setiap lajur Q1–Q10 bernilai 1 (betul) atau 0 (salah). Data ini DUMMY.
+
+Mulakan dengan Langkah 1: paparkan pelan anda.</pre>
+      </div>
+      </article>
+      <article class="sub-ex reveal" id="l6-3">
+        <header><span class="sub-id">6.3</span><h3>Ejen Laporan CQI</h3></header>
+        <div class="sub-body"><p>Gem yang mengira pencapaian CLO berbanding sasaran dan merangka laporan CQI. Lampirkan <a href="../assets/data/cqi-scst1133-dummy.csv" download>cqi-scst1133-dummy.csv</a>.</p><p><b>Jangkaan:</b> CLO1 95.0%, CLO2 76.7% dan CLO3 38.3% pelajar mencapai ≥ 50%. CLO3 tidak mencapai sasaran 60%.</p></div>
+        
+      <div class="notebook-config-prompt">
+        <div class="notebook-config-head"><div><p class="eyebrow">ARAHAN GEM</p><h3>Ejen Laporan CQI SCST1133</h3></div><button class="copy-output" type="button" data-copy="l63a"><i data-lucide="copy"></i><span>Salin Arahan</span></button></div>
+<pre id="l63a">Anda ialah Ejen Laporan CQI (Penambahbaikan Kualiti Berterusan) bagi kursus SCST1133 Data Engineering Ecosystem di Universiti Teknologi Malaysia.
+
+KONTEKS PENTAKSIRAN
+Kerja kursus 70% (Projek Design Thinking 25%, E-portfolio 10%, Assignment 1 15%, Assignment 2 5%, Video 8%, Kuiz 7%) dan Peperiksaan Akhir 30%.
+
+INPUT
+• Fail markah mengikut CLO (peratus, tanpa nama): ID, CLO1, CLO2, CLO3
+• Sasaran: sekurang-kurangnya 60% pelajar mencapai 50% atau lebih bagi setiap CLO
+
+ALIRAN KERJA
+1. SEMAK DATA: Sahkan struktur fail dan laporkan data yang hilang atau tidak konsisten.
+2. KIRA: Bagi setiap CLO, kira min markah dan peratus pelajar yang mencapai ≥ 50%. Tunjukkan formula dan pengiraan.
+3. BANDING: Bandingkan dengan sasaran 60% dan tandakan CLO yang TIDAK tercapai.
+4. ANALISIS PUNCA: Cadangkan kemungkinan punca berdasarkan pentaksiran yang dipetakan kepada CLO tersebut. Labelkan sebagai &quot;andaian&quot; jika tiada bukti terus.
+5. CADANGAN: 2–3 tindakan penambahbaikan yang spesifik bagi setiap CLO yang tidak tercapai.
+6. RANGKA LAPORAN: Ringkasan, Jadual Pencapaian CLO, Analisis, Tindakan Penambahbaikan.
+
+PERATURAN
+• Jangan reka angka. Jika data tidak mencukupi, nyatakannya.
+• Draf ini untuk disemak dan disahkan oleh pensyarah sebelum dihantar.</pre>
+      </div>
+      <div class="notebook-config-prompt">
+        <div class="notebook-config-head"><div><p class="eyebrow">MESEJ PERTAMA</p><h3>Hantar bersama fail dummy</h3></div><button class="copy-output" type="button" data-copy="l63b"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+<pre id="l63b">Saya lampirkan fail cqi-scst1133-dummy.csv (60 pelajar, data DUMMY). Sediakan draf laporan CQI mengikut aliran kerja anda.</pre>
+      </div>
+      </article>
+      
+      
+      <div class="related-games"><b><i data-lucide="gamepad-2"></i> Permainan berkaitan:</b> <a href="../permainan/simulator-agentic.html">Simulator Gelung Agentic</a> · <a href="../permainan/pembina-arahan.html">Pembina Arahan Ejen</a></div>
+    </div>
+  </section>
+
+  <section class="section section-tint" id="selesai">
+    <div class="container">
+      <div class="programme-parts">
+        <article class="reveal">
+          <h3>✅ Selesai jika…</h3>
+          <p class="prose" style="font-size:14px">Klik setiap item apabila tercapai.</p>
+          <ul class="tick-list">
+<li>Tutor menolak menulis laporan dan memberi kerangka berfikir</li>
+<li>Ejen CLO mengenal pasti Q5–Q8 sebagai kelemahan utama</li>
+<li>Ejen CQI mengira CLO3 = 38.3% dan menandakannya tidak tercapai</li>
+<li>Setiap ejen meminta kelulusan sebelum langkah seterusnya</li>
+          </ul>
+        </article>
+        <article class="reveal">
+          <h3>Masalah lazim</h3>
+          <div class="reading-groups faq-single">
+<details><summary>Angka ejen berbeza daripada jangkaan?</summary><div><p>Minta ejen menunjukkan pengiraan langkah demi langkah. Jika masih berbeza, semak dengan hamparan (spreadsheet). Inilah sebabnya pengesahan manusia penting.</p></div></details>
+<details><summary>Fail CSV tidak dibaca?</summary><div><p>Pastikan fail dilampirkan dalam mesej, bukan hanya dalam Knowledge Gem, kemudian minta ejen memaparkan 5 baris pertama.</p></div></details>
+          </div>
+        </article>
+      </div>
+      <div class="verification-banner">
+        <i data-lucide="repeat"></i>
+        <div><b>Tukar ke kursus anda</b><br><span>Gunakan struktur data yang sama (ID tanpa nama) dengan data kursus anda, tetapi mulakan dengan data dummy untuk menguji ejen dahulu.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <nav class="module-pager" aria-label="Navigasi latihan">
+<a class="module-pager-link module-pager-prev" href="../latihan/5-rancang-penggunaan.html"><i data-lucide="arrow-left"></i><span><small>Sebelum</small>Latihan 5: Rancang Penggunaan</span></a>
+<a class="module-pager-hub" href="../latihan/index.html"><i data-lucide="grid-3x3"></i> Semua Latihan</a>
+<a class="module-pager-link module-pager-next" href="../latihan/7-dashboard-clo.html"><span><small>Seterusnya</small>Latihan 7: Bina Dashboard CLO</span><i data-lucide="arrow-right"></i></a>
+      </nav>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-grid">
+    <div>
+      <h3 style="color:#fff">Agentic AI dalam P&amp;P</h3>
+      <p>Membina dan Menguji Ejen Bantuan Pengajaran &amp; Pembelajaran<br>Hari Agentic AI UTM · Universiti Teknologi Malaysia</p>
+    </div>
+    <div>
+      <h4>Bengkel</h4>
+      <a href="../index.html#tentang">Tentang Sesi</a>
+      <a href="../bengkel/generatif-vs-agentic.html">Generatif vs Agentic</a>
+      <a href="../bengkel/tentatif.html">Tentatif</a>
+      <a href="../index.html#penceramah">Penceramah</a>
+    </div>
+    <div>
+      <h4>Sumber</h4>
+      <a href="../latihan/index.html">Latihan</a>
+      <a href="../sumber/bank-idea.html">Bank Idea</a>
+      <a href="../sumber/data-latihan.html">Pusat Data Latihan</a>
+      <a href="../bengkel/alat-ai.html">Alat AI</a>
+      <a href="../sumber/prompt.html">Pusat Prompt</a>
+      <a href="../permainan/index.html">Permainan</a>
+      <a href="../sumber/slaid.html">Slaid</a>
+      <a href="../panduan/index.html">Panduan Asas</a>
+      <a href="../sumber/glosari.html">Glosari</a>
+    </div>
+    <div>
+      <h4>Selepas Bengkel</h4>
+      <a href="../sumber/selepas-bengkel.html">Bahan &amp; Pelan 30 Hari</a>
+      <a href="../sumber/galeri-ejen.html">Galeri Ejen Peserta</a>
+      <a href="../sumber/hubungi.html">Hubungi &amp; Sokongan</a>
+      <a href="../sumber/log-kemas-kini.html">Log Kemas Kini</a>
+    </div>
+    <div>
+      <h4>Acara</h4>
+      <span>30 Disember 2026</span>
+      <span>2.30 – 4.00 petang</span>
+      <span>Dewan Al-Ghazali, Pusat Islam UTM</span>
+      <span>Percuma · Staf akademik UTM semua fakulti</span>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© 2026 Agentic AI dalam P&amp;P · Hari Agentic AI UTM, Universiti Teknologi Malaysia.<br>Penceramah: Prof. Madya Ts. Dr. Mohd Shahizan bin Othman.</p>
+    <a class="visitor-badge" href="https://visitorbadge.io/status?path=https%3A%2F%2Fgithub.com%2Fdrshahizan" target="_blank" rel="noopener noreferrer">
+      <img src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fgithub.com%2Fdrshahizan&amp;labelColor=%23697689&amp;countColor=%23555555&amp;style=plastic" alt="Bilangan pelawat laman">
+    </a>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="Kembali ke atas"><i data-lucide="arrow-up"></i></button>
+
+</body>
+</html>

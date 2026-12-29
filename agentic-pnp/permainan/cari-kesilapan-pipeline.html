@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ms" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cari Kesilapan Pelbagai Bidang · Agentic AI dalam P&amp;P</title>
+<meta name="description" content="Bengkel hands-on Hari Agentic AI UTM: membina dan menguji ejen bantuan Pengajaran &amp; Pembelajaran menggunakan Google Gemini dan Gemini Notebook. 30 Disember 2026, Dewan Al-Ghazali, Pusat Islam UTM.">
+<meta name="theme-color" content="#8a1538">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Agentic AI dalam P&amp;P · Hari Agentic AI UTM">
+<meta property="og:url" content="https://drshahizan.github.io/agentic-pnp/permainan/cari-kesilapan-pipeline.html">
+<meta property="og:title" content="Cari Kesilapan Pelbagai Bidang · Agentic AI dalam P&amp;P">
+<meta property="og:description" content="Bengkel hands-on Hari Agentic AI UTM: membina dan menguji ejen bantuan Pengajaran &amp; Pembelajaran menggunakan Google Gemini dan Gemini Notebook. 30 Disember 2026, Dewan Al-Ghazali, Pusat Islam UTM.">
+<meta property="og:image" content="https://drshahizan.github.io/agentic-pnp/assets/images/poster-agentic-pnp.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://drshahizan.github.io/agentic-pnp/permainan/cari-kesilapan-pipeline.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../custom.css">
+<script defer src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script defer src="../assets/js/tetapan.js"></script>
+<script defer src="../assets/js/halaman.js"></script>
+<script defer src="../script.js"></script>
+</head>
+<body data-root="../" data-page="permainan/cari-kesilapan-pipeline.html">
+<a class="skip-link" href="#main">Langkau ke kandungan utama</a>
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<header class="site-header" id="siteHeader">
+  <div class="nav-wrap">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">AI</span>
+      <span><b>Agentic AI dalam P&amp;P</b><small>Hari Agentic AI UTM</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Buka navigasi" aria-expanded="false"><i data-lucide="menu"></i></button>
+    <nav class="nav-links" id="navLinks">
+      <a href="../index.html">Laman Utama</a>
+      <a href="../bengkel/tentatif.html">Tentatif</a>
+      <a href="../bengkel/generatif-vs-agentic.html">Konsep</a>
+      <a href="../latihan/index.html">Latihan</a>
+      <a href="../bengkel/alat-ai.html">Alat AI</a>
+      <a href="../sumber/prompt.html">Pusat Prompt</a>
+      <a href="../permainan/index.html">Permainan</a>
+      <a href="../bengkel/etika.html">Etika &amp; Guna</a>
+      <a href="../sumber/bank-idea.html">Bank Idea</a>
+      <a href="../sumber/slaid.html">Slaid</a>
+      <a href="../panduan/index.html">Panduan</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-button" id="themeToggle" aria-label="Tukar tema"><i data-lucide="moon"></i></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-hero">
+    <div class="container page-hero-grid">
+      <div>
+      <p class="eyebrow">PERMAINAN 5 · CONTOH ALAT · SEMUA FAKULTI</p>
+      <h1>Cari Kesilapan Pelbagai Bidang</h1>
+      <p>Dua belas prosedur daripada enam bidang. Cari satu langkah yang salah dalam setiap prosedur, kemudian selesaikan satu pengiraan. Pilih bidang anda atau main secara campuran.</p>
+      
+      </div>
+      <aside class="hero-facts reveal" aria-label="Tentang Permainan">
+        <p class="hf-title">Tentang Permainan</p>
+        <ul>
+        <li><span class="hf-icon"><i data-lucide="timer"></i></span><span><small>Masa</small><b>10–15 minit</b></span></li>
+        <li><span class="hf-icon"><i data-lucide="layers"></i></span><span><small>Bidang</small><b>Kejuruteraan, Sains, Komputeran, Alam Bina, Pengurusan, Sains Sosial & Pendidikan</b></span></li>
+        <li><span class="hf-icon"><i data-lucide="sigma"></i></span><span><small>Format</small><b>Prosedur + kesilapan + pengiraan</b></span></li>
+        <li><span class="hf-icon"><i data-lucide="trophy"></i></span><span><small>Markah</small><b>4 setiap senario + lencana</b></span></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container narrow">
+      <div class="game-panel" id="gamePipe">
+        <div class="preset-row bidang-row"></div>
+        <div class="game-hud"><span>Senario <b class="pipe-count">1</b>/<b class="pipe-total">6</b></span><span>⏱ <b class="pipe-time">0:00</b></span><span>Markah: <b class="pipe-score">0</b></span></div><div class="progress"><span class="progress-fill"></span></div>
+        <div class="pipe-box"></div>
+        <div class="pipe-fb feedback" aria-live="polite"></div>
+        <div class="pipe-calc" hidden>
+          <p class="pipe-cq"></p>
+          <div class="answer-row"><input class="pipe-in" inputmode="decimal" placeholder="Jawapan anda" aria-label="Jawapan pengiraan"><button class="button pipe-check" type="button">Semak</button></div>
+          <div class="pipe-cfb feedback" aria-live="polite"></div>
+        </div>
+        <button class="button pipe-next" type="button" hidden>Senario seterusnya →</button>
+        <button class="button button-outline pipe-again" type="button" hidden>Main semula</button>
+      </div>
+      <p class="prose game-foot">Ini contoh siap bagi <a href="../latihan/3a-cari-kesilapan-pipeline.html">Latihan 3A</a>. Pensyarah boleh membina permainan yang sama untuk kursus sendiri dengan satu prompt Gemini Canvas.</p>
+    </div>
+  </section>
+  <section class="section final-cta">
+    <div class="container">
+      <p class="eyebrow">PERMAINAN SETERUSNYA</p>
+      <h2>Kira pencapaian CLO secara langsung.</h2>
+      <p>Semua permainan menggunakan contoh pelbagai bidang dan data dummy.</p>
+      <a class="button" href="../permainan/kalkulator-kualiti-data.html">Main Kalkulator Pencapaian CLO</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-grid">
+    <div>
+      <h3 style="color:#fff">Agentic AI dalam P&amp;P</h3>
+      <p>Membina dan Menguji Ejen Bantuan Pengajaran &amp; Pembelajaran<br>Hari Agentic AI UTM · Universiti Teknologi Malaysia</p>
+    </div>
+    <div>
+      <h4>Bengkel</h4>
+      <a href="../index.html#tentang">Tentang Sesi</a>
+      <a href="../bengkel/generatif-vs-agentic.html">Generatif vs Agentic</a>
+      <a href="../bengkel/tentatif.html">Tentatif</a>
+      <a href="../index.html#penceramah">Penceramah</a>
+    </div>
+    <div>
+      <h4>Sumber</h4>
+      <a href="../latihan/index.html">Latihan</a>
+      <a href="../sumber/bank-idea.html">Bank Idea</a>
+      <a href="../sumber/data-latihan.html">Pusat Data Latihan</a>
+      <a href="../bengkel/alat-ai.html">Alat AI</a>
+      <a href="../sumber/prompt.html">Pusat Prompt</a>
+      <a href="../permainan/index.html">Permainan</a>
+      <a href="../sumber/slaid.html">Slaid</a>
+      <a href="../panduan/index.html">Panduan Asas</a>
+      <a href="../sumber/glosari.html">Glosari</a>
+    </div>
+    <div>
+      <h4>Selepas Bengkel</h4>
+      <a href="../sumber/selepas-bengkel.html">Bahan &amp; Pelan 30 Hari</a>
+      <a href="../sumber/galeri-ejen.html">Galeri Ejen Peserta</a>
+      <a href="../sumber/hubungi.html">Hubungi &amp; Sokongan</a>
+      <a href="../sumber/log-kemas-kini.html">Log Kemas Kini</a>
+    </div>
+    <div>
+      <h4>Acara</h4>
+      <span>30 Disember 2026</span>
+      <span>2.30 – 4.00 petang</span>
+      <span>Dewan Al-Ghazali, Pusat Islam UTM</span>
+      <span>Percuma · Staf akademik UTM semua fakulti</span>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© 2026 Agentic AI dalam P&amp;P · Hari Agentic AI UTM, Universiti Teknologi Malaysia.<br>Penceramah: Prof. Madya Ts. Dr. Mohd Shahizan bin Othman.</p>
+    <a class="visitor-badge" href="https://visitorbadge.io/status?path=https%3A%2F%2Fgithub.com%2Fdrshahizan" target="_blank" rel="noopener noreferrer">
+      <img src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fgithub.com%2Fdrshahizan&amp;labelColor=%23697689&amp;countColor=%23555555&amp;style=plastic" alt="Bilangan pelawat laman">
+    </a>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="Kembali ke atas"><i data-lucide="arrow-up"></i></button>
+
+<script defer src="../assets/js/permainan.js"></script>
+</body>
+</html>
