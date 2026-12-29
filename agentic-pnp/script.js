@@ -113,6 +113,8 @@ document.addEventListener("DOMContentLoaded",()=>{
     if(k==="button"){a.className="button";a.innerHTML='<i data-lucide="send"></i> '+lbl}
     el.replaceWith(a);
   });
+  const KA=T.alat_kes||{};
+  document.querySelectorAll("[data-kes-alat]").forEach(el=>{const v=(KA[el.dataset.kesAlat]||"").trim();if(v){el.textContent=v;el.classList.add("on")}});
   if(T.ga_id&&/^G-[A-Z0-9]+$/.test(T.ga_id)){
     const g=document.createElement("script");g.async=true;g.src="https://www.googletagmanager.com/gtag/js?id="+T.ga_id;document.head.append(g);
     window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config",T.ga_id,{anonymize_ip:true});

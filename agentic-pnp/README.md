@@ -21,11 +21,12 @@ agentic-pnp/
 ├── permainan/            7 permainan interaktif (index.html = hab)
 ├── panduan/              Panduan 1–6 klik demi klik + kad-rujukan.html (index.html = hab)
 ├── sumber/
-│   ├── bank-idea.html    Bank Idea Agentic P&P (73 aktiviti, 10 fasa)
+│   ├── bank-idea.html    Bank Idea Agentic P&P (78 aktiviti, 10 fasa)
 │   ├── prompt.html       Pusat Prompt
-│   ├── slaid.html        Paparan slaid (41)
+│   ├── slaid.html        Paparan slaid (42)
 │   ├── glosari.html
 │   ├── selepas-bengkel.html  Bahan sesi + Pelan 30 Hari
+│   ├── kajian-kes.html   Kajian Kes: 11 laman sebenar
 │   ├── data-latihan.html Pusat Data Latihan (dataset rekaan + kunci jawapan)
 │   ├── galeri-ejen.html  Galeri Ejen Peserta
 │   ├── hubungi.html      Hubungi & Sokongan

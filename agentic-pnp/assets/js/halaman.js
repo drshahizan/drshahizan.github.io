@@ -8,6 +8,7 @@ window.PAGES={
 "sumber/glosari.html": "Glosari",
 "sumber/hubungi.html": "Hubungi & Sokongan",
 "index.html": "Membina dan Menguji Ejen Bantuan Pengajaran & Pembelajaran",
+"sumber/kajian-kes.html": "Kajian Kes: Hasil Sebenar",
 "latihan/0-persediaan.html": "Latihan 0: Persediaan",
 "latihan/1-kenali-agentic.html": "Latihan 1: Kenali Agentic AI",
 "latihan/2-pembantu-kursus.html": "Latihan 2: Pembantu Kursus",
