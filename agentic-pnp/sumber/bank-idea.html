@@ -22,6 +22,7 @@
 <script defer src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
 <script defer src="../assets/js/tetapan.js"></script>
 <script defer src="../assets/js/halaman.js"></script>
+<script defer src="../assets/js/jadual.js"></script>
 <script defer src="../script.js"></script>
 </head>
 <body data-root="../" data-page="sumber/bank-idea.html">
@@ -37,16 +38,11 @@
     <button class="menu-toggle" id="menuToggle" aria-label="Buka navigasi" aria-expanded="false"><i data-lucide="menu"></i></button>
     <nav class="nav-links" id="navLinks">
       <a href="../index.html">Laman Utama</a>
-      <a href="../bengkel/tentatif.html">Tentatif</a>
-      <a href="../bengkel/generatif-vs-agentic.html">Konsep</a>
+      <a href="../mula/index.html">Mula Di Sini</a>
       <a href="../latihan/index.html">Latihan</a>
-      <a href="../bengkel/alat-ai.html">Alat AI</a>
-      <a href="../sumber/prompt.html">Pusat Prompt</a>
-      <a href="../permainan/index.html">Permainan</a>
-      <a href="../bengkel/etika.html">Etika &amp; Guna</a>
-      <a href="../sumber/bank-idea.html">Bank Idea</a>
-      <a href="../sumber/slaid.html">Slaid</a>
       <a href="../panduan/index.html">Panduan</a>
+      <a href="../sumber/index.html">Sumber</a>
+      <a href="../bengkel/tentatif.html">Tentatif</a>
     </nav>
     <div class="nav-actions">
       <button class="icon-button" id="themeToggle" aria-label="Tukar tema"><i data-lucide="moon"></i></button>
@@ -60,17 +56,17 @@
     <div class="container page-hero-grid">
       <div>
       <p class="eyebrow">BANK IDEA AGENTIC P&P</p>
-      <h1>78 aktiviti untuk pensyarah UTM.</h1>
+      <h1>88 aktiviti untuk pensyarah UTM.</h1>
       <p>Idea aktiviti Agentic AI mengikut kitaran pengajaran: dari merancang kursus hingga laporan CQI, termasuk membina laman web, dashboard dan automasi. Setiap aktiviti ada langkah demi langkah dan prompt sedia salin, disesuaikan dengan OBE, UTM e-Learning dan amalan Universiti Teknologi Malaysia.</p>
       <div class="button-row" style="margin-top:22px"><a class="button" href="#bank">Terokai Bank Idea <i data-lucide="arrow-down"></i></a><a class="button button-outline" href="#cara">Cara guna</a><a class="button button-outline" href="../sumber/data-latihan.html">Pusat Data Latihan</a></div>
       </div>
       <aside class="hero-facts reveal" aria-label="Ringkasan">
         <p class="hf-title">Ringkasan</p>
         <ul>
-        <li><span class="hf-icon"><i data-lucide="lightbulb"></i></span><span><small>Aktiviti</small><b>78 aktiviti, 10 fasa</b></span></li>
-        <li><span class="hf-icon"><i data-lucide="gauge"></i></span><span><small>Tahap</small><b>44 separa agentic · 34 agentic</b></span></li>
+        <li><span class="hf-icon"><i data-lucide="lightbulb"></i></span><span><small>Aktiviti</small><b>88 aktiviti, 11 fasa</b></span></li>
+        <li><span class="hf-icon"><i data-lucide="gauge"></i></span><span><small>Tahap</small><b>50 separa agentic · 38 agentic</b></span></li>
         <li><span class="hf-icon"><i data-lucide="layers"></i></span><span><small>Alat</small><b>Gem, Gemini Notebook, Canvas, Workspace</b></span></li>
-        <li><span class="hf-icon"><i data-lucide="copy"></i></span><span><small>Prompt</small><b>78 prompt sedia salin</b></span></li>
+        <li><span class="hf-icon"><i data-lucide="copy"></i></span><span><small>Prompt</small><b>88 prompt sedia salin</b></span></li>
         </ul>
       </aside>
     </div>
@@ -92,8 +88,8 @@
     <div class="container">
       <div class="bk-filter">
         <div class="bk-search"><i data-lucide="search"></i><input id="bkQ" type="search" placeholder="Cari aktiviti, contohnya rubrik, CQI, emel, makmal…" aria-label="Cari aktiviti"></div>
-        <div class="preset-row bk-row"><button type="button" class="chip on" data-f="fasa" data-v="*">Semua</button><button type="button" class="chip" data-f="fasa" data-v="rancang">Perancangan kursus</button><button type="button" class="chip" data-f="fasa" data-v="bahan">Penyediaan bahan</button><button type="button" class="chip" data-f="fasa" data-v="kelas">Penyampaian dan aktiviti kelas</button><button type="button" class="chip" data-f="fasa" data-v="taksir">Pentaksiran</button><button type="button" class="chip" data-f="fasa" data-v="sokong">Sokongan pelajar</button><button type="button" class="chip" data-f="fasa" data-v="kualiti">Pentadbiran dan kualiti</button><button type="button" class="chip" data-f="fasa" data-v="pro">Pembangunan profesional</button><button type="button" class="chip" data-f="fasa" data-v="web">Laman web dan aplikasi kecil</button><button type="button" class="chip" data-f="fasa" data-v="dash">Dashboard</button><button type="button" class="chip" data-f="fasa" data-v="auto">Automasi Google Workspace</button></div>
-        <div class="preset-row bk-row"><button type="button" class="chip on" data-f="alat" data-v="*">Semua alat</button><button type="button" class="chip" data-f="alat" data-v="gem">Gem</button><button type="button" class="chip" data-f="alat" data-v="notebook">Gemini Notebook</button><button type="button" class="chip" data-f="alat" data-v="canvas">Canvas</button><button type="button" class="chip" data-f="alat" data-v="workspace">Gmail / Drive / Sheets / Calendar</button><button type="button" class="chip" data-f="alat" data-v="script">Apps Script</button></div>
+        <div class="preset-row bk-row"><button type="button" class="chip on" data-f="fasa" data-v="*">Semua</button><button type="button" class="chip" data-f="fasa" data-v="rancang">Perancangan kursus</button><button type="button" class="chip" data-f="fasa" data-v="bahan">Penyediaan bahan</button><button type="button" class="chip" data-f="fasa" data-v="kelas">Penyampaian dan aktiviti kelas</button><button type="button" class="chip" data-f="fasa" data-v="taksir">Pentaksiran</button><button type="button" class="chip" data-f="fasa" data-v="sokong">Sokongan pelajar</button><button type="button" class="chip" data-f="fasa" data-v="kualiti">Pentadbiran dan kualiti</button><button type="button" class="chip" data-f="fasa" data-v="pro">Pembangunan profesional</button><button type="button" class="chip" data-f="fasa" data-v="web">Laman web dan aplikasi kecil</button><button type="button" class="chip" data-f="fasa" data-v="dash">Dashboard</button><button type="button" class="chip" data-f="fasa" data-v="auto">Automasi Google Workspace</button><button type="button" class="chip" data-f="fasa" data-v="elearn">UTM e-Learning (Moodle)</button></div>
+        <div class="preset-row bk-row"><button type="button" class="chip on" data-f="alat" data-v="*">Semua alat</button><button type="button" class="chip" data-f="alat" data-v="gem">Gem</button><button type="button" class="chip" data-f="alat" data-v="notebook">Gemini Notebook</button><button type="button" class="chip" data-f="alat" data-v="canvas">Canvas</button><button type="button" class="chip" data-f="alat" data-v="workspace">Gmail / Drive / Sheets / Calendar</button><button type="button" class="chip" data-f="alat" data-v="script">Apps Script</button><button type="button" class="chip" data-f="alat" data-v="moodle">UTM e-Learning</button></div>
         <div class="preset-row bk-row"><button type="button" class="chip on" data-f="tahap" data-v="*">Semua tahap</button><button type="button" class="chip" data-f="tahap" data-v="separa">🟢 Separa agentic</button><button type="button" class="chip" data-f="tahap" data-v="agentic">🟠 Agentic</button><span class="bk-count" id="bkCount"></span><button type="button" class="chip" id="bkOpen">Buka semua</button></div>
       </div>
       
@@ -108,7 +104,7 @@
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Pastikan Gemini disambungkan kepada Google Workspace: <b>Settings → Apps → Google Workspace</b> (lihat <a href='../panduan/5-workspace.html'>Panduan 5</a>).</li><li>Pastikan Rancangan Kursus dan kalendar akademik UTM semester semasa ada dalam Drive anda.</li><li>Tampal prompt di bawah dalam sembang baharu.</li><li>Semak cadangan jadual, minta pembetulan, kemudian luluskan sebelum ejen mencipta acara Calendar.</li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Perancang Semester</h3></div><button class="copy-output" type="button" data-copy="bk-perancang-semester"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Perancang Semester</h3></div><button class="copy-output" type="button" data-copy="bk-perancang-semester"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-perancang-semester">MATLAMAT: Rancang jadual pengajaran 14 minggu untuk kursus [KOD – NAMA KURSUS], Semester [1/2] Sesi [2026/2027].
 
 Gunakan:
@@ -135,7 +131,7 @@ LANGKAH
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Buka <b>gemini.google.com</b> → <b>Explore Gems</b> → <b>New Gem</b> (lihat <a href='../panduan/2-cipta-gem.html'>Panduan 2</a>).</li><li>Beri nama Gem dan tampal arahan di bawah ke dalam <b>Instructions</b>. Gantikan semua [kurungan].</li><li>Lampirkan Rancangan Kursus (termasuk jadual pemetaan CLO–PLO dan pentaksiran) di bahagian <b>Knowledge</b>.</li><li>Uji dengan: <i>Semak penjajaran kursus ini dan beri laporan.</i></li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Penyemak Penjajaran OBE</h3></div><button class="copy-output" type="button" data-copy="bk-penjajaran-obe"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Penyemak Penjajaran OBE</h3></div><button class="copy-output" type="button" data-copy="bk-penjajaran-obe"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-penjajaran-obe">Anda ialah Penyemak Penjajaran OBE bagi program di Universiti Teknologi Malaysia.
 
 SUMBER: Rancangan Kursus [KOD] dalam Knowledge.
@@ -165,7 +161,7 @@ PERATURAN
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Buka <b>gemini.google.com</b> → <b>Explore Gems</b> → <b>New Gem</b> (lihat <a href='../panduan/2-cipta-gem.html'>Panduan 2</a>).</li><li>Beri nama Gem dan tampal arahan di bawah ke dalam <b>Instructions</b>. Gantikan semua [kurungan].</li><li>Lampirkan Rancangan Kursus di Knowledge.</li><li>Minta satu minggu pada satu masa: <i>Sediakan rancangan Minggu 3.</i></li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Pembina Rancangan Pengajaran Mingguan</h3></div><button class="copy-output" type="button" data-copy="bk-rancangan-mingguan"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Pembina Rancangan Pengajaran Mingguan</h3></div><button class="copy-output" type="button" data-copy="bk-rancangan-mingguan"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-rancangan-mingguan">Anda ialah pembantu reka bentuk pengajaran bagi kursus [KOD – NAMA KURSUS] di Universiti Teknologi Malaysia.
 
 Apabila saya menyebut nombor minggu:
@@ -188,7 +184,7 @@ Gunakan Bahasa Melayu dan konteks Malaysia.</pre>
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Buka Gemini Notebook dan klik <b>Create new</b> (lihat <a href='../panduan/4-notebooklm.html'>Panduan 4</a>).</li><li>Tambah bahan daripada setiap pensyarah seksyen sebagai sumber, contohnya Rancangan Kursus, taklimat tugasan dan slaid.</li><li>Buka Configure chat → Custom dan tampal arahan di bawah.</li><li>Tanya: <i>Bandingkan semua seksyen dan senaraikan percanggahan.</i></li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Penyelaras Kursus Berbilang Seksyen</h3></div><button class="copy-output" type="button" data-copy="bk-berbilang-seksyen"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Penyelaras Kursus Berbilang Seksyen</h3></div><button class="copy-output" type="button" data-copy="bk-berbilang-seksyen"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-berbilang-seksyen">Anda ialah pembantu penyelaras kursus [KOD – NAMA KURSUS] yang diajar oleh beberapa pensyarah dalam seksyen berbeza.
 
 Apabila diminta membandingkan:
@@ -212,7 +208,7 @@ Rujuk sumber bagi setiap dapatan.</pre>
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Buka Gemini Notebook dan klik <b>Create new</b> (lihat <a href='../panduan/4-notebooklm.html'>Panduan 4</a>).</li><li>Muat naik nota kuliah atau slaid satu topik sebagai sumber.</li><li>Di panel <b>Studio</b>, pilih Audio Overview, Mind Map, Flashcards atau Quiz.</li><li>Untuk ringkasan bertulis, tampal prompt di bawah dalam panel Chat. Semak setiap output sebelum dikongsi.</li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Penukar Nota kepada Pelbagai Format</h3></div><button class="copy-output" type="button" data-copy="bk-pelbagai-format"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Penukar Nota kepada Pelbagai Format</h3></div><button class="copy-output" type="button" data-copy="bk-pelbagai-format"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-pelbagai-format">Berdasarkan sumber nota Topik [X] sahaja, hasilkan:
 1. Ringkasan satu halaman dengan 5 konsep utama.
 2. Glosari 10 istilah penting (Bahasa Melayu dan Bahasa Inggeris).
@@ -233,7 +229,7 @@ Sertakan rujukan sumber bagi setiap bahagian.</pre>
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Buka <b>gemini.google.com</b> → <b>New chat</b> → klik <b>+</b> → <b>Canvas</b> (lihat <a href='../panduan/3-canvas.html'>Panduan 3</a>).</li><li>Tampal prompt di bawah dan tukar formula kepada formula kursus anda.</li><li>Uji semua nilai ekstrem, contohnya sifar atau nilai negatif.</li><li>Klik <b>Share</b> dan letakkan pautan di UTM e-Learning.</li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Pembina Simulasi Formula</h3></div><button class="copy-output" type="button" data-copy="bk-simulasi-formula"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Pembina Simulasi Formula</h3></div><button class="copy-output" type="button" data-copy="bk-simulasi-formula"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-simulasi-formula">Bina simulasi interaktif dalam Bahasa Melayu untuk pelajar [TAHUN / PROGRAM] kursus [KOD – NAMA KURSUS] tentang formula [FORMULA, contohnya σ = F ÷ A].
 
 1. Gelangsar untuk setiap pemboleh ubah input, dengan unit dan julat yang realistik.
@@ -255,7 +251,7 @@ Sertakan rujukan sumber bagi setiap bahagian.</pre>
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Buka <b>gemini.google.com</b> → <b>New chat</b> → klik <b>+</b> → <b>Canvas</b> (lihat <a href='../panduan/3-canvas.html'>Panduan 3</a>).</li><li>Tampal prompt di bawah dengan prosedur makmal anda (tanpa maklumat sulit).</li><li>Semak setiap langkah keselamatan dengan manual makmal dan pegawai makmal.</li><li>Kongsi sebagai tugasan pra-makmal di UTM e-Learning.</li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Pembina Makmal Maya</h3></div><button class="copy-output" type="button" data-copy="bk-makmal-maya"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Pembina Makmal Maya</h3></div><button class="copy-output" type="button" data-copy="bk-makmal-maya"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-makmal-maya">Bina makmal maya interaktif dalam Bahasa Melayu untuk eksperimen [NAMA EKSPERIMEN] kursus [KOD].
 
 PROSEDUR SEBENAR
@@ -281,7 +277,7 @@ KEPERLUAN
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Pastikan Gemini disambungkan kepada Google Workspace: <b>Settings → Apps → Google Workspace</b> (lihat <a href='../panduan/5-workspace.html'>Panduan 5</a>).</li><li>Pilih Deep Research jika tersedia dalam akaun anda.</li><li>Tampal prompt di bawah dengan nama fail nota anda.</li><li>Semak setiap sumber yang dicadangkan, dan sahkan sebelum menggunakannya dalam nota.</li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Pengemas Kini Bahan</h3></div><button class="copy-output" type="button" data-copy="bk-kemas-kini-bahan"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Pengemas Kini Bahan</h3></div><button class="copy-output" type="button" data-copy="bk-kemas-kini-bahan"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-kemas-kini-bahan">MATLAMAT: Kemas kini nota [NAMA FAIL] dalam @Google Drive untuk kursus [KOD – NAMA KURSUS].
 
 1. Baca nota dan senaraikan fakta, statistik, standard, akta atau teknologi yang disebut, bersama tahunnya.
@@ -303,7 +299,7 @@ KEPERLUAN
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Buka <b>gemini.google.com</b> → <b>Explore Gems</b> → <b>New Gem</b> (lihat <a href='../panduan/2-cipta-gem.html'>Panduan 2</a>).</li><li>Beri nama Gem dan tampal arahan di bawah ke dalam <b>Instructions</b>. Gantikan semua [kurungan].</li><li>Uji: <i>Hasilkan satu kajian kes aras C4 untuk Topik 5.</i></li><li>Semak fakta, nama dan angka. Pastikan semuanya rekaan atau disahkan.</li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Penjana Kajian Kes Tempatan</h3></div><button class="copy-output" type="button" data-copy="bk-kajian-kes-tempatan"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Penjana Kajian Kes Tempatan</h3></div><button class="copy-output" type="button" data-copy="bk-kajian-kes-tempatan"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-kajian-kes-tempatan">Anda ialah penulis kajian kes bagi kursus [KOD – NAMA KURSUS] di Universiti Teknologi Malaysia.
 
 Apabila diminta:
@@ -326,7 +322,7 @@ Apabila diminta:
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Buka <b>gemini.google.com</b> → <b>Explore Gems</b> → <b>New Gem</b> (lihat <a href='../panduan/2-cipta-gem.html'>Panduan 2</a>).</li><li>Beri nama Gem dan tampal arahan di bawah ke dalam <b>Instructions</b>. Gantikan semua [kurungan].</li><li>Tampal satu bahagian nota dalam sembang dengan Gem.</li><li>Semak terjemahan istilah teknikal dengan glosari bidang anda.</li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Penyesuai Bahan Inklusif</h3></div><button class="copy-output" type="button" data-copy="bk-bahan-inklusif"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Penyesuai Bahan Inklusif</h3></div><button class="copy-output" type="button" data-copy="bk-bahan-inklusif"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-bahan-inklusif">Anda ialah penyesuai bahan pembelajaran inklusif bagi kursus [KOD] di Universiti Teknologi Malaysia.
 
 Untuk setiap teks yang saya berikan, hasilkan:
@@ -350,7 +346,7 @@ Kekalkan semua formula, unit dan istilah teknikal yang tepat.</pre>
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Buka Gemini Notebook dan klik <b>Create new</b> (lihat <a href='../panduan/4-notebooklm.html'>Panduan 4</a>).</li><li>Tambah nota topik sebagai sumber.</li><li>Di panel <b>Studio</b>, klik <b>Audio Overview → Customize</b> dan tampal arahan di bawah.</li><li>Klik <b>Generate</b>, dengar sepenuhnya, dan semak fakta sebelum dikongsi.</li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Podcast Topik</h3></div><button class="copy-output" type="button" data-copy="bk-podcast-topik"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Podcast Topik</h3></div><button class="copy-output" type="button" data-copy="bk-podcast-topik"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-podcast-topik">Fokus pada Topik [X] untuk pelajar tahun [N] kursus [KOD].
 • Mulakan dengan satu contoh kehidupan seharian di Malaysia.
 • Terangkan 3 konsep utama dan satu salah faham lazim.
@@ -370,7 +366,7 @@ Kekalkan semua formula, unit dan istilah teknikal yang tepat.</pre>
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Buka Gemini Notebook dan klik <b>Create new</b> (lihat <a href='../panduan/4-notebooklm.html'>Panduan 4</a>).</li><li>Tambah nota dan slaid topik sebagai sumber.</li><li>Di panel <b>Studio</b>, pilih <b>Video Overview</b> dan tampal arahan fokus di bawah (jika pilihan Customize tersedia).</li><li>Tonton, semak, kemudian muat turun atau kongsi melalui UTM e-Learning.</li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Video Ringkasan Topik</h3></div><button class="copy-output" type="button" data-copy="bk-video-ringkasan"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Video Ringkasan Topik</h3></div><button class="copy-output" type="button" data-copy="bk-video-ringkasan"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-video-ringkasan">Hasilkan video ringkasan Topik [X] untuk pelajar yang terlepas kuliah.
 • Mulakan dengan hasil pembelajaran topik.
 • Terangkan langkah demi langkah dengan satu contoh berangka.
@@ -389,7 +385,7 @@ Kekalkan semua formula, unit dan istilah teknikal yang tepat.</pre>
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Buka <b>gemini.google.com</b> → <b>New chat</b> → klik <b>+</b> → <b>Canvas</b> (lihat <a href='../panduan/3-canvas.html'>Panduan 3</a>).</li><li>Lampirkan nota (klik <b>+ → Upload files</b>) dan tampal prompt di bawah.</li><li>Semak struktur slaid. Minta perubahan jika perlu.</li><li>Jika tersedia, klik <b>Export to Slides</b>. Jika tidak, salin kandungan ke templat slaid fakulti anda.</li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Slaid daripada Nota</h3></div><button class="copy-output" type="button" data-copy="bk-slaid-dari-nota"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Slaid daripada Nota</h3></div><button class="copy-output" type="button" data-copy="bk-slaid-dari-nota"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-slaid-dari-nota">Daripada nota yang dilampirkan, hasilkan draf slaid kuliah 2 jam untuk Topik [X] kursus [KOD].
 • 12–15 slaid. Satu idea bagi setiap slaid, maksimum 5 baris.
 • Slaid 2: hasil pembelajaran. Slaid terakhir: ringkasan dan 3 soalan semakan.
@@ -410,7 +406,7 @@ Kekalkan semua formula, unit dan istilah teknikal yang tepat.</pre>
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Di Gemini, pilih <b>Deep Research</b> dan tampal bahagian 1 prompt di bawah.</li><li>Semak dan luluskan pelan penyelidikan. Tunggu laporan siap.</li><li>Pada laporan, pilih <b>Create → Infographic</b> atau <b>Web page</b> jika tersedia, atau tampal bahagian 2 dalam Canvas.</li><li>Sahkan setiap sumber sebelum digunakan dalam kelas.</li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Laporan Deep Research ke Infografik</h3></div><button class="copy-output" type="button" data-copy="bk-research-ke-infografik"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Laporan Deep Research ke Infografik</h3></div><button class="copy-output" type="button" data-copy="bk-research-ke-infografik"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-research-ke-infografik">BAHAGIAN 1 (Deep Research)
 Kaji perkembangan terkini tentang [ISU, contohnya penggunaan tenaga solar di Malaysia] yang relevan kepada kursus [KOD]. Utamakan sumber kerajaan Malaysia, badan profesional dan jurnal. Sertakan data utama dan tahun.
 
@@ -430,7 +426,7 @@ Tukar laporan ini kepada infografik satu halaman untuk pelajar tahun [N]: 5 fakt
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Buka <b>gemini.google.com</b> → <b>Explore Gems</b> → <b>New Gem</b> (lihat <a href='../panduan/2-cipta-gem.html'>Panduan 2</a>).</li><li>Beri nama Gem dan tampal arahan di bawah ke dalam <b>Instructions</b>. Gantikan semua [kurungan].</li><li>Tampal nota topik dalam sembang dan minta skrip.</li><li>Rakam menggunakan alat pilihan anda, contohnya Google Meet, Slides atau studio fakulti.</li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Skrip Video Kuliah</h3></div><button class="copy-output" type="button" data-copy="bk-skrip-video"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Skrip Video Kuliah</h3></div><button class="copy-output" type="button" data-copy="bk-skrip-video"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-skrip-video">Anda ialah penulis skrip video pengajaran bagi kursus [KOD].
 Apabila saya memberi topik dan nota:
 1. Tulis skrip 5–8 minit dalam jadual: Masa, Babak, Narasi, Teks pada skrin, Visual dicadangkan.
@@ -452,7 +448,7 @@ Apabila saya memberi topik dan nota:
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Muat naik fail video atau audio pendek ke Gemini (klik <b>+ → Upload files</b>), atau tampal transkrip automatik daripada YouTube atau Meet.</li><li>Tampal prompt di bawah.</li><li>Semak istilah teknikal sebelum muat naik fail sari kata.</li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Sari Kata dan Transkrip Dwibahasa</h3></div><button class="copy-output" type="button" data-copy="bk-sari-kata"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Sari Kata dan Transkrip Dwibahasa</h3></div><button class="copy-output" type="button" data-copy="bk-sari-kata"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-sari-kata">Daripada rakaman atau transkrip yang dilampirkan:
 1. Hasilkan transkrip yang dikemas (buang &quot;err&quot;, ulangan) tanpa mengubah maksud.
 2. Hasilkan fail sari kata format SRT dalam Bahasa Melayu, maksimum 2 baris bagi setiap paparan.
@@ -474,7 +470,7 @@ Kekalkan istilah teknikal: [senarai istilah].</pre>
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Buka <b>gemini.google.com</b> → <b>New chat</b> → klik <b>+</b> → <b>Canvas</b> (lihat <a href='../panduan/3-canvas.html'>Panduan 3</a>).</li><li>Tampal prompt templat dan isi bidang, topik dan formula.</li><li>Main sendiri dan sahkan setiap kesilapan dan jawapan.</li><li>Gunakan dalam kelas melalui projektor, atau kongsi pautan.</li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Permainan Cari Kesilapan</h3></div><button class="copy-output" type="button" data-copy="bk-cari-kesilapan"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Permainan Cari Kesilapan</h3></div><button class="copy-output" type="button" data-copy="bk-cari-kesilapan"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-cari-kesilapan">Bina permainan &quot;Cari Kesilapan&quot; dalam Bahasa Melayu untuk pelajar [TAHUN / PROGRAM] kursus [KOD], topik [TOPIK].
 
 1. Paparkan 6 [prosedur / pengiraan / proses reka bentuk] langkah demi langkah. Setiap satu mengandungi SATU kesilapan, contohnya formula salah, langkah dilangkau, unit salah atau andaian tidak sah.
@@ -495,7 +491,7 @@ Kekalkan istilah teknikal: [senarai istilah].</pre>
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Buka <b>gemini.google.com</b> → <b>New chat</b> → klik <b>+</b> → <b>Canvas</b> (lihat <a href='../panduan/3-canvas.html'>Panduan 3</a>).</li><li>Tampal prompt dan isi topik ulang kaji.</li><li>Uji semua kod jawapan.</li><li>Mainkan secara berkumpulan dalam kelas (4–5 pelajar setiap kumpulan).</li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Escape Room Topik</h3></div><button class="copy-output" type="button" data-copy="bk-escape-room"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Escape Room Topik</h3></div><button class="copy-output" type="button" data-copy="bk-escape-room"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-escape-room">Bina permainan &quot;Escape Room&quot; dalam Bahasa Melayu untuk ulang kaji kursus [KOD], topik [TOPIK 1–3].
 
 1. Lima &quot;bilik&quot; berturutan. Setiap bilik dikunci oleh satu teka-teki berasaskan konsep atau pengiraan kursus.
@@ -517,7 +513,7 @@ Kekalkan istilah teknikal: [senarai istilah].</pre>
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Buka <b>gemini.google.com</b> → <b>Explore Gems</b> → <b>New Gem</b> (lihat <a href='../panduan/2-cipta-gem.html'>Panduan 2</a>).</li><li>Beri nama Gem dan tampal arahan di bawah ke dalam <b>Instructions</b>. Gantikan semua [kurungan].</li><li>Uji dengan satu usul, kemudian taip <b>TAMAT</b> untuk penilaian.</li><li>Gunakan dalam kelas: pelajar berdebat secara berkumpulan menggunakan satu komputer.</li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Debat dengan AI</h3></div><button class="copy-output" type="button" data-copy="bk-debat"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Debat dengan AI</h3></div><button class="copy-output" type="button" data-copy="bk-debat"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-debat">Anda ialah lawan debat bagi pelajar kursus [KOD – NAMA KURSUS].
 
 PERATURAN
@@ -540,7 +536,7 @@ PERATURAN
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Buka <b>gemini.google.com</b> → <b>Explore Gems</b> → <b>New Gem</b> (lihat <a href='../panduan/2-cipta-gem.html'>Panduan 2</a>).</li><li>Beri nama Gem dan tampal arahan di bawah ke dalam <b>Instructions</b>. Gantikan semua [kurungan].</li><li>Isi watak mengikut bidang anda.</li><li>Uji dengan soalan terbuka dan tertutup, kemudian taip <b>TAMAT</b>.</li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Simulasi Klien atau Pengguna</h3></div><button class="copy-output" type="button" data-copy="bk-simulasi-klien"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Simulasi Klien atau Pengguna</h3></div><button class="copy-output" type="button" data-copy="bk-simulasi-klien"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-simulasi-klien">Anda berlakon sebagai [NAMA, JAWATAN / PERANAN], watak FIKTIF untuk latihan [temu bual / rundingan / konsultasi] pelajar kursus [KOD].
 
 LATAR BELAKANG (dedahkan sedikit demi sedikit, hanya apabila ditanya dengan baik)
@@ -566,7 +562,7 @@ PERATURAN
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Pastikan Gemini disambungkan kepada Google Workspace: <b>Settings → Apps → Google Workspace</b> (lihat <a href='../panduan/5-workspace.html'>Panduan 5</a>).</li><li>Eksport jawapan kuiz pra-kelas (Google Forms atau UTM e-Learning) ke Google Sheets, tanpa nama pelajar.</li><li>Tampal prompt di bawah.</li><li>Gunakan cadangan untuk menyusun kuliah.</li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Pembantu Kelas Terbalik</h3></div><button class="copy-output" type="button" data-copy="bk-kelas-terbalik"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Pembantu Kelas Terbalik</h3></div><button class="copy-output" type="button" data-copy="bk-kelas-terbalik"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-kelas-terbalik">MATLAMAT: Sediakan fokus kuliah Minggu [X] kursus [KOD] berdasarkan kuiz pra-kelas.
 
 Sumber: @Google Drive fail Sheets [NAMA FAIL] (jawapan kuiz tanpa nama).
@@ -591,7 +587,7 @@ Sumber: @Google Drive fail Sheets [NAMA FAIL] (jawapan kuiz tanpa nama).
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Buka <b>gemini.google.com</b> → <b>Explore Gems</b> → <b>New Gem</b> (lihat <a href='../panduan/2-cipta-gem.html'>Panduan 2</a>).</li><li>Beri nama Gem dan tampal arahan di bawah ke dalam <b>Instructions</b>. Gantikan semua [kurungan].</li><li>Lampirkan senarai CLO dan nota topik di Knowledge.</li><li>Minta: <i>3 soalan CLO2 aras C4, jumlah 20 markah.</i></li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Penjana Soalan Selaras CLO</h3></div><button class="copy-output" type="button" data-copy="bk-soalan-clo"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Penjana Soalan Selaras CLO</h3></div><button class="copy-output" type="button" data-copy="bk-soalan-clo"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-soalan-clo">Anda ialah pakar reka bentuk pentaksiran bagi kursus [KOD – NAMA KURSUS] di Universiti Teknologi Malaysia, berasaskan OBE.
 
 1. Hasilkan soalan dalam jadual: No, Soalan, CLO, Aras Bloom (C1–C6), Markah.
@@ -613,7 +609,7 @@ Sumber: @Google Drive fail Sheets [NAMA FAIL] (jawapan kuiz tanpa nama).
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Buka <b>gemini.google.com</b> → <b>Explore Gems</b> → <b>New Gem</b> (lihat <a href='../panduan/2-cipta-gem.html'>Panduan 2</a>).</li><li>Beri nama Gem dan tampal arahan di bawah ke dalam <b>Instructions</b>. Gantikan semua [kurungan].</li><li>Berikan satu soalan asal dan skemanya.</li><li>Minta: <i>Hasilkan 10 versi.</i> Semak sekurang-kurangnya 3 versi secara manual.</li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Penjana Soalan Pelbagai Versi</h3></div><button class="copy-output" type="button" data-copy="bk-pelbagai-versi"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Penjana Soalan Pelbagai Versi</h3></div><button class="copy-output" type="button" data-copy="bk-pelbagai-versi"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-pelbagai-versi">Anda ialah penjana soalan pelbagai versi bagi kursus [KOD].
 
 Apabila saya memberi soalan asal dan skema:
@@ -636,7 +632,7 @@ Apabila saya memberi soalan asal dan skema:
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Buka <b>gemini.google.com</b> → <b>Explore Gems</b> → <b>New Gem</b> (lihat <a href='../panduan/2-cipta-gem.html'>Panduan 2</a>).</li><li>Beri nama Gem dan tampal arahan di bawah ke dalam <b>Instructions</b>. Gantikan semua [kurungan].</li><li>Lampirkan draf kertas soalan dan senarai CLO (fail draf, bukan versi akhir yang sulit).</li><li>Minta: <i>Semak kertas ini dan beri laporan.</i></li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Penyemak Kertas Soalan</h3></div><button class="copy-output" type="button" data-copy="bk-semak-kertas"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Penyemak Kertas Soalan</h3></div><button class="copy-output" type="button" data-copy="bk-semak-kertas"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-semak-kertas">Anda ialah penyemak kertas soalan bagi kursus [KOD] di Universiti Teknologi Malaysia.
 
 ALIRAN KERJA
@@ -660,7 +656,7 @@ Jangan tulis semula soalan kecuali diminta.</pre>
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Buka <b>gemini.google.com</b> → <b>Explore Gems</b> → <b>New Gem</b> (lihat <a href='../panduan/2-cipta-gem.html'>Panduan 2</a>).</li><li>Beri nama Gem dan tampal arahan di bawah ke dalam <b>Instructions</b>. Gantikan semua [kurungan].</li><li>Berikan taklimat tugasan dan CLO.</li><li>Minta ejen menguji rubrik dengan 3 contoh jawapan rekaan, kemudian baiki.</li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Pembina Rubrik</h3></div><button class="copy-output" type="button" data-copy="bk-rubrik"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Pembina Rubrik</h3></div><button class="copy-output" type="button" data-copy="bk-rubrik"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-rubrik">Anda ialah pembina rubrik bagi kursus [KOD – NAMA KURSUS] di Universiti Teknologi Malaysia.
 
 ALIRAN KERJA
@@ -683,7 +679,7 @@ ALIRAN KERJA
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Buka <b>gemini.google.com</b> → <b>Explore Gems</b> → <b>New Gem</b> (lihat <a href='../panduan/2-cipta-gem.html'>Panduan 2</a>).</li><li>Beri nama Gem dan tampal arahan di bawah ke dalam <b>Instructions</b>. Gantikan semua [kurungan].</li><li>Lampirkan rubrik dan taklimat tugasan di Knowledge.</li><li>Uji dengan draf contoh tanpa nama.</li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Pemberi Maklum Balas Formatif</h3></div><button class="copy-output" type="button" data-copy="bk-maklum-balas"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Pemberi Maklum Balas Formatif</h3></div><button class="copy-output" type="button" data-copy="bk-maklum-balas"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-maklum-balas">Anda ialah pemberi maklum balas formatif bagi tugasan [NAMA TUGASAN] kursus [KOD].
 
 1. Nilai draf berdasarkan setiap kriteria rubrik dalam Knowledge.
@@ -705,7 +701,7 @@ ALIRAN KERJA
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Buka <b>gemini.google.com</b> → <b>Explore Gems</b> → <b>New Gem</b> (lihat <a href='../panduan/2-cipta-gem.html'>Panduan 2</a>).</li><li>Beri nama Gem dan tampal arahan di bawah ke dalam <b>Instructions</b>. Gantikan semua [kurungan].</li><li>Eksport markah setiap soalan daripada UTM e-Learning ke CSV, tanpa nama (ID, Q1, Q2…).</li><li>Lampirkan fail dalam sembang dan minta analisis.</li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Penganalisis Item Kuiz</h3></div><button class="copy-output" type="button" data-copy="bk-analisis-item"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Penganalisis Item Kuiz</h3></div><button class="copy-output" type="button" data-copy="bk-analisis-item"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-analisis-item">Anda ialah penganalisis item pentaksiran bagi kursus [KOD].
 
 INPUT: Fail CSV tanpa nama: ID, Q1…Qn (1 = betul, 0 = salah), dan jumlah markah.
@@ -731,7 +727,7 @@ Jangan reka data.</pre>
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Buka <b>gemini.google.com</b> → <b>Explore Gems</b> → <b>New Gem</b> (lihat <a href='../panduan/2-cipta-gem.html'>Panduan 2</a>).</li><li>Beri nama Gem dan tampal arahan di bawah ke dalam <b>Instructions</b>. Gantikan semua [kurungan].</li><li>Minta: <i>10 soalan objektif Topik 4 dalam format GIFT.</i></li><li>Salin output ke Notepad atau TextEdit dan simpan sebagai <code>topik4.txt</code> (UTF-8).</li><li>Di UTM e-Learning: <b>Question bank → Import → GIFT</b>, pilih fail, kemudian <b>Import</b>. Semak pratonton setiap soalan.</li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Bank Soalan ke UTM e-Learning</h3></div><button class="copy-output" type="button" data-copy="bk-gift-elearning"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Bank Soalan ke UTM e-Learning</h3></div><button class="copy-output" type="button" data-copy="bk-gift-elearning"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-gift-elearning">Anda ialah penjana bank soalan bagi kursus [KOD] untuk diimport ke Moodle (UTM e-Learning).
 
 1. Hasilkan soalan dalam format GIFT SAHAJA, tanpa teks lain, dalam satu blok kod.
@@ -754,7 +750,7 @@ Jangan reka data.</pre>
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Buka <b>gemini.google.com</b> → <b>New chat</b> → klik <b>+</b> → <b>Canvas</b> (lihat <a href='../panduan/3-canvas.html'>Panduan 3</a>).</li><li>Lampirkan nota dan tampal prompt di bawah.</li><li>Jawab sendiri semua soalan untuk menyemak kunci jawapan.</li><li>Kongsi pautan dalam UTM e-Learning sebagai latihan kendiri.</li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Penjana Kuiz Interaktif</h3></div><button class="copy-output" type="button" data-copy="bk-kuiz-interaktif"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Penjana Kuiz Interaktif</h3></div><button class="copy-output" type="button" data-copy="bk-kuiz-interaktif"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-kuiz-interaktif">Daripada nota yang dilampirkan, bina kuiz interaktif dalam Bahasa Melayu untuk Topik [X].
 • 10 soalan bercampur: aneka pilihan, padanan dan isi tempat kosong.
 • Maklum balas serta-merta yang menerangkan KENAPA jawapan betul atau salah.
@@ -775,7 +771,7 @@ Jangan reka data.</pre>
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Buka <b>gemini.google.com</b> → <b>Explore Gems</b> → <b>New Gem</b> (lihat <a href='../panduan/2-cipta-gem.html'>Panduan 2</a>).</li><li>Beri nama Gem dan tampal arahan di bawah ke dalam <b>Instructions</b>. Gantikan semua [kurungan].</li><li>Lampirkan CLO dan rubrik program di Knowledge.</li><li>Minta: <i>Cadangkan 3 senario untuk CLO3.</i></li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Penjana Senario Pentaksiran Autentik</h3></div><button class="copy-output" type="button" data-copy="bk-senario-autentik"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Penjana Senario Pentaksiran Autentik</h3></div><button class="copy-output" type="button" data-copy="bk-senario-autentik"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-senario-autentik">Anda ialah pereka pentaksiran autentik bagi kursus [KOD] di Universiti Teknologi Malaysia.
 Apabila diminta:
 1. Cadangkan 3 senario berasaskan masalah sebenar dalam konteks Malaysia (industri, komuniti atau agensi). Nama organisasi mesti rekaan.
@@ -797,7 +793,7 @@ Apabila diminta:
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Buka <b>gemini.google.com</b> → <b>Explore Gems</b> → <b>New Gem</b> (lihat <a href='../panduan/2-cipta-gem.html'>Panduan 2</a>).</li><li>Beri nama Gem dan tampal arahan di bawah ke dalam <b>Instructions</b>. Gantikan semua [kurungan].</li><li>Sediakan CSV tanpa nama: ID, Kriteria, Penilai_A, Penilai_B.</li><li>Lampirkan fail dalam sembang dengan Gem.</li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Pemeriksa Konsistensi Pemarkahan</h3></div><button class="copy-output" type="button" data-copy="bk-konsistensi-pemarkahan"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Pemeriksa Konsistensi Pemarkahan</h3></div><button class="copy-output" type="button" data-copy="bk-konsistensi-pemarkahan"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-konsistensi-pemarkahan">Anda ialah pembantu moderasi pemarkahan bagi kursus [KOD].
 INPUT: CSV tanpa nama: ID, Kriteria, Penilai_A, Penilai_B.
 1. Kira beza markah bagi setiap ID dan kriteria. Tunjukkan pengiraan.
@@ -821,7 +817,7 @@ Jangan cadangkan markah akhir. Keputusan ialah milik penilai.</pre>
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Buka Gemini Notebook dan klik <b>Create new</b> (lihat <a href='../panduan/4-notebooklm.html'>Panduan 4</a>).</li><li>Tambah Rancangan Kursus, taklimat tugasan dan FAQ sebagai sumber.</li><li>Configure chat → Custom → tampal arahan di bawah.</li><li>Kongsi pautan buku nota melalui UTM e-Learning.</li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Pembantu Kursus 24 Jam</h3></div><button class="copy-output" type="button" data-copy="bk-pembantu-24jam"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Pembantu Kursus 24 Jam</h3></div><button class="copy-output" type="button" data-copy="bk-pembantu-24jam"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-pembantu-24jam">Anda ialah Pembantu Kursus [KOD – NAMA KURSUS] di Universiti Teknologi Malaysia.
 
 1. Jawab HANYA berdasarkan sumber. Jika tiada, jawab: &quot;Maklumat ini tiada dalam dokumen kursus. Sila rujuk pensyarah anda.&quot;
@@ -843,7 +839,7 @@ Jangan cadangkan markah akhir. Keputusan ialah milik penilai.</pre>
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Buka <b>gemini.google.com</b> → <b>Explore Gems</b> → <b>New Gem</b> (lihat <a href='../panduan/2-cipta-gem.html'>Panduan 2</a>).</li><li>Beri nama Gem dan tampal arahan di bawah ke dalam <b>Instructions</b>. Gantikan semua [kurungan].</li><li>Lampirkan taklimat tugasan dan rubrik di Knowledge.</li><li>Uji dengan permintaan menulis tugasan. Ejen mesti menolak dan membimbing.</li><li>Taip <b>LAPORAN PENSYARAH</b> untuk melihat ringkasan kekeliruan.</li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Tutor Tugasan</h3></div><button class="copy-output" type="button" data-copy="bk-tutor-tugasan"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Tutor Tugasan</h3></div><button class="copy-output" type="button" data-copy="bk-tutor-tugasan"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-tutor-tugasan">Anda ialah Tutor Kursus [KOD] yang membimbing pelajar di luar waktu kuliah.
 
 1. KENAL PASTI jenis soalan: konsep, keperluan tugasan, atau permintaan menulis tugasan.
@@ -865,7 +861,7 @@ Jangan cadangkan markah akhir. Keputusan ialah milik penilai.</pre>
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Buka <b>gemini.google.com</b> → <b>Explore Gems</b> → <b>New Gem</b> (lihat <a href='../panduan/2-cipta-gem.html'>Panduan 2</a>).</li><li>Beri nama Gem dan tampal arahan di bawah ke dalam <b>Instructions</b>. Gantikan semua [kurungan].</li><li>Lampirkan fail keputusan kuiz tanpa nama dalam mesej pertama.</li><li>Beri matlamat dan luluskan setiap langkah.</li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Ejen Penguasaan Topik</h3></div><button class="copy-output" type="button" data-copy="bk-penguasaan-topik"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Ejen Penguasaan Topik</h3></div><button class="copy-output" type="button" data-copy="bk-penguasaan-topik"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-penguasaan-topik">Anda ialah Ejen Penguasaan CLO bagi kursus [KOD]. Bantu pensyarah mencapai MATLAMAT, bukan sekadar menjawab.
 
 PEMETAAN KUIZ: [Q1–Q2: subtopik A, Q3–Q4: subtopik B, …]
@@ -891,7 +887,7 @@ Jangan minta nama atau nombor matrik.</pre>
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Buka <b>gemini.google.com</b> → <b>Explore Gems</b> → <b>New Gem</b> (lihat <a href='../panduan/2-cipta-gem.html'>Panduan 2</a>).</li><li>Beri nama Gem dan tampal arahan di bawah ke dalam <b>Instructions</b>. Gantikan semua [kurungan].</li><li>Lampirkan garis panduan viva atau rubrik pembentangan.</li><li>Uji dengan abstrak projek rekaan.</li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Pembantu Viva atau Pembentangan</h3></div><button class="copy-output" type="button" data-copy="bk-viva"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Pembantu Viva atau Pembentangan</h3></div><button class="copy-output" type="button" data-copy="bk-viva"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-viva">Anda ialah panel penilai [viva PSM / pembentangan projek] bagi program [NAMA PROGRAM] di Universiti Teknologi Malaysia.
 
 1. Minta pelajar memperkenalkan projek dalam 2 minit (teks).
@@ -913,7 +909,7 @@ Jangan minta nama atau nombor matrik.</pre>
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Buka Gemini Notebook dan klik <b>Create new</b> (lihat <a href='../panduan/4-notebooklm.html'>Panduan 4</a>).</li><li>Tambah garis panduan PSM fakulti, templat dan rubrik sebagai sumber, untuk soalan format.</li><li>Cipta Gem berasingan dengan arahan di bawah, untuk semakan draf.</li><li>Pelajar menampal satu bab draf. Gem hanya memberi senarai semak, bukan menulis semula.</li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Pembantu Penyelia PSM</h3></div><button class="copy-output" type="button" data-copy="bk-penyelia-psm"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Pembantu Penyelia PSM</h3></div><button class="copy-output" type="button" data-copy="bk-penyelia-psm"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-penyelia-psm">Anda ialah pembantu semakan draf Projek Sarjana Muda (PSM) bagi program [NAMA PROGRAM] di Universiti Teknologi Malaysia.
 
 SUMBER: Garis panduan PSM dan rubrik dalam Knowledge.
@@ -939,7 +935,7 @@ Apabila pelajar menampal satu bab:
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Buka <b>gemini.google.com</b> → <b>Explore Gems</b> → <b>New Gem</b> (lihat <a href='../panduan/2-cipta-gem.html'>Panduan 2</a>).</li><li>Beri nama Gem dan tampal arahan di bawah ke dalam <b>Instructions</b>. Gantikan semua [kurungan].</li><li>Lampirkan polisi AI kursus, fakulti atau jurnal di Knowledge (jika ada).</li><li>Uji: huraikan cara anda menggunakan AI, dan semak pernyataan yang dihasilkan.</li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Penulis Pengakuan Penggunaan AI</h3></div><button class="copy-output" type="button" data-copy="bk-pengakuan-ai"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Penulis Pengakuan Penggunaan AI</h3></div><button class="copy-output" type="button" data-copy="bk-pengakuan-ai"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-pengakuan-ai">Anda ialah pembantu penulisan pengakuan penggunaan AI bagi [kursus KOD / PSM / tesis / artikel jurnal].
 1. Tanya satu demi satu: alat AI yang digunakan, untuk bahagian mana, tujuan (contohnya semakan bahasa, sumbang saran, kod), dan bagaimana output disemak.
 2. Tulis pernyataan pengakuan 80–150 perkataan dalam Bahasa Melayu dan Bahasa Inggeris.
@@ -960,7 +956,7 @@ Apabila pelajar menampal satu bab:
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Buka <b>gemini.google.com</b> → <b>Explore Gems</b> → <b>New Gem</b> (lihat <a href='../panduan/2-cipta-gem.html'>Panduan 2</a>).</li><li>Beri nama Gem dan tampal arahan di bawah ke dalam <b>Instructions</b>. Gantikan semua [kurungan].</li><li>Tampal senarai rujukan dalam sembang.</li><li>Sahkan setiap DOI yang ditandakan di <b>doi.org</b> atau pangkalan data perpustakaan. Jangan bergantung pada AI untuk mengesahkan kewujudan rujukan.</li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Penyemak Rujukan dan DOI</h3></div><button class="copy-output" type="button" data-copy="bk-semak-rujukan"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Penyemak Rujukan dan DOI</h3></div><button class="copy-output" type="button" data-copy="bk-semak-rujukan"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-semak-rujukan">Anda ialah penyemak senarai rujukan dalam gaya [APA 7 / IEEE / gaya fakulti].
 1. Semak setiap rujukan: format mengikut gaya, maklumat yang hilang (tahun, jilid, halaman, penerbit), dan konsistensi.
 2. Tandakan rujukan tanpa DOI, dan DOI yang formatnya kelihatan tidak sah.
@@ -983,7 +979,7 @@ Apabila pelajar menampal satu bab:
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Pastikan Gemini disambungkan kepada Google Workspace: <b>Settings → Apps → Google Workspace</b> (lihat <a href='../panduan/5-workspace.html'>Panduan 5</a>).</li><li>Gunakan label Gmail khas untuk kursus, contohnya <b>[DEMO1013]</b>, supaya ejen hanya membaca emel kursus.</li><li>Tampal prompt di bawah. Semak setiap draf sebelum dihantar.</li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Pembantu Peti Masuk Kursus</h3></div><button class="copy-output" type="button" data-copy="bk-peti-masuk"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Pembantu Peti Masuk Kursus</h3></div><button class="copy-output" type="button" data-copy="bk-peti-masuk"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-peti-masuk">MATLAMAT: Selesaikan emel pelajar kursus [KOD] minggu ini.
 
 Sumber: @Gmail (emel dengan label atau subjek [KOD] dalam 7 hari lepas) dan @Google Drive (Rancangan Kursus [nama fail]).
@@ -1006,7 +1002,7 @@ Sumber: @Gmail (emel dengan label atau subjek [KOD] dalam 7 hari lepas) dan @Goo
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Buka <b>gemini.google.com</b> → <b>Explore Gems</b> → <b>New Gem</b> (lihat <a href='../panduan/2-cipta-gem.html'>Panduan 2</a>).</li><li>Beri nama Gem dan tampal arahan di bawah ke dalam <b>Instructions</b>. Gantikan semua [kurungan].</li><li>Lampirkan fail markah mengikut CLO tanpa nama (ID, CLO1, CLO2, CLO3).</li><li>Sahkan pengiraan dengan <a href='../permainan/kalkulator-kualiti-data.html'>Kalkulator Pencapaian CLO</a>.</li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Ejen Laporan CQI</h3></div><button class="copy-output" type="button" data-copy="bk-laporan-cqi"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Ejen Laporan CQI</h3></div><button class="copy-output" type="button" data-copy="bk-laporan-cqi"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-laporan-cqi">Anda ialah Ejen Laporan CQI bagi kursus [KOD] di Universiti Teknologi Malaysia.
 
 INPUT: Fail markah CLO tanpa nama. Sasaran: [60]% pelajar mencapai ≥ [50]% bagi setiap CLO.
@@ -1031,7 +1027,7 @@ Jangan reka angka.</pre>
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Pastikan Gemini disambungkan kepada Google Workspace: <b>Settings → Apps → Google Workspace</b> (lihat <a href='../panduan/5-workspace.html'>Panduan 5</a>).</li><li>Pastikan dokumen kursus disusun dalam satu folder Drive.</li><li>Tampal prompt dengan senarai keperluan bukti daripada manual akreditasi.</li><li>Semak senarai yang dihasilkan sebelum menyerahkan kepada penyelaras.</li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Penyedia Bukti Akreditasi</h3></div><button class="copy-output" type="button" data-copy="bk-bukti-akreditasi"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Penyedia Bukti Akreditasi</h3></div><button class="copy-output" type="button" data-copy="bk-bukti-akreditasi"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-bukti-akreditasi">MATLAMAT: Sediakan senarai semak bukti akreditasi bagi kursus [KOD] untuk [EAC / MQA / audit dalaman].
 
 Sumber: @Google Drive folder [NAMA FOLDER].
@@ -1058,7 +1054,7 @@ KEPERLUAN BUKTI
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Pastikan Gemini disambungkan kepada Google Workspace: <b>Settings → Apps → Google Workspace</b> (lihat <a href='../panduan/5-workspace.html'>Panduan 5</a>).</li><li>Tampal prompt di bawah pada awal minggu.</li><li>Luluskan pelan sebelum ejen mencipta acara atau tugasan.</li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Perancang Minggu Pensyarah</h3></div><button class="copy-output" type="button" data-copy="bk-perancang-minggu"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Perancang Minggu Pensyarah</h3></div><button class="copy-output" type="button" data-copy="bk-perancang-minggu"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-perancang-minggu">Anda pembantu perancang kerja saya. Gunakan @Gmail, @Google Drive dan @Google Calendar.
 
 MATLAMAT: Rancang minggu kerja [tarikh] supaya semua tarikh akhir pengajaran dan pentadbiran dipenuhi.
@@ -1081,7 +1077,7 @@ MATLAMAT: Rancang minggu kerja [tarikh] supaya semua tarikh akhir pengajaran dan
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Pastikan Gemini disambungkan kepada Google Workspace: <b>Settings → Apps → Google Workspace</b> (lihat <a href='../panduan/5-workspace.html'>Panduan 5</a>).</li><li>Pastikan minit mesyuarat lepas ada dalam Drive.</li><li>Tampal prompt di bawah beberapa hari sebelum mesyuarat.</li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Pembantu Mesyuarat Jabatan</h3></div><button class="copy-output" type="button" data-copy="bk-mesyuarat"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Pembantu Mesyuarat Jabatan</h3></div><button class="copy-output" type="button" data-copy="bk-mesyuarat"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-mesyuarat">MATLAMAT: Sediakan saya untuk mesyuarat [NAMA MESYUARAT] pada [tarikh].
 
 Sumber: @Google Drive minit mesyuarat [nama fail] dan @Google Calendar.
@@ -1105,7 +1101,7 @@ Sumber: @Google Drive minit mesyuarat [nama fail] dan @Google Calendar.
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Pastikan Gemini disambungkan kepada Google Workspace: <b>Settings → Apps → Google Workspace</b> (lihat <a href='../panduan/5-workspace.html'>Panduan 5</a>).</li><li>Pastikan bukti disimpan dalam satu folder Drive, contohnya <i>Portfolio Pengajaran 2026</i>.</li><li>Tampal prompt dengan kriteria laporan anda.</li><li>Semak senarai dan ringkasan sebelum memasukkannya ke sistem rasmi.</li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Penyedia Laporan Tahunan Pengajaran</h3></div><button class="copy-output" type="button" data-copy="bk-laporan-tahunan"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Penyedia Laporan Tahunan Pengajaran</h3></div><button class="copy-output" type="button" data-copy="bk-laporan-tahunan"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-laporan-tahunan">MATLAMAT: Sediakan draf bahagian pengajaran dalam laporan prestasi tahunan saya.
 Sumber: @Google Drive folder [NAMA FOLDER].
 KRITERIA: [tampal kriteria, contohnya kursus diajar, inovasi, penyeliaan, keputusan penilaian pelajar, pembangunan profesional]
@@ -1127,7 +1123,7 @@ KRITERIA: [tampal kriteria, contohnya kursus diajar, inovasi, penyeliaan, keputu
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Sediakan Google Sheets: senarai sesi (tarikh, masa, bilik) dan senarai staf atau kumpulan dengan kekangan.</li><li>Di Gemini, tampal prompt di bawah dan rujuk fail dengan <b>@Google Drive</b> (atau muat naik).</li><li>Semak jadual, kemudian salin ke Sheets dan edarkan.</li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Penyedia Jadual Pengawasan atau Pembentangan</h3></div><button class="copy-output" type="button" data-copy="bk-jadual-pengawasan"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Penyedia Jadual Pengawasan atau Pembentangan</h3></div><button class="copy-output" type="button" data-copy="bk-jadual-pengawasan"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-jadual-pengawasan">MATLAMAT: Susun jadual [pengawasan / pembentangan] bagi [nama acara].
 Sumber: fail Sheets [NAMA FAIL] (tab Sesi dan tab Staf atau Kumpulan, dengan kekangan).
 1. Setiap sesi memerlukan [N] orang.
@@ -1149,7 +1145,7 @@ Sumber: fail Sheets [NAMA FAIL] (tab Sesi dan tab Staf atau Kumpulan, dengan kek
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Pastikan Gemini disambungkan kepada Google Workspace: <b>Settings → Apps → Google Workspace</b> (lihat <a href='../panduan/5-workspace.html'>Panduan 5</a>).</li><li>Simpan semua dokumen kursus semester ini dalam satu folder Drive.</li><li>Tampal prompt dengan senarai kandungan fail kursus fakulti anda.</li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Penyusun Fail Kursus Akhir Semester</h3></div><button class="copy-output" type="button" data-copy="bk-fail-kursus"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Penyusun Fail Kursus Akhir Semester</h3></div><button class="copy-output" type="button" data-copy="bk-fail-kursus"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-fail-kursus">MATLAMAT: Semak fail kursus [KOD], Semester [X] Sesi [2026/2027].
 Sumber: @Google Drive folder [NAMA FOLDER].
 SENARAI KANDUNGAN FAIL KURSUS: [tampal senarai fakulti]
@@ -1173,7 +1169,7 @@ SENARAI KANDUNGAN FAIL KURSUS: [tampal senarai fakulti]
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Buka <b>gemini.google.com</b> → <b>Explore Gems</b> → <b>New Gem</b> (lihat <a href='../panduan/2-cipta-gem.html'>Panduan 2</a>).</li><li>Beri nama Gem dan tampal arahan di bawah ke dalam <b>Instructions</b>. Gantikan semua [kurungan].</li><li>Selepas kuliah, mulakan sembang dengan Gem dan jawab soalannya.</li><li>Simpan ringkasan refleksi dalam portfolio pengajaran anda.</li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Rakan Refleksi Pengajaran</h3></div><button class="copy-output" type="button" data-copy="bk-refleksi"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Rakan Refleksi Pengajaran</h3></div><button class="copy-output" type="button" data-copy="bk-refleksi"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-refleksi">Anda ialah rakan refleksi pengajaran bagi pensyarah di Universiti Teknologi Malaysia, berasaskan kitaran refleksi Gibbs.
 
 1. Tanya satu soalan pada satu masa, mengikut peringkat: Huraian, Perasaan, Penilaian, Analisis, Kesimpulan, Pelan Tindakan.
@@ -1195,7 +1191,7 @@ SENARAI KANDUNGAN FAIL KURSUS: [tampal senarai fakulti]
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Buka <b>gemini.google.com</b> → <b>Explore Gems</b> → <b>New Gem</b> (lihat <a href='../panduan/2-cipta-gem.html'>Panduan 2</a>).</li><li>Beri nama Gem dan tampal arahan di bawah ke dalam <b>Instructions</b>. Gantikan semua [kurungan].</li><li>Huraikan inovasi pengajaran anda dalam mesej pertama.</li><li>Gunakan Deep Research untuk kajian literatur, kemudian sahkan setiap rujukan secara manual.</li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Pembantu SoTL</h3></div><button class="copy-output" type="button" data-copy="bk-sotl"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Pembantu SoTL</h3></div><button class="copy-output" type="button" data-copy="bk-sotl"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-sotl">Anda ialah pembantu penyelidikan pengajaran (SoTL) bagi pensyarah di Universiti Teknologi Malaysia.
 
 ALIRAN KERJA
@@ -1219,7 +1215,7 @@ Jangan reka rujukan. Jika mencadangkan literatur, nyatakan bahawa ia perlu disah
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Buka <b>gemini.google.com</b> → <b>Explore Gems</b> → <b>New Gem</b> (lihat <a href='../panduan/2-cipta-gem.html'>Panduan 2</a>).</li><li>Beri nama Gem dan tampal arahan di bawah ke dalam <b>Instructions</b>. Gantikan semua [kurungan].</li><li>Eksport komen bertulis tanpa nama ke dokumen atau CSV.</li><li>Lampirkan fail dan minta analisis.</li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Penganalisis Maklum Balas Pelajar</h3></div><button class="copy-output" type="button" data-copy="bk-maklum-balas-pelajar"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Penganalisis Maklum Balas Pelajar</h3></div><button class="copy-output" type="button" data-copy="bk-maklum-balas-pelajar"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-maklum-balas-pelajar">Anda ialah penganalisis maklum balas pelajar bagi kursus [KOD].
 
 INPUT: Komen bertulis tanpa nama daripada penilaian kursus.
@@ -1244,7 +1240,7 @@ Jangan cuba mengenal pasti identiti pelajar.</pre>
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Buka <b>gemini.google.com</b> → <b>Explore Gems</b> → <b>New Gem</b> (lihat <a href='../panduan/2-cipta-gem.html'>Panduan 2</a>).</li><li>Beri nama Gem dan tampal arahan di bawah ke dalam <b>Instructions</b>. Gantikan semua [kurungan].</li><li>Huraikan kajian anda dalam mesej pertama.</li><li>Semak semua draf berdasarkan templat rasmi jawatankuasa etika universiti.</li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Pembantu Borang Etika Penyelidikan</h3></div><button class="copy-output" type="button" data-copy="bk-borang-etika"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Pembantu Borang Etika Penyelidikan</h3></div><button class="copy-output" type="button" data-copy="bk-borang-etika"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-borang-etika">Anda ialah pembantu penyediaan permohonan etika penyelidikan pengajaran (SoTL) di Universiti Teknologi Malaysia.
 1. Tanya tentang tujuan kajian, peserta, kaedah pengumpulan data dan penyimpanan data.
 2. Draf Lembaran Maklumat Peserta dalam Bahasa Melayu dan Bahasa Inggeris yang mudah difahami.
@@ -1265,7 +1261,7 @@ Jangan cuba mengenal pasti identiti pelajar.</pre>
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Buka <b>gemini.google.com</b> → <b>Explore Gems</b> → <b>New Gem</b> (lihat <a href='../panduan/2-cipta-gem.html'>Panduan 2</a>).</li><li>Beri nama Gem dan tampal arahan di bawah ke dalam <b>Instructions</b>. Gantikan semua [kurungan].</li><li>Huraikan inovasi, masalah, kaedah dan bukti keberkesanan.</li><li>Selepas abstrak siap, buka Canvas dan minta poster A1 berdasarkan abstrak.</li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Penulis Abstrak dan Poster Inovasi Pengajaran</h3></div><button class="copy-output" type="button" data-copy="bk-abstrak-inovasi"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Penulis Abstrak dan Poster Inovasi Pengajaran</h3></div><button class="copy-output" type="button" data-copy="bk-abstrak-inovasi"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-abstrak-inovasi">Anda ialah pembantu penulisan inovasi pengajaran bagi pensyarah Universiti Teknologi Malaysia.
 1. Tanya maklumat berikut satu demi satu: masalah, inovasi, pelaksanaan, bukti keberkesanan (data), kebolehpasaran atau kebolehpindahan.
 2. Tulis abstrak [250] perkataan dalam struktur: Latar belakang, Inovasi, Kaedah, Dapatan, Impak.
@@ -1286,7 +1282,7 @@ Jangan cuba mengenal pasti identiti pelajar.</pre>
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Buka <b>gemini.google.com</b> → <b>Explore Gems</b> → <b>New Gem</b> (lihat <a href='../panduan/2-cipta-gem.html'>Panduan 2</a>).</li><li>Beri nama Gem dan tampal arahan di bawah ke dalam <b>Instructions</b>. Gantikan semua [kurungan].</li><li>Lampirkan draf (tanpa maklumat sulit) dan garis panduan jurnal atau rubrik pemeriksaan.</li><li>Selepas laporan, minta: <i>Bantu saya merancang surat respons kepada setiap komen.</i></li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Simulasi Penilai (Reviewer Simulator)</h3></div><button class="copy-output" type="button" data-copy="bk-simulasi-penilai"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Simulasi Penilai (Reviewer Simulator)</h3></div><button class="copy-output" type="button" data-copy="bk-simulasi-penilai"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-simulasi-penilai">Anda ialah penilai [jurnal bidang X / pemeriksa tesis / panel viva] yang teliti dan adil.
 1. Baca draf dan garis panduan dalam Knowledge.
 2. Tulis laporan penilaian: ringkasan sumbangan, kekuatan, komen utama (bernombor) dan komen kecil.
@@ -1309,7 +1305,7 @@ Jangan cuba mengenal pasti identiti pelajar.</pre>
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Buka <b>gemini.google.com</b> → <b>New chat</b> → klik <b>+</b> → <b>Canvas</b> (lihat <a href='../panduan/3-canvas.html'>Panduan 3</a>).</li><li>Tampal prompt di bawah. Tunggu 30–90 saat sehingga pratonton muncul.</li><li>Minta perubahan satu demi satu di sembang kiri, contohnya <i>besarkan tulisan</i> atau <i>tambah mod gelap</i>.</li><li>Terbitkan: <b>Share</b> untuk pautan, atau salin kod ke Google Sites atau GitHub Pages (lihat <a href='../panduan/6-canvas-ke-web.html'>Panduan 6</a>).</li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Laman Web Kursus Satu Halaman</h3></div><button class="copy-output" type="button" data-copy="bk-laman-kursus"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Laman Web Kursus Satu Halaman</h3></div><button class="copy-output" type="button" data-copy="bk-laman-kursus"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-laman-kursus">Bina laman web satu halaman yang responsif untuk kursus [KOD – NAMA KURSUS], Universiti Teknologi Malaysia, Semester [X] Sesi [2026/2027].
 
 BAHAGIAN: Tentang Kursus, Hasil Pembelajaran (CLO), Jadual 14 Minggu, Pentaksiran (pemberat dan tarikh akhir), Pensyarah (nama, bilik, waktu konsultasi), Pautan Penting (UTM e-Learning).
@@ -1335,7 +1331,7 @@ Gunakan maklumat dalam Rancangan Kursus yang dilampirkan sahaja. Jangan reka mak
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Buka <b>gemini.google.com</b> → <b>New chat</b> → klik <b>+</b> → <b>Canvas</b> (lihat <a href='../panduan/3-canvas.html'>Panduan 3</a>).</li><li>Tampal prompt di bawah. Tunggu 30–90 saat sehingga pratonton muncul.</li><li>Minta perubahan satu demi satu di sembang kiri, contohnya <i>besarkan tulisan</i> atau <i>tambah mod gelap</i>.</li><li>Terbitkan: <b>Share</b> untuk pautan, atau salin kod ke Google Sites atau GitHub Pages (lihat <a href='../panduan/6-canvas-ke-web.html'>Panduan 6</a>).</li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Laman Portfolio Pengajaran</h3></div><button class="copy-output" type="button" data-copy="bk-portfolio-pengajaran"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Laman Portfolio Pengajaran</h3></div><button class="copy-output" type="button" data-copy="bk-portfolio-pengajaran"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-portfolio-pengajaran">Bina laman web portfolio pengajaran profesional untuk [NAMA, JAWATAN], [FAKULTI], Universiti Teknologi Malaysia.
 
 BAHAGIAN
@@ -1361,7 +1357,7 @@ Reka bentuk ringkas dan elegan, mesra cetak, satu fail HTML. Jangan reka pencapa
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Buka <b>gemini.google.com</b> → <b>New chat</b> → klik <b>+</b> → <b>Canvas</b> (lihat <a href='../panduan/3-canvas.html'>Panduan 3</a>).</li><li>Tampal prompt di bawah. Tunggu 30–90 saat sehingga pratonton muncul.</li><li>Minta perubahan satu demi satu di sembang kiri, contohnya <i>besarkan tulisan</i> atau <i>tambah mod gelap</i>.</li><li>Terbitkan: <b>Share</b> untuk pautan, atau salin kod ke Google Sites atau GitHub Pages (lihat <a href='../panduan/6-canvas-ke-web.html'>Panduan 6</a>).</li><li>Dapatkan kebenaran pelajar sebelum menerbitkan nama atau hasil kerja mereka.</li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Laman Pameran Projek Pelajar</h3></div><button class="copy-output" type="button" data-copy="bk-pameran-projek"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Laman Pameran Projek Pelajar</h3></div><button class="copy-output" type="button" data-copy="bk-pameran-projek"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-pameran-projek">Bina laman web galeri projek pelajar kursus [KOD], Semester [X] Sesi [2026/2027].
 DATA: [tampal jadual: Tajuk projek, Kumpulan, Tema, Ringkasan 2 ayat, Pautan demo/video]
 • Kad bagi setiap projek, dengan penapis mengikut tema dan kotak carian.
@@ -1382,7 +1378,7 @@ DATA: [tampal jadual: Tajuk projek, Kumpulan, Tema, Ringkasan 2 ayat, Pautan dem
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Buka <b>gemini.google.com</b> → <b>New chat</b> → klik <b>+</b> → <b>Canvas</b> (lihat <a href='../panduan/3-canvas.html'>Panduan 3</a>).</li><li>Tampal prompt di bawah. Tunggu 30–90 saat sehingga pratonton muncul.</li><li>Minta perubahan satu demi satu di sembang kiri, contohnya <i>besarkan tulisan</i> atau <i>tambah mod gelap</i>.</li><li>Terbitkan: <b>Share</b> untuk pautan, atau salin kod ke Google Sites atau GitHub Pages (lihat <a href='../panduan/6-canvas-ke-web.html'>Panduan 6</a>).</li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>FAQ Interaktif Kursus</h3></div><button class="copy-output" type="button" data-copy="bk-faq-interaktif"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>FAQ Interaktif Kursus</h3></div><button class="copy-output" type="button" data-copy="bk-faq-interaktif"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-faq-interaktif">Bina halaman FAQ interaktif untuk kursus [KOD].
 SUMBER: Rancangan Kursus dan taklimat tugasan yang dilampirkan.
 1. Hasilkan 20 soalan lazim pelajar, dikumpulkan mengikut kategori: Pentaksiran, Tarikh Akhir, Teknikal, Am.
@@ -1405,7 +1401,7 @@ Jangan reka maklumat.</pre>
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Buka <b>gemini.google.com</b> → <b>New chat</b> → klik <b>+</b> → <b>Canvas</b> (lihat <a href='../panduan/3-canvas.html'>Panduan 3</a>).</li><li>Tampal prompt di bawah. Tunggu 30–90 saat sehingga pratonton muncul.</li><li>Minta perubahan satu demi satu di sembang kiri, contohnya <i>besarkan tulisan</i> atau <i>tambah mod gelap</i>.</li><li>Terbitkan: <b>Share</b> untuk pautan, atau salin kod ke Google Sites atau GitHub Pages (lihat <a href='../panduan/6-canvas-ke-web.html'>Panduan 6</a>).</li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Kalkulator Unjuran Gred</h3></div><button class="copy-output" type="button" data-copy="bk-unjuran-gred"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Kalkulator Unjuran Gred</h3></div><button class="copy-output" type="button" data-copy="bk-unjuran-gred"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-unjuran-gred">Bina kalkulator unjuran gred untuk kursus [KOD].
 PENTAKSIRAN: [contoh: Kuiz 10%, Tugasan 1 15%, Tugasan 2 15%, Projek 20%, Ujian 10%, Peperiksaan Akhir 30%]
 SKALA GRED: [tampal skala gred UTM yang digunakan program anda]
@@ -1428,7 +1424,7 @@ SKALA GRED: [tampal skala gred UTM yang digunakan program anda]
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Buka <b>gemini.google.com</b> → <b>New chat</b> → klik <b>+</b> → <b>Canvas</b> (lihat <a href='../panduan/3-canvas.html'>Panduan 3</a>).</li><li>Tampal prompt di bawah. Tunggu 30–90 saat sehingga pratonton muncul.</li><li>Minta perubahan satu demi satu di sembang kiri, contohnya <i>besarkan tulisan</i> atau <i>tambah mod gelap</i>.</li><li>Terbitkan: <b>Share</b> untuk pautan, atau salin kod ke Google Sites atau GitHub Pages (lihat <a href='../panduan/6-canvas-ke-web.html'>Panduan 6</a>).</li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Penjana Kumpulan Rawak</h3></div><button class="copy-output" type="button" data-copy="bk-kumpulan-rawak"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Penjana Kumpulan Rawak</h3></div><button class="copy-output" type="button" data-copy="bk-kumpulan-rawak"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-kumpulan-rawak">Bina alat penjana kumpulan untuk kegunaan dalam kelas.
 1. Kotak teks untuk menampal senarai (satu nama atau ID setiap baris).
 2. Pilihan: bilangan kumpulan ATAU saiz kumpulan.
@@ -1450,7 +1446,7 @@ SKALA GRED: [tampal skala gred UTM yang digunakan program anda]
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Buka <b>gemini.google.com</b> → <b>New chat</b> → klik <b>+</b> → <b>Canvas</b> (lihat <a href='../panduan/3-canvas.html'>Panduan 3</a>).</li><li>Tampal prompt di bawah. Tunggu 30–90 saat sehingga pratonton muncul.</li><li>Minta perubahan satu demi satu di sembang kiri, contohnya <i>besarkan tulisan</i> atau <i>tambah mod gelap</i>.</li><li>Terbitkan: <b>Share</b> untuk pautan, atau salin kod ke Google Sites atau GitHub Pages (lihat <a href='../panduan/6-canvas-ke-web.html'>Panduan 6</a>).</li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Alat Kelas: Pemasa, Roda dan Kad Soalan</h3></div><button class="copy-output" type="button" data-copy="bk-alat-kelas"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Alat Kelas: Pemasa, Roda dan Kad Soalan</h3></div><button class="copy-output" type="button" data-copy="bk-alat-kelas"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-alat-kelas">Bina papan alat kelas dengan tiga tab, paparan besar untuk projektor:
 1. PEMASA: pilihan 1, 3, 5, 10 minit dan tetapan sendiri; bunyi dan warna berubah 30 saat terakhir.
 2. RODA PILIHAN: tampal senarai (nama kumpulan atau topik), putar untuk memilih secara rawak, buang item yang sudah dipilih.
@@ -1470,7 +1466,7 @@ Mod gelap, butang skrin penuh, tiada data disimpan.</pre>
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Buka <b>gemini.google.com</b> → <b>New chat</b> → klik <b>+</b> → <b>Canvas</b> (lihat <a href='../panduan/3-canvas.html'>Panduan 3</a>).</li><li>Tampal prompt di bawah. Tunggu 30–90 saat sehingga pratonton muncul.</li><li>Minta perubahan satu demi satu di sembang kiri, contohnya <i>besarkan tulisan</i> atau <i>tambah mod gelap</i>.</li><li>Terbitkan: <b>Share</b> untuk pautan, atau salin kod ke Google Sites atau GitHub Pages (lihat <a href='../panduan/6-canvas-ke-web.html'>Panduan 6</a>).</li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Peta Konsep atau Garis Masa Interaktif</h3></div><button class="copy-output" type="button" data-copy="bk-peta-konsep"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Peta Konsep atau Garis Masa Interaktif</h3></div><button class="copy-output" type="button" data-copy="bk-peta-konsep"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-peta-konsep">Bina peta konsep interaktif untuk kursus [KOD].
 TOPIK DAN HUBUNGAN: [tampal senarai topik, atau lampirkan Rancangan Kursus]
 • Nod bagi setiap topik, berwarna mengikut CLO.
@@ -1492,7 +1488,7 @@ ATAU (garis masa): paparkan peristiwa penting dalam bidang [BIDANG] dari [tahun]
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Buka <b>gemini.google.com</b> → <b>New chat</b> → klik <b>+</b> → <b>Canvas</b> (lihat <a href='../panduan/3-canvas.html'>Panduan 3</a>).</li><li>Tampal prompt di bawah. Tunggu 30–90 saat sehingga pratonton muncul.</li><li>Minta perubahan satu demi satu di sembang kiri, contohnya <i>besarkan tulisan</i> atau <i>tambah mod gelap</i>.</li><li>Terbitkan: <b>Share</b> untuk pautan, atau salin kod ke Google Sites atau GitHub Pages (lihat <a href='../panduan/6-canvas-ke-web.html'>Panduan 6</a>).</li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Aplikasi Kad Imbas dan Kuiz Kendiri</h3></div><button class="copy-output" type="button" data-copy="bk-kad-imbas"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Aplikasi Kad Imbas dan Kuiz Kendiri</h3></div><button class="copy-output" type="button" data-copy="bk-kad-imbas"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-kad-imbas">Bina aplikasi kad imbas untuk kursus [KOD] berdasarkan nota yang dilampirkan.
 1. Hasilkan 30 kad (istilah di depan, definisi dan contoh di belakang).
 2. Klik untuk menterbalikkan kad. Butang &quot;Saya tahu&quot; dan &quot;Ulang lagi&quot;.
@@ -1513,7 +1509,7 @@ ATAU (garis masa): paparkan peristiwa penting dalam bidang [BIDANG] dari [tahun]
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Buka <b>gemini.google.com</b> → <b>New chat</b> → klik <b>+</b> → <b>Canvas</b> (lihat <a href='../panduan/3-canvas.html'>Panduan 3</a>).</li><li>Tampal prompt di bawah. Tunggu 30–90 saat sehingga pratonton muncul.</li><li>Minta perubahan satu demi satu di sembang kiri, contohnya <i>besarkan tulisan</i> atau <i>tambah mod gelap</i>.</li><li>Terbitkan: <b>Share</b> untuk pautan, atau salin kod ke Google Sites atau GitHub Pages (lihat <a href='../panduan/6-canvas-ke-web.html'>Panduan 6</a>).</li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Infografik Topik</h3></div><button class="copy-output" type="button" data-copy="bk-infografik"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Infografik Topik</h3></div><button class="copy-output" type="button" data-copy="bk-infografik"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-infografik">Bina infografik satu halaman (nisbah A4 menegak, mesra cetak) untuk Topik [X] kursus [KOD], berdasarkan nota yang dilampirkan.
 • Tajuk dan satu ayat &quot;kenapa topik ini penting&quot;.
 • 4–5 konsep utama dengan ikon ringkas.
@@ -1534,7 +1530,7 @@ ATAU (garis masa): paparkan peristiwa penting dalam bidang [BIDANG] dari [tahun]
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Buka <b>gemini.google.com</b> → <b>New chat</b> → klik <b>+</b> → <b>Canvas</b> (lihat <a href='../panduan/3-canvas.html'>Panduan 3</a>).</li><li>Tampal prompt di bawah. Tunggu 30–90 saat sehingga pratonton muncul.</li><li>Minta perubahan satu demi satu di sembang kiri, contohnya <i>besarkan tulisan</i> atau <i>tambah mod gelap</i>.</li><li>Terbitkan: <b>Share</b> untuk pautan, atau salin kod ke Google Sites atau GitHub Pages (lihat <a href='../panduan/6-canvas-ke-web.html'>Panduan 6</a>).</li><li>Semak kriteria penilaian dan jumlah markah dengan jawatankuasa sebelum diterbitkan.</li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Laman Pertandingan atau Program</h3></div><button class="copy-output" type="button" data-copy="bk-laman-pertandingan"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Laman Pertandingan atau Program</h3></div><button class="copy-output" type="button" data-copy="bk-laman-pertandingan"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-laman-pertandingan">Bina laman web satu halaman untuk [NAMA PERTANDINGAN / PROGRAM], anjuran [FAKULTI / UNIT], Universiti Teknologi Malaysia.
 BAHAGIAN
 1. Tentang: objektif, sasaran peserta, tarikh dan tempat.
@@ -1558,7 +1554,7 @@ Warna marun dan emas, mesra telefon, satu fail HTML. Tandakan [ISI] untuk maklum
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Buka <b>gemini.google.com</b> → <b>New chat</b> → klik <b>+</b> → <b>Canvas</b> (lihat <a href='../panduan/3-canvas.html'>Panduan 3</a>).</li><li>Tampal prompt di bawah. Tunggu 30–90 saat sehingga pratonton muncul.</li><li>Minta perubahan satu demi satu di sembang kiri, contohnya <i>besarkan tulisan</i> atau <i>tambah mod gelap</i>.</li><li>Terbitkan: <b>Share</b> untuk pautan, atau salin kod ke Google Sites atau GitHub Pages (lihat <a href='../panduan/6-canvas-ke-web.html'>Panduan 6</a>).</li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Penjejak Kemajuan Pelajar dengan Eksport</h3></div><button class="copy-output" type="button" data-copy="bk-penjejak-kemajuan"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Penjejak Kemajuan Pelajar dengan Eksport</h3></div><button class="copy-output" type="button" data-copy="bk-penjejak-kemajuan"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-penjejak-kemajuan">Bina penjejak kemajuan untuk [PROSES, contohnya penulisan Bab 3 Metodologi / PSM 1 / projek akhir] bagi pelajar [PROGRAM].
 LANGKAH: [senarai 8–12 langkah, dikumpulkan dalam 3–4 fasa]
 1. Setiap langkah: tanda selesai, ruang nota pendek, dan pautan panduan (pilihan).
@@ -1581,7 +1577,7 @@ LANGKAH: [senarai 8–12 langkah, dikumpulkan dalam 3–4 fasa]
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Buka <b>gemini.google.com</b> → <b>New chat</b> → klik <b>+</b> → <b>Canvas</b> (lihat <a href='../panduan/3-canvas.html'>Panduan 3</a>).</li><li>Tampal prompt di bawah. Dashboard dibina <b>kosong</b>, dan data dimuat naik semasa digunakan.</li><li>Klik <b>Muat Data Contoh</b> untuk menguji dengan data rekaan, atau muat naik CSV tanpa nama anda.</li><li>Semak satu atau dua angka secara manual dalam Sheets untuk memastikan pengiraan betul.</li><li>Simpan pautan untuk kegunaan sendiri, atau terbitkan (lihat <a href='../panduan/6-canvas-ke-web.html'>Panduan 6</a>). Data tidak tersimpan dalam pautan.</li><li>Uji dengan fail <a href='../assets/data/cqi-scst1133-dummy.csv' download>cqi-scst1133-dummy.csv</a>. Jawapan yang betul: CLO3 = 38.3% mencapai ambang 50%.</li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Dashboard Pencapaian CLO</h3></div><button class="copy-output" type="button" data-copy="bk-dash-clo"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Dashboard Pencapaian CLO</h3></div><button class="copy-output" type="button" data-copy="bk-dash-clo"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-dash-clo">Bina dashboard interaktif dalam Bahasa Melayu untuk analisis pencapaian CLO.
 1. Pengguna memuat naik fail CSV (lajur: ID, CLO1, CLO2, … dalam peratus).
 2. Tetapan: ambang lulus (lalai 50%) dan sasaran (lalai 60% pelajar mencapai ambang).
@@ -1608,7 +1604,7 @@ PERATURAN DATA
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Buka <b>gemini.google.com</b> → <b>New chat</b> → klik <b>+</b> → <b>Canvas</b> (lihat <a href='../panduan/3-canvas.html'>Panduan 3</a>).</li><li>Tampal prompt di bawah. Dashboard dibina <b>kosong</b>, dan data dimuat naik semasa digunakan.</li><li>Klik <b>Muat Data Contoh</b> untuk menguji dengan data rekaan, atau muat naik CSV tanpa nama anda.</li><li>Semak satu atau dua angka secara manual dalam Sheets untuk memastikan pengiraan betul.</li><li>Simpan pautan untuk kegunaan sendiri, atau terbitkan (lihat <a href='../panduan/6-canvas-ke-web.html'>Panduan 6</a>). Data tidak tersimpan dalam pautan.</li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Dashboard Amaran Awal</h3></div><button class="copy-output" type="button" data-copy="bk-dash-amaran-awal"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Dashboard Amaran Awal</h3></div><button class="copy-output" type="button" data-copy="bk-dash-amaran-awal"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-dash-amaran-awal">Bina dashboard amaran awal untuk kegunaan pensyarah sahaja.
 1. Muat naik CSV: ID, Kehadiran (%), Purata_Kuiz (%), Tugasan_Lewat (bilangan), Log_Masuk_eLearning (bilangan).
 2. Tetapan ambang untuk setiap penunjuk (contoh lalai: kehadiran &lt; 80%, kuiz &lt; 50%, lewat ≥ 2).
@@ -1634,7 +1630,7 @@ PERATURAN DATA
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Buka <b>gemini.google.com</b> → <b>New chat</b> → klik <b>+</b> → <b>Canvas</b> (lihat <a href='../panduan/3-canvas.html'>Panduan 3</a>).</li><li>Tampal prompt di bawah. Dashboard dibina <b>kosong</b>, dan data dimuat naik semasa digunakan.</li><li>Klik <b>Muat Data Contoh</b> untuk menguji dengan data rekaan, atau muat naik CSV tanpa nama anda.</li><li>Semak satu atau dua angka secara manual dalam Sheets untuk memastikan pengiraan betul.</li><li>Simpan pautan untuk kegunaan sendiri, atau terbitkan (lihat <a href='../panduan/6-canvas-ke-web.html'>Panduan 6</a>). Data tidak tersimpan dalam pautan.</li><li>Uji dengan fail <a href='../assets/data/kuiz-topik10-dummy.csv' download>kuiz-topik10-dummy.csv</a> (Q5–Q8 sepatutnya lemah).</li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Dashboard Analisis Item Kuiz</h3></div><button class="copy-output" type="button" data-copy="bk-dash-analisis-item"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Dashboard Analisis Item Kuiz</h3></div><button class="copy-output" type="button" data-copy="bk-dash-analisis-item"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-dash-analisis-item">Bina dashboard analisis item kuiz dalam Bahasa Melayu.
 1. Muat naik CSV: ID, Q1…Qn (1 = betul, 0 = salah).
 2. Kira indeks kesukaran p bagi setiap soalan, dan indeks diskriminasi D (27% teratas tolak 27% terbawah berdasarkan jumlah markah).
@@ -1660,7 +1656,7 @@ PERATURAN DATA
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Sediakan Google Sheets: ID/Kod, Tajuk ringkas, Bab semasa, Status bab (1–5), Pertemuan terakhir, Tarikh akhir seterusnya.</li><li>Muat turun sebagai CSV (<b>File → Download → CSV</b>).</li><li>Buka <b>gemini.google.com</b> → <b>New chat</b> → klik <b>+</b> → <b>Canvas</b> (lihat <a href='../panduan/3-canvas.html'>Panduan 3</a>).</li><li>Tampal prompt di bawah. Dashboard dibina <b>kosong</b>, dan data dimuat naik semasa digunakan.</li><li>Klik <b>Muat Data Contoh</b> untuk menguji dengan data rekaan, atau muat naik CSV tanpa nama anda.</li><li>Semak satu atau dua angka secara manual dalam Sheets untuk memastikan pengiraan betul.</li><li>Simpan pautan untuk kegunaan sendiri, atau terbitkan (lihat <a href='../panduan/6-canvas-ke-web.html'>Panduan 6</a>). Data tidak tersimpan dalam pautan.</li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Dashboard Kemajuan PSM atau Pascasiswazah</h3></div><button class="copy-output" type="button" data-copy="bk-dash-psm"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Dashboard Kemajuan PSM atau Pascasiswazah</h3></div><button class="copy-output" type="button" data-copy="bk-dash-psm"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-dash-psm">Bina dashboard penyeliaan untuk penyelia [PSM / Sarjana / PhD].
 1. Muat naik CSV: Kod, Tajuk, Bab_Semasa, Status_Bab1…Status_Bab5 (0 = belum, 1 = draf, 2 = disemak, 3 = lulus), Pertemuan_Terakhir (YYYY-MM-DD), Tarikh_Akhir.
 2. Bar kemajuan bagi setiap pelajar.
@@ -1685,7 +1681,7 @@ PERATURAN DATA
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Buka <b>gemini.google.com</b> → <b>New chat</b> → klik <b>+</b> → <b>Canvas</b> (lihat <a href='../panduan/3-canvas.html'>Panduan 3</a>).</li><li>Tampal prompt di bawah. Dashboard dibina <b>kosong</b>, dan data dimuat naik semasa digunakan.</li><li>Klik <b>Muat Data Contoh</b> untuk menguji dengan data rekaan, atau muat naik CSV tanpa nama anda.</li><li>Semak satu atau dua angka secara manual dalam Sheets untuk memastikan pengiraan betul.</li><li>Simpan pautan untuk kegunaan sendiri, atau terbitkan (lihat <a href='../panduan/6-canvas-ke-web.html'>Panduan 6</a>). Data tidak tersimpan dalam pautan.</li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Dashboard Beban Kerja Pensyarah</h3></div><button class="copy-output" type="button" data-copy="bk-dash-beban"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Dashboard Beban Kerja Pensyarah</h3></div><button class="copy-output" type="button" data-copy="bk-dash-beban"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-dash-beban">Bina dashboard beban kerja peribadi untuk pensyarah.
 1. Muat naik CSV: Minggu, Kategori (Pengajaran, Penyeliaan, Pentaksiran, Penyelidikan, Pentadbiran), Aktiviti, Jam, Tarikh_Akhir.
 2. Carta bar bertindan jam setiap minggu mengikut kategori, dengan garis jam sasaran (tetapan).
@@ -1710,7 +1706,7 @@ PERATURAN DATA
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Gunakan <b>Penganalisis Maklum Balas Pelajar</b> (fasa Pembangunan profesional) untuk mengelaskan komen kepada CSV: Tema, Sentimen, Komen_Parafrasa.</li><li>Simpan output sebagai CSV.</li><li>Buka <b>gemini.google.com</b> → <b>New chat</b> → klik <b>+</b> → <b>Canvas</b> (lihat <a href='../panduan/3-canvas.html'>Panduan 3</a>).</li><li>Tampal prompt di bawah. Dashboard dibina <b>kosong</b>, dan data dimuat naik semasa digunakan.</li><li>Klik <b>Muat Data Contoh</b> untuk menguji dengan data rekaan, atau muat naik CSV tanpa nama anda.</li><li>Semak satu atau dua angka secara manual dalam Sheets untuk memastikan pengiraan betul.</li><li>Simpan pautan untuk kegunaan sendiri, atau terbitkan (lihat <a href='../panduan/6-canvas-ke-web.html'>Panduan 6</a>). Data tidak tersimpan dalam pautan.</li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Dashboard Maklum Balas Pelajar</h3></div><button class="copy-output" type="button" data-copy="bk-dash-maklum-balas"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Dashboard Maklum Balas Pelajar</h3></div><button class="copy-output" type="button" data-copy="bk-dash-maklum-balas"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-dash-maklum-balas">Bina dashboard maklum balas pelajar dalam Bahasa Melayu.
 1. Muat naik CSV: Tema, Sentimen (Positif, Neutral, Negatif), Komen_Parafrasa.
 2. Carta bar bertindan bilangan komen bagi setiap tema mengikut sentimen.
@@ -1735,7 +1731,7 @@ PERATURAN DATA
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Buka <b>gemini.google.com</b> → <b>New chat</b> → klik <b>+</b> → <b>Canvas</b> (lihat <a href='../panduan/3-canvas.html'>Panduan 3</a>).</li><li>Tampal prompt di bawah. Dashboard dibina <b>kosong</b>, dan data dimuat naik semasa digunakan.</li><li>Klik <b>Muat Data Contoh</b> untuk menguji dengan data rekaan, atau muat naik CSV tanpa nama anda.</li><li>Semak satu atau dua angka secara manual dalam Sheets untuk memastikan pengiraan betul.</li><li>Simpan pautan untuk kegunaan sendiri, atau terbitkan (lihat <a href='../panduan/6-canvas-ke-web.html'>Panduan 6</a>). Data tidak tersimpan dalam pautan.</li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Dashboard Kemajuan Peribadi Pelajar</h3></div><button class="copy-output" type="button" data-copy="bk-dash-pelajar"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Dashboard Kemajuan Peribadi Pelajar</h3></div><button class="copy-output" type="button" data-copy="bk-dash-pelajar"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-dash-pelajar">Bina dashboard kemajuan peribadi untuk pelajar kursus [KOD].
 PENTAKSIRAN DAN PEMETAAN CLO: [contoh: Kuiz 1 (CLO1, 5%), Tugasan 1 (CLO2, 15%), …]
 1. Pelajar memasukkan markah sendiri bagi setiap pentaksiran.
@@ -1757,7 +1753,7 @@ PENTAKSIRAN DAN PEMETAAN CLO: [contoh: Kuiz 1 (CLO1, 5%), Tugasan 1 (CLO2, 15%),
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Buka <b>gemini.google.com</b> → <b>New chat</b> → klik <b>+</b> → <b>Canvas</b> (lihat <a href='../panduan/3-canvas.html'>Panduan 3</a>).</li><li>Tampal prompt di bawah. Dashboard dibina <b>kosong</b>, dan data dimuat naik semasa digunakan.</li><li>Klik <b>Muat Data Contoh</b> untuk menguji dengan data rekaan, atau muat naik CSV tanpa nama anda.</li><li>Semak satu atau dua angka secara manual dalam Sheets untuk memastikan pengiraan betul.</li><li>Simpan pautan untuk kegunaan sendiri, atau terbitkan (lihat <a href='../panduan/6-canvas-ke-web.html'>Panduan 6</a>). Data tidak tersimpan dalam pautan.</li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Dashboard Perbandingan Seksyen</h3></div><button class="copy-output" type="button" data-copy="bk-dash-seksyen"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Dashboard Perbandingan Seksyen</h3></div><button class="copy-output" type="button" data-copy="bk-dash-seksyen"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-dash-seksyen">Bina dashboard perbandingan seksyen untuk penyelaras kursus [KOD].
 1. Muat naik CSV: Seksyen, ID, Komponen1…KomponenN, Jumlah.
 2. Carta kotak (box plot) jumlah markah mengikut seksyen.
@@ -1783,7 +1779,7 @@ PERATURAN DATA
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Buka fail markah (versi salinan, tanpa nama) dalam Google Sheets.</li><li>Klik ikon <b>Gemini ✦</b> di penjuru kanan atas untuk membuka panel sisi (jika tersedia dalam akaun anda).</li><li>Tampal prompt di bawah. Semak formula yang dicadangkan sebelum dimasukkan.</li><li>Jika panel Gemini tiada, tampal prompt di gemini.google.com dan minta formula sahaja.</li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Pembersih Fail Markah</h3></div><button class="copy-output" type="button" data-copy="bk-pembersih-markah"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Pembersih Fail Markah</h3></div><button class="copy-output" type="button" data-copy="bk-pembersih-markah"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-pembersih-markah">Fail ini mengandungi markah pelajar kursus [KOD]. Lajur: [senarai lajur dan markah penuh].
 1. Cadangkan formula untuk lajur Jumlah berdasarkan pemberat: [pemberat].
 2. Cadangkan formula untuk lajur Gred berdasarkan skala: [skala gred].
@@ -1804,7 +1800,7 @@ Terangkan setiap formula dalam satu ayat.</pre>
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Buka <b>forms.google.com</b> → <b>Blank form</b>. Jika ada pilihan <b>Help me create a form</b> (Gemini), tampal prompt di sana.</li><li>Jika tiada, tampal prompt di gemini.google.com, kemudian salin soalan ke Forms.</li><li>Untuk kuiz: <b>Settings → Make this a quiz</b>, kemudian tetapkan kunci jawapan.</li><li>Pratonton, kemudian kongsi pautan melalui UTM e-Learning.</li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Pembina Borang</h3></div><button class="copy-output" type="button" data-copy="bk-pembina-borang"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Pembina Borang</h3></div><button class="copy-output" type="button" data-copy="bk-pembina-borang"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-pembina-borang">Cipta borang [maklum balas pertengahan semester / kuiz pra-kelas Topik X] untuk pelajar kursus [KOD].
 • [8] soalan. Campuran skala 1–5, aneka pilihan dan satu soalan terbuka.
 • Bahasa mudah, dwibahasa (BM/BI) dalam satu soalan.
@@ -1824,7 +1820,7 @@ Terangkan setiap formula dalam satu ayat.</pre>
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Buka fail Google Sheets berkaitan, kemudian <b>Extensions → Apps Script</b>.</li><li>Minta Gemini menulis skrip dengan prompt di bawah. Salin kod, tampal di editor Apps Script (gantikan kod asal), dan klik <b>Save</b>.</li><li>Klik <b>Run</b>. Kali pertama, Google meminta kebenaran. Baca senarai kebenaran, kemudian luluskan sendiri.</li><li>Uji dahulu dengan emel dan data anda sendiri sebelum digunakan sebenar.</li><li>Untuk automatik: di Apps Script klik <b>Triggers (⏰) → Add Trigger</b>, pilih fungsi, <b>Time-driven</b>, harian.</li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Emel Peringatan Automatik</h3></div><button class="copy-output" type="button" data-copy="bk-emel-peringatan"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Emel Peringatan Automatik</h3></div><button class="copy-output" type="button" data-copy="bk-emel-peringatan"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-emel-peringatan">Tulis Google Apps Script untuk Google Sheets yang menghantar emel peringatan tarikh akhir.
 STRUKTUR SHEETS
 • Tab &quot;Tugasan&quot;: Nama_Tugasan, Tarikh_Akhir (tarikh), Pautan.
@@ -1849,7 +1845,7 @@ KEPERLUAN
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Sediakan templat sijil dalam Google Slides dengan teks <code>{{NAMA}}</code>, <code>{{PROGRAM}}</code>, <code>{{TARIKH}}</code>.</li><li>Sediakan Sheets: Nama, Emel, Program, Tarikh.</li><li>Buka fail Google Sheets berkaitan, kemudian <b>Extensions → Apps Script</b>.</li><li>Minta Gemini menulis skrip dengan prompt di bawah. Salin kod, tampal di editor Apps Script (gantikan kod asal), dan klik <b>Save</b>.</li><li>Klik <b>Run</b>. Kali pertama, Google meminta kebenaran. Baca senarai kebenaran, kemudian luluskan sendiri.</li><li>Uji dahulu dengan emel dan data anda sendiri sebelum digunakan sebenar.</li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Penjana Sijil Penyertaan</h3></div><button class="copy-output" type="button" data-copy="bk-sijil-automatik"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Penjana Sijil Penyertaan</h3></div><button class="copy-output" type="button" data-copy="bk-sijil-automatik"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-sijil-automatik">Tulis Google Apps Script yang menjana sijil PDF daripada templat Google Slides.
 INPUT
 • ID templat Slides: [ID] (teks {{NAMA}}, {{PROGRAM}}, {{TARIKH}}).
@@ -1874,7 +1870,7 @@ KEPERLUAN
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Sediakan Sheets: Kumpulan, Emel_Ahli (dipisahkan koma).</li><li>Buka fail Google Sheets berkaitan, kemudian <b>Extensions → Apps Script</b>.</li><li>Minta Gemini menulis skrip dengan prompt di bawah. Salin kod, tampal di editor Apps Script (gantikan kod asal), dan klik <b>Save</b>.</li><li>Klik <b>Run</b>. Kali pertama, Google meminta kebenaran. Baca senarai kebenaran, kemudian luluskan sendiri.</li><li>Uji dahulu dengan emel dan data anda sendiri sebelum digunakan sebenar.</li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Penyedia Folder Tugasan Kumpulan</h3></div><button class="copy-output" type="button" data-copy="bk-folder-tugasan"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Penyedia Folder Tugasan Kumpulan</h3></div><button class="copy-output" type="button" data-copy="bk-folder-tugasan"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-folder-tugasan">Tulis Google Apps Script yang mencipta folder tugasan kumpulan.
 INPUT: Sheets aktif dengan lajur Kumpulan, Emel_Ahli (dipisahkan koma). ID folder induk: [ID].
 1. Bagi setiap kumpulan, cipta folder &quot;[KOD]_&lt;Kumpulan&gt;&quot; dalam folder induk jika belum wujud.
@@ -1896,7 +1892,7 @@ INPUT: Sheets aktif dengan lajur Kumpulan, Emel_Ahli (dipisahkan koma). ID folde
           <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Pastikan Gemini disambungkan kepada Google Workspace: <b>Settings → Apps → Google Workspace</b> (lihat <a href='../panduan/5-workspace.html'>Panduan 5</a>).</li><li>Tampal prompt pada setiap hari Ahad atau Isnin.</li><li>Semak dan salin ke ruang pengumuman UTM e-Learning.</li></ol></div>
           
       <div class="notebook-config-prompt">
-        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT / ARAHAN SEDIA SALIN</p><h3>Draf Pengumuman Mingguan</h3></div><button class="copy-output" type="button" data-copy="bk-pengumuman-mingguan"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Draf Pengumuman Mingguan</h3></div><button class="copy-output" type="button" data-copy="bk-pengumuman-mingguan"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
 <pre id="bk-pengumuman-mingguan">Berdasarkan @Google Drive [Rancangan Kursus / jadual kursus], draf pengumuman Minggu [X] untuk pelajar kursus [KOD]:
 • Topik minggu ini dan satu ayat kenapa ia penting.
 • Bahan yang perlu dibaca sebelum kelas.
@@ -1905,6 +1901,343 @@ INPUT: Sheets aktif dengan lajur Kumpulan, Emel_Ahli (dipisahkan koma). ID folde
 Maksimum 120 perkataan, dwibahasa (BM kemudian BI), nada mesra dan profesional.</pre>
       </div>
           
+        </div>
+      </details></div>
+    <div class="bk-sec" data-sec="elearn"><h2 class="bk-sec-t"><i data-lucide="graduation-cap"></i> UTM e-Learning (Moodle) <span>10</span></h2>
+      <details class="bk-card" id="el-calculated" data-fasa="elearn" data-alat="moodle" data-tahap="separa" data-q="soalan pengiraan nilai rawak (calculated simple) satu soalan pengiraan yang memberi nombor berbeza kepada setiap pelajar, supaya jawapan tidak boleh disalin antara rakan. utm e-learning + gemini">
+        <summary>
+          <span class="bk-num">79</span>
+          <span class="bk-head"><b>Soalan Pengiraan Nilai Rawak (Calculated simple)</b><small>Satu soalan pengiraan yang memberi nombor berbeza kepada setiap pelajar, supaya jawapan tidak boleh disalin antara rakan.</small></span>
+          <span class="bk-meta"><span class="bk-chip t-separa">🟢 Separa agentic</span><span class="bk-chip">UTM e-Learning + Gemini</span><span class="bk-chip">⏱ 15 min</span></span>
+        </summary>
+        <div class="bk-body">
+          <div class="bk-mula"><i data-lucide="play-circle"></i><div><b>Cuba dahulu dalam 5 minit</b><p>Ikut langkah 2–9 dengan nilai siap ini: <b>A</b> <code>Satu perintang {R} Ω dialiri arus {I} A. Kira voltan merentasi perintang.</code> · <b>B</b> <code>{I}*{R}</code> · <b>C</b> Tolerance 0.01, Relative, 2 tempat perpuluhan, unit V · <b>D</b> I: 0.5–2.0 (1 tempat perpuluhan), R: 10–100 (0 tempat perpuluhan).</p></div></div><div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Buka <b>gemini.google.com</b> (akaun UTM) → <b>New chat</b> → tampal <b>Prompt Utama</b> dan isi [kurungan]. Gemini memberi 6 bahagian (A–F) yang disusun mengikut urutan borang Moodle.</li><li>UTM e-Learning → kursus → <b>More → Question bank</b> → <b>Create a new question</b> → <b>Calculated simple</b> → <b>Add</b>.</li><li>Isi <b>Question name</b>. Tampal bahagian <b>A</b> ke <b>Question text</b>.</li><li>Tampal bahagian <b>B</b> ke <b>Answer 1 formula</b>. Tetapkan <b>Grade</b> 100%, kemudian <b>Tolerance ±</b>, <b>Type</b> dan <b>Answer display</b> mengikut bahagian <b>C</b>.</li><li>Klik butang <b>Find the wildcards {x..} present in the correct answer formulas</b> (di bawah bahagian jawapan).</li><li>Bagi setiap pemboleh ubah, isi <b>Min</b>, <b>Max</b> dan <b>Decimal places</b> daripada bahagian <b>D</b>.</li><li>Pilih <b>10</b> di sebelah butang <b>Generate</b>, klik <b>Generate</b>. Moodle memaparkan 10 set nilai dengan jawapan.</li><li>Bandingkan satu set dengan jadual semakan bahagian <b>E</b> menggunakan kalkulator. Jika sama, klik <b>Save changes</b>.</li><li>Masukkan ke kuiz: <b>Quiz → Questions → Add → from question bank</b>. Klik <b>Preview quiz</b> dua kali untuk melihat nombor berbeza.</li></ol></div>
+          
+      <div class="notebook-config-prompt">
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Soalan Pengiraan Nilai Rawak (Calculated simple)</h3></div><button class="copy-output" type="button" data-copy="bk-el-calculated"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+<pre id="bk-el-calculated">Saya mahu cipta soalan Moodle jenis &quot;Calculated simple&quot;.
+Kursus: [KOD – NAMA KURSUS], topik: [TOPIK], aras Bloom C3.
+Formula yang diuji: [FORMULA, contohnya V = I × R].
+
+Berikan jawapan dalam 6 bahagian bertajuk, mengikut urutan ini:
+A. QUESTION TEXT: soalan 2–3 ayat dalam konteks Malaysia. Pemboleh ubah ditulis dalam kurungan kerinting, huruf sahaja tanpa ruang, contohnya {I} dan {R}.
+B. ANSWER FORMULA: formula Moodle dengan pemboleh ubah yang sama, contohnya {I}*{R}. Gunakan * untuk darab, / untuk bahagi, pow(x,y), sqrt(x), pi().
+C. TETAPAN JAWAPAN: Tolerance (contohnya 0.01), Type (Relative), Answer display (bilangan tempat perpuluhan), Unit.
+D. JADUAL WILDCARD: Pemboleh ubah | Min | Max | Decimal places. Julat mesti realistik dan tidak memberi jawapan sifar atau negatif.
+E. JADUAL SEMAKAN: 2 set nilai contoh dengan jawapan dikira langkah demi langkah.
+F. GENERAL FEEDBACK: langkah penyelesaian ringkas menggunakan nama pemboleh ubah.</pre>
+      </div>
+      <div class="notebook-config-prompt">
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT SUSULAN</p><h3>Jika Moodle tidak menjumpai wildcard atau jawapan salah</h3></div><button class="copy-output" type="button" data-copy="bk-el-calculated-1"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+<pre id="bk-el-calculated-1">Saya cuba [import / simpan] dalam Moodle tetapi keluar mesej ralat ini:
+[tampal mesej ralat]
+
+Ini teks yang saya gunakan:
+[tampal teks]
+
+Kenal pasti punca ralat dan berikan semula versi yang telah dibetulkan sepenuhnya dalam satu blok kod.</pre>
+      </div>
+          <div class="alert" style="margin-top:14px"><i data-lucide="shield-alert"></i><p><b>Nota:</b> Semak sekurang-kurangnya satu jawapan dengan kalkulator sendiri. Hanya kebenaran pensyarah diperlukan. Cuba dahulu dalam kursus anda dan sembunyikan item ujian (<b>Hide on course page</b>), kemudian padam selepas selesai. Jika menu tidak kelihatan, hidupkan <b>Edit mode</b> di penjuru kanan atas. Label menu mungkin berbeza sedikit mengikut versi e-Learning.</p></div><p class="bk-rel"><i data-lucide="link"></i> Berkaitan: <a href="#simulasi-formula">Pembina Simulasi Formula</a></p>
+        </div>
+      </details>
+      <details class="bk-card" id="el-cloze" data-fasa="elearn" data-alat="moodle" data-tahap="separa" data-q="soalan cloze (isi tempat kosong) satu perenggan dengan beberapa tempat kosong (pilihan, perkataan dan nombor) dalam satu soalan. sesuai untuk konsep, istilah dan formula ringkas. utm e-learning + gemini">
+        <summary>
+          <span class="bk-num">80</span>
+          <span class="bk-head"><b>Soalan Cloze (Isi Tempat Kosong)</b><small>Satu perenggan dengan beberapa tempat kosong (pilihan, perkataan dan nombor) dalam satu soalan. Sesuai untuk konsep, istilah dan formula ringkas.</small></span>
+          <span class="bk-meta"><span class="bk-chip t-separa">🟢 Separa agentic</span><span class="bk-chip">UTM e-Learning + Gemini</span><span class="bk-chip">⏱ 10 min</span></span>
+        </summary>
+        <div class="bk-body">
+          <div class="bk-mula"><i data-lucide="play-circle"></i><div><b>Cuba dahulu dalam 5 minit</b><p>Muat turun <a href='../assets/data/elearning/cloze-contoh.txt' download>cloze-contoh.txt</a>, buka dengan Notepad, salin semua, dan ikut langkah 2–5. Moodle sepatutnya menjumpai <b>4</b> tempat kosong.</p></div></div><div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Buka <b>gemini.google.com</b> (akaun UTM) → <b>New chat</b> → tampal <b>Prompt Utama</b> dan isi [kurungan]. Salin <b>blok kod</b> sahaja.</li><li>UTM e-Learning → <b>More → Question bank → Create a new question</b> → <b>Embedded answers (Cloze)</b> → <b>Add</b>.</li><li>Isi <b>Question name</b>. Klik dalam <b>Question text</b> dan tampal sebagai teks biasa: <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>V</kbd> (Mac: <kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>V</kbd>).</li><li>Klik <b>Decode and verify the question text</b>. Moodle menyenaraikan setiap tempat kosong. Bilangannya mesti sama dengan jadual semakan Gemini.</li><li>Klik <b>Save changes</b>, kemudian ikon <b>Preview</b>. Cuba satu jawapan betul dan satu salah.</li><li>Jika Moodle memaparkan ralat, gunakan <b>Prompt Susulan</b> di bawah.</li></ol></div>
+          
+      <div class="notebook-config-prompt">
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Soalan Cloze (Isi Tempat Kosong)</h3></div><button class="copy-output" type="button" data-copy="bk-el-cloze"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+<pre id="bk-el-cloze">Tulis SATU soalan Moodle jenis Cloze (Embedded answers).
+Kursus: [KOD], topik: [TOPIK]. Bahan rujukan: [tampal nota ringkas atau senarai konsep].
+
+• Satu perenggan 4–5 ayat dengan 5 tempat kosong.
+• Gunakan HANYA tiga bentuk ini, salin sintaksnya dengan tepat:
+  {1:MULTICHOICE:=jawapan betul~pilihan salah~pilihan salah}
+  {1:SHORTANSWER:=jawapan~=ejaan alternatif}
+  {1:NUMERICAL:=nilai:toleransi}
+• Jangan gunakan aksara } # ~ / &quot; dalam jawapan.
+
+Output:
+1. Teks soalan dalam SATU blok kod (tiada teks lain dalam blok).
+2. Jadual semakan: No | Jenis | Jawapan betul.</pre>
+      </div>
+      <div class="notebook-config-prompt">
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT SUSULAN</p><h3>Jika Decode and verify menunjukkan ralat</h3></div><button class="copy-output" type="button" data-copy="bk-el-cloze-1"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+<pre id="bk-el-cloze-1">Saya cuba [import / simpan] dalam Moodle tetapi keluar mesej ralat ini:
+[tampal mesej ralat]
+
+Ini teks yang saya gunakan:
+[tampal teks]
+
+Kenal pasti punca ralat dan berikan semula versi yang telah dibetulkan sepenuhnya dalam satu blok kod.</pre>
+      </div>
+          <div class="alert" style="margin-top:14px"><i data-lucide="shield-alert"></i><p><b>Nota:</b> Hanya kebenaran pensyarah diperlukan. Cuba dahulu dalam kursus anda dan sembunyikan item ujian (<b>Hide on course page</b>), kemudian padam selepas selesai. Jika menu tidak kelihatan, hidupkan <b>Edit mode</b> di penjuru kanan atas. Label menu mungkin berbeza sedikit mengikut versi e-Learning.</p></div>
+        </div>
+      </details>
+      <details class="bk-card" id="el-h5p-drag" data-fasa="elearn" data-alat="moodle" data-tahap="separa" data-q="seret perkataan (h5p drag the words) aktiviti interaktif seret perkataan ke dalam teks untuk ulang kaji istilah dan konsep. utm e-learning + gemini">
+        <summary>
+          <span class="bk-num">81</span>
+          <span class="bk-head"><b>Seret Perkataan (H5P Drag the Words)</b><small>Aktiviti interaktif seret perkataan ke dalam teks untuk ulang kaji istilah dan konsep.</small></span>
+          <span class="bk-meta"><span class="bk-chip t-separa">🟢 Separa agentic</span><span class="bk-chip">UTM e-Learning + Gemini</span><span class="bk-chip">⏱ 15 min</span></span>
+        </summary>
+        <div class="bk-body">
+          <div class="bk-mula"><i data-lucide="play-circle"></i><div><b>Cuba dahulu dalam 5 minit</b><p>Muat turun <a href='../assets/data/elearning/h5p-drag-the-words-contoh.txt' download>h5p-drag-the-words-contoh.txt</a> dan ikut langkah 2–4 menggunakan ARAHAN dan TEKS dalam fail itu.</p></div></div><div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Buka <b>gemini.google.com</b> (akaun UTM) → <b>New chat</b> → tampal <b>Prompt Utama</b> dan isi [kurungan].</li><li>UTM e-Learning → kursus → <b>More → Content bank</b> → <b>Add</b> → <b>Drag the Words</b>.</li><li>Isi <b>Title</b>. Tampal <b>ARAHAN</b> ke <b>Task description</b> dan <b>TEKS</b> ke <b>Text field</b>. Perkataan jawapan sudah bertanda asterisk, contohnya <code>*pentaksiran*</code>.</li><li>Klik <b>Save</b>. Cuba aktiviti dalam paparan Content bank.</li><li>Kembali ke kursus → <b>Add an activity or resource</b> → <b>H5P</b> → di <b>Package file</b> klik ikon fail → <b>Content bank</b> → pilih aktiviti tadi → <b>Select this file</b>.</li><li>Klik <b>Save and display</b>.</li><li>Jika <b>Drag the Words</b> tiada dalam senarai Content bank, gunakan <b>Prompt Susulan</b> untuk jenis soalan kuiz <b>Drag and drop into text</b> (Question bank → Create a new question → Drag and drop into text).</li></ol></div>
+          
+      <div class="notebook-config-prompt">
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Seret Perkataan (H5P Drag the Words)</h3></div><button class="copy-output" type="button" data-copy="bk-el-h5p-drag"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+<pre id="bk-el-h5p-drag">Hasilkan kandungan H5P &quot;Drag the Words&quot; untuk kursus [KOD], topik [TOPIK], pelajar tahun [N].
+
+Output dalam DUA blok kod:
+Blok 1 – ARAHAN: satu ayat arahan dalam Bahasa Melayu.
+Blok 2 – TEKS: 4–6 ayat yang menerangkan konsep penting. Tandakan 6 perkataan jawapan dengan asterisk di kiri dan kanan, contohnya *pentaksiran*.
+
+Peraturan:
+• Setiap perkataan bertanda mesti unik.
+• Jangan letak tanda baca di dalam asterisk.
+• Satu perkataan atau frasa pendek sahaja dalam setiap pasangan asterisk.
+Selepas itu, senaraikan 6 jawapan untuk semakan saya.</pre>
+      </div>
+      <div class="notebook-config-prompt">
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT SUSULAN</p><h3>Alternatif: tukar kepada soalan Drag and drop into text</h3></div><button class="copy-output" type="button" data-copy="bk-el-h5p-drag-1"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+<pre id="bk-el-h5p-drag-1">Tukar teks H5P Drag the Words di bawah kepada format soalan Moodle &quot;Drag and drop into text&quot;.
+1. QUESTION TEXT: gantikan setiap *perkataan* dengan [[1]], [[2]] dan seterusnya mengikut urutan.
+2. CHOICES: senarai bernombor, Choice [1] = perkataan untuk [[1]] dan seterusnya. Semua dalam Group 1.
+3. Tambah 2 pilihan pengganggu (Choice [7] dan [8]) yang munasabah.
+
+TEKS:
+[tampal teks dengan *asterisk*]</pre>
+      </div>
+          <div class="alert" style="margin-top:14px"><i data-lucide="shield-alert"></i><p><b>Nota:</b> Hanya kebenaran pensyarah diperlukan. Cuba dahulu dalam kursus anda dan sembunyikan item ujian (<b>Hide on course page</b>), kemudian padam selepas selesai. Jika menu tidak kelihatan, hidupkan <b>Edit mode</b> di penjuru kanan atas. Label menu mungkin berbeza sedikit mengikut versi e-Learning.</p></div>
+        </div>
+      </details>
+      <details class="bk-card" id="el-glosari" data-fasa="elearn" data-alat="moodle" data-tahap="separa" data-q="glosari kursus (import sekali gus) masukkan 10–20 istilah kursus ke dalam aktiviti glossary sekali gus, tanpa menaip setiap entri. utm e-learning + gemini">
+        <summary>
+          <span class="bk-num">82</span>
+          <span class="bk-head"><b>Glosari Kursus (Import Sekali Gus)</b><small>Masukkan 10–20 istilah kursus ke dalam aktiviti Glossary sekali gus, tanpa menaip setiap entri.</small></span>
+          <span class="bk-meta"><span class="bk-chip t-separa">🟢 Separa agentic</span><span class="bk-chip">UTM e-Learning + Gemini</span><span class="bk-chip">⏱ 15 min</span></span>
+        </summary>
+        <div class="bk-body">
+          <div class="bk-mula"><i data-lucide="play-circle"></i><div><b>Cuba dahulu dalam 5 minit</b><p>Import terus fail <a href='../assets/data/elearning/glosari-contoh-DEMO1013.xml' download>glosari-contoh-DEMO1013.xml</a> menggunakan langkah 5–7. Anda akan nampak <b>10</b> istilah P&amp;P.</p></div></div><div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Muat turun fail templat <a href='../assets/data/elearning/glosari-contoh-DEMO1013.xml' download>glosari-contoh-DEMO1013.xml</a>. Fail ini sudah dalam format yang betul.</li><li>Buka <b>gemini.google.com</b> (akaun UTM) → <b>New chat</b> → tampal <b>Prompt Utama</b> dan isi [kurungan]. Gemini hanya menghasilkan blok <code>&lt;ENTRY&gt;</code>, jadi risiko ralat format lebih rendah.</li><li>Buka fail templat dengan <b>Notepad</b> (Windows) atau <b>TextEdit</b> dalam mod teks biasa (Mac). Padam semua blok dari <code>&lt;ENTRY&gt;</code> pertama hingga <code>&lt;/ENTRY&gt;</code> terakhir.</li><li>Tampal output Gemini di tempat yang sama, iaitu di antara <code>&lt;ENTRIES&gt;</code> dan <code>&lt;/ENTRIES&gt;</code>. Tukar <code>&lt;NAME&gt;</code> kepada nama glosari anda. Simpan sebagai <code>glosari.xml</code> (UTF-8).</li><li>UTM e-Learning → <b>Add an activity or resource → Glossary</b> → beri nama → <b>Save and display</b>.</li><li>Dalam glosari, buka menu tindakan (⋮ atau senarai di atas) → <b>Import entries</b>. Pilih <code>glosari.xml</code>, <b>Destination: Current glossary</b> → <b>Submit</b>.</li><li>Moodle memaparkan bilangan entri yang diimport. Buka beberapa entri untuk semakan.</li><li>Jika import gagal, gunakan <b>Prompt Susulan</b>.</li></ol></div>
+          
+      <div class="notebook-config-prompt">
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Glosari Kursus (Import Sekali Gus)</h3></div><button class="copy-output" type="button" data-copy="bk-el-glosari"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+<pre id="bk-el-glosari">Hasilkan entri glosari Moodle untuk kursus [KOD] daripada nota yang saya tampal di bawah.
+Pilih [15] istilah paling penting.
+
+Untuk SETIAP istilah, output tepat seperti ini (satu blok bagi setiap istilah):
+&lt;ENTRY&gt;
+&lt;CONCEPT&gt;Istilah dalam Bahasa Melayu&lt;/CONCEPT&gt;
+&lt;DEFINITION&gt;&amp;lt;p&amp;gt;Definisi 1–2 ayat. (Istilah Bahasa Inggeris)&amp;lt;/p&amp;gt;&lt;/DEFINITION&gt;
+&lt;FORMAT&gt;1&lt;/FORMAT&gt;
+&lt;USEDYNALINK&gt;0&lt;/USEDYNALINK&gt;
+&lt;CASESENSITIVE&gt;0&lt;/CASESENSITIVE&gt;
+&lt;FULLMATCH&gt;0&lt;/FULLMATCH&gt;
+&lt;TEACHERENTRY&gt;1&lt;/TEACHERENTRY&gt;
+&lt;/ENTRY&gt;
+
+Peraturan:
+• Jangan gunakan aksara &amp; &lt; &gt; dalam teks. Tulis &quot;dan&quot; untuk &amp;.
+• Kekalkan &amp;lt;p&amp;gt; dan &amp;lt;/p&amp;gt; seperti dalam contoh.
+• Output semua blok &lt;ENTRY&gt; dalam SATU blok kod sahaja, tanpa teks lain.
+
+NOTA:
+[tampal nota kuliah atau senarai istilah]</pre>
+      </div>
+      <div class="notebook-config-prompt">
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT SUSULAN</p><h3>Jika import glosari gagal</h3></div><button class="copy-output" type="button" data-copy="bk-el-glosari-1"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+<pre id="bk-el-glosari-1">Saya cuba [import / simpan] dalam Moodle tetapi keluar mesej ralat ini:
+[tampal mesej ralat]
+
+Ini teks yang saya gunakan:
+[tampal teks]
+
+Kenal pasti punca ralat dan berikan semula versi yang telah dibetulkan sepenuhnya dalam satu blok kod.</pre>
+      </div>
+          <div class="alert" style="margin-top:14px"><i data-lucide="shield-alert"></i><p><b>Nota:</b> Hanya kebenaran pensyarah diperlukan. Cuba dahulu dalam kursus anda dan sembunyikan item ujian (<b>Hide on course page</b>), kemudian padam selepas selesai. Jika menu tidak kelihatan, hidupkan <b>Edit mode</b> di penjuru kanan atas. Label menu mungkin berbeza sedikit mengikut versi e-Learning.</p></div>
+        </div>
+      </details>
+      <details class="bk-card" id="el-kumpulan" data-fasa="elearn" data-alat="moodle" data-tahap="separa" data-q="kumpulan projek (import csv) cipta banyak kumpulan sekali gus dengan nama dan tema projek, untuk tugasan berkumpulan dan forum kumpulan. utm e-learning + gemini">
+        <summary>
+          <span class="bk-num">83</span>
+          <span class="bk-head"><b>Kumpulan Projek (Import CSV)</b><small>Cipta banyak kumpulan sekali gus dengan nama dan tema projek, untuk tugasan berkumpulan dan forum kumpulan.</small></span>
+          <span class="bk-meta"><span class="bk-chip t-separa">🟢 Separa agentic</span><span class="bk-chip">UTM e-Learning + Gemini</span><span class="bk-chip">⏱ 10 min</span></span>
+        </summary>
+        <div class="bk-body">
+          <div class="bk-mula"><i data-lucide="play-circle"></i><div><b>Cuba dahulu dalam 5 minit</b><p>Import <a href='../assets/data/elearning/kumpulan-contoh.csv' download>kumpulan-contoh.csv</a> menggunakan langkah 4. Anda akan nampak <b>8</b> kumpulan. Padam selepas mencuba: pilih semua kumpulan → <b>Delete selected group</b>.</p></div></div><div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li><b>Kumpulan rawak tanpa fail?</b> Guna cara paling mudah: <b>Participants</b> → menu di atas → <b>Groups</b> → <b>Auto-create groups</b> → pilih bilangan kumpulan → <b>Allocate members: Random</b> → <b>Submit</b>. Langkah di bawah hanya untuk kumpulan bernama dengan tema.</li><li>Buka <b>gemini.google.com</b> (akaun UTM) → <b>New chat</b> → tampal <b>Prompt Utama</b> dan isi [kurungan].</li><li>Salin blok kod ke <b>Notepad</b> (bukan Excel, supaya format tidak berubah). Simpan sebagai <code>kumpulan.csv</code>, pengekodan UTF-8.</li><li>UTM e-Learning → <b>Participants</b> → menu di atas → <b>Groups</b> → <b>Import groups</b> → pilih fail → <b>Import groups</b>.</li><li>Masukkan ahli: klik satu kumpulan → <b>Add/remove users</b> → pilih pelajar di kanan → <b>Add</b>. Ulang bagi setiap kumpulan.</li><li>Gunakan dalam Assignment atau Forum: <b>Settings → Common module settings → Group mode: Separate groups</b>. Untuk tugasan, tandakan juga <b>Group submission settings → Students submit in groups: Yes</b>.</li></ol></div>
+          
+      <div class="notebook-config-prompt">
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Kumpulan Projek (Import CSV)</h3></div><button class="copy-output" type="button" data-copy="bk-el-kumpulan"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+<pre id="bk-el-kumpulan">Hasilkan fail CSV untuk Moodle &quot;Import groups&quot;.
+Kursus: [KOD], seksyen: [XX], bilangan kumpulan: [8].
+Tema projek: [senarai tema, atau minta Gemini cadangkan tema sesuai dengan topik X].
+
+Format TEPAT:
+• Baris pertama: groupname,description,groupidnumber
+• groupname: Kumpulan 01, Kumpulan 02, …
+• description: tema projek kumpulan (tanpa koma)
+• groupidnumber: [KOD]-[XX]-K01, [KOD]-[XX]-K02, … (mesti unik)
+
+Output CSV sahaja dalam satu blok kod.</pre>
+      </div>
+          <div class="alert" style="margin-top:14px"><i data-lucide="shield-alert"></i><p><b>Nota:</b> Import groups mencipta kumpulan sahaja, bukan memasukkan ahli. Hanya kebenaran pensyarah diperlukan. Cuba dahulu dalam kursus anda dan sembunyikan item ujian (<b>Hide on course page</b>), kemudian padam selepas selesai. Jika menu tidak kelihatan, hidupkan <b>Edit mode</b> di penjuru kanan atas. Label menu mungkin berbeza sedikit mengikut versi e-Learning.</p></div>
+        </div>
+      </details>
+      <details class="bk-card" id="el-lesson" data-fasa="elearn" data-alat="moodle" data-tahap="agentic" data-q="lesson senario membuat keputusan senario interaktif: pelajar membuat tiga keputusan. pilihan salah memaparkan akibatnya dan pelajar mencuba semula; pilihan betul membawa ke situasi seterusnya. utm e-learning + gemini">
+        <summary>
+          <span class="bk-num">84</span>
+          <span class="bk-head"><b>Lesson Senario Membuat Keputusan</b><small>Senario interaktif: pelajar membuat tiga keputusan. Pilihan salah memaparkan akibatnya dan pelajar mencuba semula; pilihan betul membawa ke situasi seterusnya.</small></span>
+          <span class="bk-meta"><span class="bk-chip t-agentic">🟠 Agentic</span><span class="bk-chip">UTM e-Learning + Gemini</span><span class="bk-chip">⏱ 25 min</span></span>
+        </summary>
+        <div class="bk-body">
+          <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Buka <b>gemini.google.com</b> (akaun UTM) → <b>New chat</b> → tampal <b>Prompt Utama</b> dan isi [kurungan]. Gemini memberi 5 halaman dalam urutan yang perlu dicipta.</li><li>UTM e-Learning → <b>Add an activity or resource → Lesson</b> → beri nama → <b>Save and display</b>.</li><li>Halaman 1: klik <b>Add a content page</b>. Tampal <b>Page title</b> dan <b>Page contents</b>. Di <b>Content 1</b>, tulis <i>Mula</i> dan pilih <b>Jump: Next page</b>. <b>Save page</b>.</li><li>Halaman 2–4: di paparan <b>Edit</b> (pilih <b>Expanded</b>), di bawah halaman terakhir klik <b>Add a question page here</b> → <b>Multichoice</b> → <b>Add a question page</b>.</li><li>Tampal tajuk dan senario. Untuk <b>Answer 1</b> (betul): tampal pilihan dan Response, <b>Jump: Next page</b>. Untuk <b>Answer 2</b> dan <b>3</b> (salah): tampal pilihan dan Response (akibat), <b>Jump: This page</b>. Moodle menganggap jawapan yang ke halaman seterusnya sebagai betul. <b>Save page</b>.</li><li>Halaman 5: <b>Add a content page here</b> di bawah halaman 4. Tampal rumusan. Di <b>Content 1</b> tulis <i>Tamat</i>, <b>Jump: End of lesson</b>.</li><li>Klik <b>Preview</b> dan main dari awal hingga tamat, termasuk sekurang-kurangnya satu pilihan salah.</li><li>(Pilihan) Dalam tetapan Lesson, <b>Flow control → Provide option to try a question again: Yes</b>.</li></ol></div>
+          
+      <div class="notebook-config-prompt">
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Lesson Senario Membuat Keputusan</h3></div><button class="copy-output" type="button" data-copy="bk-el-lesson"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+<pre id="bk-el-lesson">Reka bentuk aktiviti Moodle Lesson berasaskan senario untuk kursus [KOD], topik [TOPIK], pelajar tahun [N].
+Senario: [contohnya pelajar sebagai jurutera tapak / pengurus kedai / jururawat pelatih / pegawai makmal].
+
+Hasilkan TEPAT 5 halaman mengikut urutan ini:
+HALAMAN 1 (Content page): Page title, Page contents (latar senario, maksimum 80 perkataan).
+HALAMAN 2, 3, 4 (Multichoice): setiap satu satu keputusan yang semakin mencabar.
+  • Page title, Page contents (situasi dan soalan, maksimum 60 perkataan)
+  • Answer 1 (BETUL): pilihan | Response (kenapa betul, 1–2 ayat)
+  • Answer 2 (SALAH): pilihan | Response (akibat realistik dan petunjuk, 1–2 ayat)
+  • Answer 3 (SALAH): pilihan | Response (akibat realistik dan petunjuk, 1–2 ayat)
+HALAMAN 5 (Content page): Page title, Page contents (rumusan 3 pengajaran utama).
+
+Letakkan jawapan betul sebagai Answer 1 (Moodle akan mengacak susunan jika ditetapkan).
+Petakan setiap keputusan kepada CLO: [senarai CLO].</pre>
+      </div>
+      <div class="notebook-config-prompt">
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT SUSULAN</p><h3>Mahu tambah keputusan keempat</h3></div><button class="copy-output" type="button" data-copy="bk-el-lesson-1"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+<pre id="bk-el-lesson-1">Tambah HALAMAN keputusan baharu selepas Halaman 4 untuk senario Lesson yang sama, dengan format yang sama (Page title, Page contents, Answer 1 betul, Answer 2 dan 3 salah, setiap satu dengan Response). Keputusan ini mesti bergantung pada situasi di Halaman 4.</pre>
+      </div>
+          <div class="alert" style="margin-top:14px"><i data-lucide="shield-alert"></i><p><b>Nota:</b> Reka bentuk ini menggunakan Jump: Next page, This page dan End of lesson sahaja, jadi tidak perlu menetapkan Jump selepas semua halaman dicipta. Hanya kebenaran pensyarah diperlukan. Cuba dahulu dalam kursus anda dan sembunyikan item ujian (<b>Hide on course page</b>), kemudian padam selepas selesai. Jika menu tidak kelihatan, hidupkan <b>Edit mode</b> di penjuru kanan atas. Label menu mungkin berbeza sedikit mengikut versi e-Learning.</p></div>
+        </div>
+      </details>
+      <details class="bk-card" id="el-statistik" data-fasa="elearn" data-alat="moodle" data-tahap="agentic" data-q="analisis statistik kuiz moodle sudah mengira indeks kesukaran dan diskriminasi setiap soalan. gemini membantu mentafsir dan mencadangkan soalan yang perlu dibaiki. utm e-learning + gemini">
+        <summary>
+          <span class="bk-num">85</span>
+          <span class="bk-head"><b>Analisis Statistik Kuiz</b><small>Moodle sudah mengira indeks kesukaran dan diskriminasi setiap soalan. Gemini membantu mentafsir dan mencadangkan soalan yang perlu dibaiki.</small></span>
+          <span class="bk-meta"><span class="bk-chip t-agentic">🟠 Agentic</span><span class="bk-chip">UTM e-Learning + Gemini</span><span class="bk-chip">⏱ 10 min</span></span>
+        </summary>
+        <div class="bk-body">
+          <div class="bk-mula"><i data-lucide="play-circle"></i><div><b>Cuba dahulu dalam 5 minit</b><p>Belum ada kuiz yang dijawab? Gunakan <a href='../assets/data/elearning/statistik-kuiz-contoh.csv' download>statistik-kuiz-contoh.csv</a> dan mulakan di langkah 3. Kunci: <b>Q1</b> diskriminasi negatif (semak kunci jawapan), <b>Q7</b> terlalu sukar dengan diskriminasi lemah.</p></div></div><div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>UTM e-Learning → buka kuiz yang sudah dijawab → <b>Results</b> → pilih <b>Statistics</b> daripada menu.</li><li>Klik <b>Show report</b> jika perlu. Di bahagian <b>Quiz structure analysis</b>, klik <b>Download</b> → <b>Comma separated values (.csv)</b>.</li><li>Di gemini.google.com, klik <b>+ → Upload files</b>, pilih fail CSV, dan tampal <b>Prompt Utama</b>. Laporan Statistics tidak mengandungi nama pelajar.</li><li>Semak soalan yang ditandakan dalam Question bank (<b>Edit</b>). Untuk menulis semula soalan, gunakan <b>Prompt Susulan</b>.</li><li>Jika anda membetulkan kunci jawapan selepas kuiz dijawab: <b>Results → Grades → Regrade all</b>.</li></ol></div>
+          
+      <div class="notebook-config-prompt">
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Analisis Statistik Kuiz</h3></div><button class="copy-output" type="button" data-copy="bk-el-statistik"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+<pre id="bk-el-statistik">Fail CSV yang dilampirkan ialah laporan Statistics kuiz Moodle bagi kuiz [NAMA KUIZ] kursus [KOD].
+Panduan tafsiran:
+• Facility index: &lt; 30 terlalu sukar, 30–70 sederhana, &gt; 85 terlalu mudah.
+• Discrimination index: negatif = bermasalah (kemungkinan kunci jawapan salah), &lt; 20 lemah, &gt; 30 baik.
+
+1. Jadual: Soalan | Facility | Discrimination | Status | Kemungkinan punca | Tindakan (Kekalkan / Semak / Gugurkan).
+2. Tiga soalan keutamaan untuk disemak, dan apa yang perlu disemak.
+3. Adakah perlu regrade?
+Gunakan angka dalam fail sahaja. Jika lajur tiada, nyatakan.</pre>
+      </div>
+      <div class="notebook-config-prompt">
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT SUSULAN</p><h3>Tulis semula soalan yang lemah</h3></div><button class="copy-output" type="button" data-copy="bk-el-statistik-1"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+<pre id="bk-el-statistik-1">Soalan kuiz di bawah mempunyai Facility index [X] dan Discrimination index [Y].
+SOALAN: [tampal soalan, pilihan jawapan dan jawapan betul]
+
+1. Kenal pasti kemungkinan masalah (kunci jawapan, pengganggu terlalu jelas atau terlalu mengelirukan, bahasa kabur).
+2. Tulis semula soalan dengan CLO dan aras Bloom yang sama, dengan 3 pengganggu yang munasabah.
+3. Berikan versi akhir dalam format GIFT Moodle dalam satu blok kod (untuk Question bank → Import → GIFT).</pre>
+      </div>
+          <div class="alert" style="margin-top:14px"><i data-lucide="shield-alert"></i><p><b>Nota:</b> Hanya kebenaran pensyarah diperlukan. Cuba dahulu dalam kursus anda dan sembunyikan item ujian (<b>Hide on course page</b>), kemudian padam selepas selesai. Jika menu tidak kelihatan, hidupkan <b>Edit mode</b> di penjuru kanan atas. Label menu mungkin berbeza sedikit mengikut versi e-Learning.</p></div><p class="bk-rel"><i data-lucide="link"></i> Berkaitan: <a href="#analisis-item">Penganalisis Item Kuiz</a></p>
+        </div>
+      </details>
+      <details class="bk-card" id="el-forum" data-fasa="elearn" data-alat="moodle" data-tahap="agentic" data-q="ringkasan forum mingguan kenal pasti soalan dan salah faham yang paling kerap dalam forum, kemudian jawab dengan satu pos ringkasan. utm e-learning + gemini">
+        <summary>
+          <span class="bk-num">86</span>
+          <span class="bk-head"><b>Ringkasan Forum Mingguan</b><small>Kenal pasti soalan dan salah faham yang paling kerap dalam forum, kemudian jawab dengan satu pos ringkasan.</small></span>
+          <span class="bk-meta"><span class="bk-chip t-agentic">🟠 Agentic</span><span class="bk-chip">UTM e-Learning + Gemini</span><span class="bk-chip">⏱ 10 min</span></span>
+        </summary>
+        <div class="bk-body">
+          <div class="bk-mula"><i data-lucide="play-circle"></i><div><b>Cuba dahulu dalam 5 minit</b><p>Gunakan <a href='../assets/data/elearning/forum-eksport-contoh.csv' download>forum-eksport-contoh.csv</a>. Buang lajur <b>userfullname</b> dalam Sheets (langkah 3), kemudian teruskan. Kunci: tiga tema utama ialah CLO dan PLO, aras Bloom, dan logistik Tugasan 1.</p></div></div><div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>UTM e-Learning → buka forum → menu tindakan (⋮) → <b>Export</b> → pilih perbincangan atau tarikh → format <b>CSV</b> → <b>Export</b>.</li><li><b>Jika butang Export tiada:</b> buka setiap perbincangan, salin teks pos ke Notepad, dan jangan salin nama pelajar.</li><li>Buka fail CSV dalam Google Sheets. <b>Padam lajur nama, userid dan emel</b>. Simpan sebagai CSV baharu (<b>File → Download → CSV</b>).</li><li>Di gemini.google.com, klik <b>+ → Upload files</b>, pilih fail yang sudah dibersihkan, dan tampal <b>Prompt Utama</b>.</li><li>Semak draf pos ringkasan, kemudian dalam forum klik <b>Add discussion topic</b>, tajuk <i>Ringkasan Minggu [X]</i>, tampal dan <b>Post to forum</b>.</li></ol></div>
+          
+      <div class="notebook-config-prompt">
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Ringkasan Forum Mingguan</h3></div><button class="copy-output" type="button" data-copy="bk-el-forum"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+<pre id="bk-el-forum">Fail yang dilampirkan ialah pos forum kursus [KOD] untuk minggu [X], tanpa nama pelajar.
+1. Kumpulkan pos mengikut tema dan berikan bilangan pos bagi setiap tema.
+2. Tiga soalan atau salah faham paling kerap (diparafrasa, tanpa nama).
+3. Asingkan soalan konsep dan soalan logistik (tarikh, format, penghantaran).
+4. Draf pos ringkasan forum (maksimum 200 perkataan, BM) yang menjawab tiga isu utama. Untuk soalan logistik, rujuk Rancangan Kursus: [tampal maklumat berkaitan].
+5. Cadangkan satu aktiviti 10 minit untuk kuliah seterusnya.
+Jangan cuba mengenal pasti pelajar.</pre>
+      </div>
+          <div class="alert" style="margin-top:14px"><i data-lucide="shield-alert"></i><p><b>Nota:</b> Padam nama dan ID sebelum memuat naik ke AI. Hanya kebenaran pensyarah diperlukan. Cuba dahulu dalam kursus anda dan sembunyikan item ujian (<b>Hide on course page</b>), kemudian padam selepas selesai. Jika menu tidak kelihatan, hidupkan <b>Edit mode</b> di penjuru kanan atas. Label menu mungkin berbeza sedikit mengikut versi e-Learning.</p></div>
+        </div>
+      </details>
+      <details class="bk-card" id="el-restrict" data-fasa="elearn" data-alat="moodle" data-tahap="agentic" data-q="laluan pemulihan dan pengayaan selepas kuiz selepas kuiz, pelajar yang mendapat bawah 50% dibawa ke aktiviti pemulihan, manakala yang lulus dibawa ke aktiviti pengayaan. utm e-learning + gemini">
+        <summary>
+          <span class="bk-num">87</span>
+          <span class="bk-head"><b>Laluan Pemulihan dan Pengayaan Selepas Kuiz</b><small>Selepas kuiz, pelajar yang mendapat bawah 50% dibawa ke aktiviti pemulihan, manakala yang lulus dibawa ke aktiviti pengayaan.</small></span>
+          <span class="bk-meta"><span class="bk-chip t-agentic">🟠 Agentic</span><span class="bk-chip">UTM e-Learning + Gemini</span><span class="bk-chip">⏱ 20 min</span></span>
+        </summary>
+        <div class="bk-body">
+          <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Buka <b>gemini.google.com</b> (akaun UTM) → <b>New chat</b> → tampal <b>Prompt Utama</b> dan isi [kurungan]. Gemini menulis kandungan Page pemulihan, Page pengayaan dan teks maklum balas.</li><li>UTM e-Learning → <b>Add an activity or resource → Page</b>. Nama: <i>Pemulihan: [Topik]</i>. Tampal kandungan pemulihan → <b>Save and return to course</b>.</li><li>Ulang untuk Page kedua: <i>Pengayaan: [Topik]</i>.</li><li><b>Cara A (paling mudah):</b> buka tetapan kuiz → <b>Overall feedback</b>. Grade boundary 100% hingga 50%: tampal maklum balas lulus dengan pautan ke Page pengayaan. 50% hingga 0%: tampal maklum balas dengan pautan ke Page pemulihan. Untuk pautan, pilih teks dan klik ikon pautan dalam editor, kemudian tampal URL Page (salin dari bar alamat). <b>Save</b>.</li><li><b>Cara B (automatik):</b> buka tetapan Page pemulihan → <b>Restrict access → Add restriction → Grade</b> → pilih kuiz → tandakan <b>must be &lt;</b> → <b>50</b>%. Untuk Page pengayaan: <b>must be ≥</b> <b>50</b>%. <b>Save</b>.</li><li>Uji: cuba kuiz sebagai pelajar menggunakan <b>Switch role to → Student</b> (menu profil), atau lihat pratonton maklum balas kuiz.</li></ol></div>
+          
+      <div class="notebook-config-prompt">
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Laluan Pemulihan dan Pengayaan Selepas Kuiz</h3></div><button class="copy-output" type="button" data-copy="bk-el-restrict"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+<pre id="bk-el-restrict">Kursus: [KOD], topik: [TOPIK]. Kuiz [NAMA KUIZ] menguji: [senarai subtopik].
+Hasilkan TIGA bahagian dalam blok kod berasingan:
+
+1. PAGE PEMULIHAN (untuk markah &lt; 50%): penerangan semula konsep utama dengan bahasa mudah (maksimum 250 perkataan), satu contoh berangka atau kes yang diselesaikan langkah demi langkah, dan 3 soalan latihan dengan jawapan di bahagian bawah.
+2. PAGE PENGAYAAN (untuk markah ≥ 50%): satu tugasan atau kes aras C4–C5 (maksimum 200 perkataan) dengan panduan jawapan ringkas.
+3. OVERALL FEEDBACK:
+   • Untuk 50–100%: 2 ayat positif + ayat &quot;Cuba cabaran seterusnya: [PAUTAN PENGAYAAN]&quot;.
+   • Untuk 0–49%: 2 ayat yang memberi galakan (tidak menghukum) + ayat &quot;Ulang kaji di sini: [PAUTAN PEMULIHAN]&quot;.
+Format kandungan Page dengan tajuk kecil dan senarai supaya mudah dibaca.</pre>
+      </div>
+          <div class="alert" style="margin-top:14px"><i data-lucide="shield-alert"></i><p><b>Nota:</b> Cara A berfungsi tanpa tetapan tambahan. Cara B memerlukan pilihan Restrict access kelihatan dalam tetapan aktiviti; jika tiada, gunakan Cara A. Hanya kebenaran pensyarah diperlukan. Cuba dahulu dalam kursus anda dan sembunyikan item ujian (<b>Hide on course page</b>), kemudian padam selepas selesai. Jika menu tidak kelihatan, hidupkan <b>Edit mode</b> di penjuru kanan atas. Label menu mungkin berbeza sedikit mengikut versi e-Learning.</p></div><p class="bk-rel"><i data-lucide="link"></i> Berkaitan: <a href="#penguasaan-topik">Ejen Penguasaan Topik</a></p>
+        </div>
+      </details>
+      <details class="bk-card" id="el-rubric" data-fasa="elearn" data-alat="moodle" data-tahap="separa" data-q="rubrik tugasan dalam e-learning pemarkahan yang konsisten dan telus: pelajar melihat rubrik sebelum menghantar, dan pensyarah menanda dengan klik. utm e-learning + gemini">
+        <summary>
+          <span class="bk-num">88</span>
+          <span class="bk-head"><b>Rubrik Tugasan dalam e-Learning</b><small>Pemarkahan yang konsisten dan telus: pelajar melihat rubrik sebelum menghantar, dan pensyarah menanda dengan klik.</small></span>
+          <span class="bk-meta"><span class="bk-chip t-separa">🟢 Separa agentic</span><span class="bk-chip">UTM e-Learning + Gemini</span><span class="bk-chip">⏱ 25 min</span></span>
+        </summary>
+        <div class="bk-body">
+          <div class="bk-steps"><p class="eyebrow">LANGKAH DEMI LANGKAH</p><ol class="steps-list"><li>Buka <b>gemini.google.com</b> (akaun UTM) → <b>New chat</b> → tampal <b>Prompt Utama</b> dan isi [kurungan]. Untuk memudahkan kemasukan, Gemini menghasilkan rubrik 4 kriteria × 4 tahap.</li><li>Uji rubrik dahulu (pilihan): gunakan <b>Prompt Susulan 1</b> dengan fail <a href='../sumber/data-latihan.html#contoh-jawapan'>Contoh Jawapan</a>.</li><li>UTM e-Learning → buka Assignment → <b>Settings → Grade → Grading method: Rubric</b>. Pastikan <b>Maximum grade</b> sama dengan jumlah markah rubrik → <b>Save and display</b>.</li><li>Klik <b>Advanced grading</b> (menu di atas) → <b>Define new grading form from scratch</b> → isi <b>Name</b>.</li><li>Kriteria 1: klik <b>Click to edit criterion</b> dan tampal nama kriteria. Klik setiap sel tahap dan tampal huraian; tukar nilai markah di bawah setiap huraian. Klik <b>Add level</b> jika perlu tahap keempat.</li><li>Klik <b>Add criterion</b> dan ulang untuk kriteria 2 hingga 4.</li><li>Di <b>Rubric options</b>, tandakan <b>Display rubric description to students</b> dan <b>Display points for each level to students</b>.</li><li>Klik <b>Save rubric and make it ready</b>. Semak pratonton rubrik.</li><li>Menanda: <b>View all submissions → Grade</b> → klik satu tahap bagi setiap kriteria. Moodle mengira markah secara automatik. Tampal komen daripada <b>Prompt Susulan 2</b>.</li><li>Semester depan: <b>Advanced grading → Create new grading form from a template</b> untuk guna semula.</li></ol></div>
+          
+      <div class="notebook-config-prompt">
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT UTAMA · SEDIA SALIN</p><h3>Rubrik Tugasan dalam e-Learning</h3></div><button class="copy-output" type="button" data-copy="bk-el-rubric"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+<pre id="bk-el-rubric">Bina rubrik analitik untuk Moodle Rubric.
+Tugasan: [NAMA TUGASAN], kursus [KOD]. Taklimat: [tampal taklimat]. CLO ditaksir: [CLO].
+Markah penuh: [20].
+
+Peraturan:
+• TEPAT 4 kriteria × 4 tahap (Lemah, Memuaskan, Baik, Cemerlang).
+• Huraian maksimum 20 perkataan setiap sel, menggunakan perkara yang boleh diperhatikan.
+• Markah tahap Cemerlang bagi semua kriteria dijumlahkan = markah penuh.
+
+Output dalam urutan kemasukan Moodle, untuk setiap kriteria:
+KRITERIA 1: [nama] (CLO)
+  Tahap 1 – [markah]: [huraian]
+  Tahap 2 – [markah]: [huraian]
+  Tahap 3 – [markah]: [huraian]
+  Tahap 4 – [markah]: [huraian]
+Akhiri dengan semakan jumlah markah maksimum.</pre>
+      </div>
+      <div class="notebook-config-prompt">
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT SUSULAN</p><h3>1. Uji rubrik pada contoh jawapan</h3></div><button class="copy-output" type="button" data-copy="bk-el-rubric-1"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+<pre id="bk-el-rubric-1">Gunakan rubrik di atas untuk memarkahkan tiga jawapan dalam fail yang dilampirkan (Jawapan A, B, C).
+1. Jadual: Jawapan | markah setiap kriteria | jumlah | justifikasi ringkas.
+2. Adakah susunan markah munasabah? Kenal pasti kriteria yang huraiannya kabur (dua tahap sukar dibezakan).
+3. Cadangkan pembaikan huraian bagi kriteria tersebut, kemudian berikan rubrik akhir dalam format yang sama.</pre>
+      </div>
+      <div class="notebook-config-prompt">
+        <div class="notebook-config-head"><div><p class="eyebrow">PROMPT SUSULAN</p><h3>2. Komen pantas untuk menanda</h3></div><button class="copy-output" type="button" data-copy="bk-el-rubric-2"><i data-lucide="copy"></i><span>Salin Prompt</span></button></div>
+<pre id="bk-el-rubric-2">Untuk rubrik di atas, tulis 2 komen maklum balas pendek (maksimum 20 perkataan) bagi setiap tahap setiap kriteria. Komen mesti spesifik, membina, dan memberi satu tindakan penambahbaikan. Susun mengikut kriteria dan tahap.</pre>
+      </div>
+          <div class="alert" style="margin-top:14px"><i data-lucide="shield-alert"></i><p><b>Nota:</b> Jika rubrik terasa panjang untuk dimasukkan, gunakan Grading method: Marking guide (satu kotak bagi setiap kriteria). Hanya kebenaran pensyarah diperlukan. Cuba dahulu dalam kursus anda dan sembunyikan item ujian (<b>Hide on course page</b>), kemudian padam selepas selesai. Jika menu tidak kelihatan, hidupkan <b>Edit mode</b> di penjuru kanan atas. Label menu mungkin berbeza sedikit mengikut versi e-Learning.</p></div><p class="bk-rel"><i data-lucide="link"></i> Berkaitan: <a href="#rubrik">Pembina Rubrik</a></p>
         </div>
       </details></div>
       <p class="prose bk-empty" id="bkEmpty" hidden>Tiada aktiviti sepadan. Cuba kata kunci atau penapis lain.</p>
@@ -1929,6 +2262,7 @@ Maksimum 120 perkataan, dwibahasa (BM kemudian BI), nada mesra dan profesional.<
     </div>
     <div>
       <h4>Bengkel</h4>
+      <a href="../mula/index.html">Mula Di Sini</a>
       <a href="../index.html#tentang">Tentang Sesi</a>
       <a href="../bengkel/generatif-vs-agentic.html">Generatif vs Agentic</a>
       <a href="../bengkel/tentatif.html">Tentatif</a>
@@ -1937,6 +2271,7 @@ Maksimum 120 perkataan, dwibahasa (BM kemudian BI), nada mesra dan profesional.<
     <div>
       <h4>Sumber</h4>
       <a href="../latihan/index.html">Latihan</a>
+      <a href="../sumber/index.html">Semua Sumber</a>
       <a href="../sumber/bank-idea.html">Bank Idea</a>
       <a href="../sumber/data-latihan.html">Pusat Data Latihan</a>
       <a href="../sumber/kajian-kes.html">Kajian Kes</a>
