@@ -35,7 +35,7 @@ agentic-pnp/
 │   └── log-kemas-kini.html
 └── assets/
     ├── data/             Data REKAAN: CSV, workspace/, latihan/, elearning/ (fail contoh import Moodle)
-    ├── downloads/        Slaid PPTX/PDF, Pek_Bengkel_Agentic_PnP.pdf, Pek_Data_Latihan.zip
+    ├── downloads/        Slaid PDF, Pek_Bengkel_Agentic_PnP.pdf, Pek_Data_Latihan.zip
     ├── images/  slides/  infografik/ (23 infografik: penuh, w1200, w600)
     └── js/               permainan.js, halaman.js, jadual.js (jadual sesi untuk jalur 'Kini'), qrcode.js (MIT), tetapan.js, galeri.js
 ```
