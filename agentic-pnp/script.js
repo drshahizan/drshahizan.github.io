@@ -70,9 +70,10 @@ document.addEventListener("DOMContentLoaded",()=>{
   const rootURL=new URL(ROOT||"./",location.href),abs=p=>new URL(p,rootURL).href;
   const folder=page.includes("/")?page.split("/")[0]:"";
   const sectionFor=["latihan","permainan","panduan"].includes(folder)?folder+"/index.html":page;
+  const navFor=folder==="latihan"?"latihan/index.html":folder==="panduan"?"panduan/index.html":page==="bengkel/tentatif.html"?page:(folder==="permainan"||folder==="sumber"||folder==="bengkel")?"sumber/index.html":page;
   nav?.querySelectorAll("a").forEach(a=>{
     const raw=a.getAttribute("href")||"";
-    const active=!raw.includes("#")&&a.href===abs(sectionFor);
+    const active=!raw.includes("#")&&a.href===abs(navFor);
     a.classList.toggle("active",active);
     if(active)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
   });
@@ -118,6 +119,52 @@ document.addEventListener("DOMContentLoaded",()=>{
   if(T.ga_id&&/^G-[A-Z0-9]+$/.test(T.ga_id)){
     const g=document.createElement("script");g.async=true;g.src="https://www.googletagmanager.com/gtag/js?id="+T.ga_id;document.head.append(g);
     window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config",T.ga_id,{anonymize_ip:true});
+  }
+
+  // Jalur "Sesi Hari Ini" (berdasarkan jadual 30 Disember 2026)
+  (function(){
+    const J=window.JADUAL||[];if(!J.length)return;
+    const q=new URLSearchParams(location.search).get("sesi");
+    const t=q&&/^\d\d:\d\d$/.test(q)?new Date("2026-12-30T"+q+":00+08:00"):new Date();
+    const D=s=>new Date("2026-12-30T"+s+":00+08:00");
+    const start=D(J[0].a),end=D(J[J.length-1].b);
+    let html="";
+    const mula=`<a href="${abs("mula/index.html")}">Mula Di Sini</a>`;
+    if(t>=new Date(start-90*60e3)&&t<start){html=`<b>Sesi bermula 2.30 petang</b> di Dewan Al-Ghazali. Sementara menunggu: ${mula}`}
+    else if(t>=start&&t<end){
+      const i=J.findIndex(x=>t>=D(x.a)&&t<D(x.b));if(i<0)return;const c=J[i],n=J[i+1];
+      const f=s=>{const h=+s.slice(0,2);return (h>12?h-12:h)+"."+s.slice(3)};
+      html=`<span class="sb-live">● KINI</span> <b>${c.t}</b> (${f(c.a)}–${f(c.b)}) <a href="${abs(c.u)}">Buka →</a>`+(n?` <span class="sb-next">Seterusnya: ${n.t} (${f(n.a)})</span>`:"")+` <span class="sb-next">· ${mula}</span>`;
+    }
+    else if(t>=end&&t-end<3*3600e3){html=`<b>Terima kasih kerana hadir.</b> Bahan untuk dibawa pulang: <a href="${abs("sumber/selepas-bengkel.html")}">Selepas Bengkel</a>`}
+    if(!html)return;
+    try{if(sessionStorage.getItem("sb-tutup")===String(Math.floor(t/600e3)))return}catch(e){}
+    const bar=document.createElement("div");bar.className="session-bar";bar.setAttribute("role","status");
+    bar.innerHTML=`<div class="container">${html}<button type="button" aria-label="Tutup jalur sesi">×</button></div>`;
+    bar.querySelector("button").onclick=()=>{bar.remove();try{sessionStorage.setItem("sb-tutup",String(Math.floor(t/600e3)))}catch(e){}};
+    document.body.append(bar);document.body.classList.add("has-sbar");
+    bar.querySelector("button").addEventListener("click",()=>document.body.classList.remove("has-sbar"));
+  })();
+
+  // Butang "Saya tersekat"
+  {
+    const sb=document.createElement("button");sb.type="button";sb.className="stuck-fab";sb.innerHTML='<i data-lucide="life-buoy"></i><span>Saya tersekat</span>';sb.setAttribute("aria-label","Bantuan: saya tersekat");
+    document.body.append(sb);
+    const Q=[["Tidak boleh log masuk atau akaun salah","Gunakan akaun Google <b>UTM</b>. Klik gambar profil di penjuru kanan atas gemini.google.com dan tukar akaun. Jika masih bercampur, buka tetingkap inkognito (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd>) dan log masuk dengan akaun UTM sahaja."],
+      ["Gems, Canvas atau Gemini Notebook tiada","Pastikan anda log masuk dengan akaun UTM, bukan akaun peribadi. Jika masih tiada, bekerja berpasangan dengan rakan sebelah dan beritahu fasilitator."],
+      ["Butang Salin tidak berfungsi","Pilih teks prompt dengan tetikus, tekan <kbd>Ctrl</kbd>+<kbd>C</kbd> (Mac: <kbd>Cmd</kbd>+<kbd>C</kbd>). Di telefon, tekan lama pada teks dan pilih Salin."],
+      ["Gemini lambat atau tiada jawapan","Tunggu 30 saat. Jika masih tiada, muat semula halaman atau mulakan sembang baharu dan tampal semula prompt. Wi-Fi dewan mungkin sesak."],
+      ["Tertinggal atau tidak tahu di mana","Buka <a href='"+abs("mula/index.html")+"'>Mula Di Sini</a>. Jalur merah di atas halaman menunjukkan aktiviti semasa."],
+      ["Laman terlalu kecil di telefon","Gunakan komputer riba jika ada. Di telefon, pusingkan skrin atau gunakan menu ☰ di atas."]];
+    const d=document.createElement("dialog");d.className="site-search-dialog stuck-dialog";d.setAttribute("aria-label","Bantuan");
+    d.innerHTML=`<form method="dialog" class="site-search-head"><label>Saya tersekat</label><button class="icon-button" value="cancel" aria-label="Tutup"><i data-lucide="x"></i></button></form>
+      <div class="stuck-body">${Q.map(x=>`<details><summary>${x[0]}</summary><p>${x[1]}</p></details>`).join("")}
+      <p class="stuck-hand"><b>Masih tersekat?</b> Angkat tangan atau kad merah. Fasilitator akan datang.</p>
+      <p class="stuck-links"><a href="${abs("panduan/1-asas-gemini.html")}">Panduan 1: Asas Gemini</a> · <a href="${abs("mula/index.html")}">Mula Di Sini</a> · <a href="${abs("sumber/hubungi.html")}">Hubungi</a></p></div>`;
+    document.body.append(d);
+    const open=()=>{d.showModal();window.lucide&&lucide.createIcons()};
+    sb.addEventListener("click",open);
+    document.querySelectorAll("[data-stuck-open]").forEach(b=>b.addEventListener("click",open));
   }
 
   // Kongsi halaman + kod QR

@@ -508,3 +508,50 @@ kbd{display:inline-block;padding:1px 7px;border:1px solid var(--border);border-b
 @media(max-width:1000px){.kes-mini{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:860px){.kes-grid{grid-template-columns:1fr}}
 @media(max-width:480px){.kes-mini{grid-template-columns:1fr}}
+.bk-mula{display:flex;gap:12px;align-items:flex-start;background:#ecfdf3;border:1px solid #86efac;border-radius:14px;padding:12px 14px;margin:14px 0}
+.bk-mula svg{color:#15803d;flex:0 0 22px;margin-top:2px}.bk-mula>div>b{display:block}.bk-mula p{margin:4px 0 0;font-size:14px}
+.bk-mula a{color:var(--blue);font-weight:700}
+[data-theme=dark] .bk-mula{background:#0f2e1c;border-color:#166534}
+/* ===== Mula Di Sini ===== */
+.ms-hero{padding-bottom:20px}
+.ms-hero h1{font-size:clamp(30px,4.5vw,48px);margin:6px 0 10px}
+.ms-now{margin:16px 0 0;padding:12px 16px;border-radius:14px;background:#fff7ed;border:1px solid #fdba74;color:#7c2d12;font-size:16px}
+.ms-now a{color:var(--blue);font-weight:800;margin-left:6px}
+[data-theme=dark] .ms-now{background:#3a2412;color:#fed7aa}
+.ms-help-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.ms-list{display:grid;gap:14px;max-width:860px}
+.ms-step{display:grid;grid-template-columns:56px 1fr;gap:16px;border:1px solid var(--border);border-radius:20px;background:var(--surface);padding:18px 20px}
+.ms-step.is-now{border:2px solid #f59e0b;box-shadow:0 0 0 4px rgba(245,158,11,.15)}
+.ms-step.is-done{opacity:.7}.ms-step.is-done .ms-num b{background:#16a34a}
+.ms-num b{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:var(--blue);color:#fff;font:800 22px Manrope,sans-serif}
+.ms-time{margin:0;font-size:13px;font-weight:800;color:var(--muted);letter-spacing:.02em}
+.ms-state{color:#c2410c}
+.ms-body h3{margin:2px 0 6px;font-size:21px}.ms-body p{margin:0 0 10px}
+.ms-choices{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}.ms-choices a{font-weight:700;font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--border);color:var(--blue);text-decoration:none}
+.ms-act{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.ms-done{display:flex;gap:6px;align-items:center;font-weight:700;font-size:14px;cursor:pointer}.ms-done input{width:18px;height:18px}
+/* ===== Jalur sesi ===== */
+.session-bar{background:#8a1538;color:#fff;font-size:14px;position:relative;z-index:4}
+.session-bar .container{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:9px;padding-bottom:9px;padding-right:44px}
+.session-bar a{color:#ffd166;font-weight:800}
+.session-bar .sb-live{color:#ffd166;font-weight:800;letter-spacing:.05em}
+.session-bar .sb-next{opacity:.85}
+.session-bar button{position:absolute;right:14px;top:50%;transform:translateY(-50%);background:none;border:0;color:#fff;font-size:22px;cursor:pointer;line-height:1}
+/* ===== Saya tersekat ===== */
+.stuck-fab{position:fixed;left:18px;bottom:18px;z-index:30;display:flex;gap:8px;align-items:center;border:0;border-radius:999px;padding:10px 16px;background:#f59e0b;color:#3b1d00;font:800 14px Inter,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.18);cursor:pointer}
+.stuck-fab svg{width:18px;height:18px}
+.stuck-body{padding:4px 18px 18px}
+.stuck-body details{border:1px solid var(--border);border-radius:12px;padding:10px 14px;margin-bottom:8px;background:var(--surface)}
+.stuck-body summary{cursor:pointer;font-weight:800}
+.stuck-body p{margin:8px 0 0;font-size:14px}
+.stuck-hand{background:#fff7ed;border-radius:12px;padding:10px 14px;color:#7c2d12}
+[data-theme=dark] .stuck-hand{background:#3a2412;color:#fed7aa}
+.stuck-links a{color:var(--blue);font-weight:700}
+@media(max-width:600px){.stuck-fab span{display:none}.stuck-fab{padding:12px}.ms-step{grid-template-columns:1fr}.ms-num b{width:42px;height:42px;font-size:18px}}
+@media print{.stuck-fab,.session-bar{display:none!important}}
+.session-bar{position:fixed;left:0;right:0;bottom:0;z-index:29;box-shadow:0 -4px 16px rgba(0,0,0,.18)}
+body.has-sbar{padding-bottom:64px}
+body.has-sbar .stuck-fab{bottom:76px}
+body.has-sbar .back-top{bottom:76px}
+.stuck-dialog .site-search-head label{font:800 17px Manrope,sans-serif}
+@media(max-width:600px){.session-bar .sb-next{display:none}.session-bar{font-size:13px}body.has-sbar .stuck-fab,body.has-sbar .back-top{bottom:96px}body.has-sbar{padding-bottom:90px}}

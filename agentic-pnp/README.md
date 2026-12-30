@@ -6,6 +6,7 @@ Laman bengkel untuk pensyarah UTM semua fakulti: **Membina dan Menguji Ejen Bant
 ## Struktur folder
 ```
 agentic-pnp/
+├── mula/index.html       Mula Di Sini: satu laluan untuk sesi (alamat pendek /mula/)
 ├── index.html            Laman utama (poster, objektif, penceramah, soalan lazim)
 ├── 404.html              Halaman ralat + pengalihan pautan lama (contoh kod QR dalam slaid)
 ├── style.css, custom.css, script.js
@@ -20,8 +21,8 @@ agentic-pnp/
 │   └── 0-persediaan.html … 7-dashboard-clo.html
 ├── permainan/            7 permainan interaktif (index.html = hab)
 ├── panduan/              Panduan 1–6 klik demi klik + kad-rujukan.html (index.html = hab)
-├── sumber/
-│   ├── bank-idea.html    Bank Idea Agentic P&P (78 aktiviti, 10 fasa)
+├── sumber/               index.html = hab Sumber
+│   ├── bank-idea.html    Bank Idea Agentic P&P (88 aktiviti, 11 fasa termasuk UTM e-Learning)
 │   ├── prompt.html       Pusat Prompt
 │   ├── slaid.html        Paparan slaid (42)
 │   ├── glosari.html
@@ -32,10 +33,10 @@ agentic-pnp/
 │   ├── hubungi.html      Hubungi & Sokongan
 │   └── log-kemas-kini.html
 └── assets/
-    ├── data/             Data REKAAN: CSV, workspace/, latihan/ (10 dataset Bank Idea + latihan privasi)
+    ├── data/             Data REKAAN: CSV, workspace/, latihan/, elearning/ (fail contoh import Moodle)
     ├── downloads/        Slaid PPTX/PDF, Pek_Bengkel_Agentic_PnP.pdf, Pek_Data_Latihan.zip
     ├── images/  slides/
-    └── js/               permainan.js, halaman.js, qrcode.js (MIT), tetapan.js, galeri.js
+    └── js/               permainan.js, halaman.js, jadual.js (jadual sesi untuk jalur 'Kini'), qrcode.js (MIT), tetapan.js, galeri.js
 ```
 
 ## Kemas kini tanpa membina semula

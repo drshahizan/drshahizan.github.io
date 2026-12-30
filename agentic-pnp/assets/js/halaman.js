@@ -22,6 +22,7 @@ window.PAGES={
 "latihan/permulaan-gemini-workspace.html": "Latihan Permulaan: Gemini + Workspace",
 "latihan/index.html": "Latihan",
 "sumber/log-kemas-kini.html": "Log Kemas Kini",
+"mula/index.html": "Mula Di Sini",
 "panduan/1-asas-gemini.html": "Panduan 1: Asas Gemini",
 "panduan/2-cipta-gem.html": "Panduan 2: Cipta Gem",
 "panduan/3-canvas.html": "Panduan 3: Gemini Canvas",
@@ -41,5 +42,6 @@ window.PAGES={
 "sumber/prompt.html": "Pusat Prompt",
 "sumber/selepas-bengkel.html": "Selepas Bengkel",
 "sumber/slaid.html": "Slaid",
+"sumber/index.html": "Sumber",
 "bengkel/tentatif.html": "Tentatif"
 };

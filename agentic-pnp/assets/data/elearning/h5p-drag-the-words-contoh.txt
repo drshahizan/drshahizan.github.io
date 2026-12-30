@@ -1,0 +1,8 @@
+ARAHAN (Task description):
+Seret perkataan ke tempat yang betul.
+
+TEKS (Text field):
+Dalam pentaksiran selaras, *hasil pembelajaran* menyatakan apa yang pelajar perlu kuasai.
+*Aktiviti pengajaran* memberi peluang pelajar berlatih.
+*Pentaksiran* mengumpul bukti sama ada hasil pembelajaran dicapai.
+Pentaksiran *formatif* memberi maklum balas semasa pembelajaran, manakala pentaksiran *sumatif* menentukan pencapaian akhir.

@@ -1,0 +1,4 @@
+Pentaksiran selaras menghubungkan tiga komponen: hasil pembelajaran, {1:MULTICHOICE:=aktiviti pengajaran dan pembelajaran#Betul.~peraturan kehadiran#Bukan komponen pentaksiran selaras.~jadual waktu#Bukan komponen pentaksiran selaras.} dan pentaksiran.
+Taksonomi Bloom mempunyai {1:NUMERICAL:=6:0#Betul, C1 hingga C6.} aras kognitif.
+Aras tertinggi Taksonomi Bloom (semakan) ialah {1:SHORTANSWER:=mencipta#Betul.~=create#Betul.}.
+Pentaksiran yang dijalankan semasa pembelajaran untuk memberi maklum balas dipanggil pentaksiran {1:MULTICHOICE:=formatif~sumatif~diagnostik}.

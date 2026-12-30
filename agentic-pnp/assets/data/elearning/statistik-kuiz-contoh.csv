@@ -1,0 +1,11 @@
+Q#,Question name,Attempts,Facility index,Standard deviation,Random guess score,Intended weight,Discrimination index
+Q1,Topik 10 Q1,40,85.0,35.71,25,10,-24.48
+Q2,Topik 10 Q2,40,80.0,40.0,25,10,9.68
+Q3,Topik 10 Q3,40,75.0,43.3,25,10,32.05
+Q4,Topik 10 Q4,40,75.0,43.3,25,10,20.45
+Q5,Topik 10 Q5,40,35.0,47.7,25,10,16.66
+Q6,Topik 10 Q6,40,45.0,49.75,25,10,18.34
+Q7,Topik 10 Q7,40,27.5,44.65,25,10,5.49
+Q8,Topik 10 Q8,40,35.0,47.7,25,10,30.8
+Q9,Topik 10 Q9,40,82.5,38.0,25,10,37.79
+Q10,Topik 10 Q10,40,72.5,44.65,25,10,22.27
