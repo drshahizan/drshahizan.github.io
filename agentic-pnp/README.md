@@ -24,10 +24,11 @@ agentic-pnp/
 ├── sumber/               index.html = hab Sumber
 │   ├── bank-idea.html    Bank Idea Agentic P&P (88 aktiviti, 11 fasa termasuk UTM e-Learning)
 │   ├── prompt.html       Pusat Prompt
-│   ├── slaid.html        Paparan slaid (42)
+│   ├── slaid.html        Paparan slaid (50)
 │   ├── glosari.html
 │   ├── selepas-bengkel.html  Bahan sesi + Pelan 30 Hari
 │   ├── kajian-kes.html   Kajian Kes: 11 laman sebenar
+│   ├── infografik.html   Galeri 23 infografik
 │   ├── data-latihan.html Pusat Data Latihan (dataset rekaan + kunci jawapan)
 │   ├── galeri-ejen.html  Galeri Ejen Peserta
 │   ├── hubungi.html      Hubungi & Sokongan
@@ -35,7 +36,7 @@ agentic-pnp/
 └── assets/
     ├── data/             Data REKAAN: CSV, workspace/, latihan/, elearning/ (fail contoh import Moodle)
     ├── downloads/        Slaid PPTX/PDF, Pek_Bengkel_Agentic_PnP.pdf, Pek_Data_Latihan.zip
-    ├── images/  slides/
+    ├── images/  slides/  infografik/ (23 infografik: penuh, w1200, w600)
     └── js/               permainan.js, halaman.js, jadual.js (jadual sesi untuk jalur 'Kini'), qrcode.js (MIT), tetapan.js, galeri.js
 ```
 

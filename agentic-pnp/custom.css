@@ -555,3 +555,24 @@ body.has-sbar .stuck-fab{bottom:76px}
 body.has-sbar .back-top{bottom:76px}
 .stuck-dialog .site-search-head label{font:800 17px Manrope,sans-serif}
 @media(max-width:600px){.session-bar .sb-next{display:none}.session-bar{font-size:13px}body.has-sbar .stuck-fab,body.has-sbar .back-top{bottom:96px}body.has-sbar{padding-bottom:90px}}
+/* ===== Infografik ===== */
+.ig-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.ig-grid.ig-one{grid-template-columns:minmax(0,1000px)}
+.ig-fig{margin:0;border:1px solid var(--border);border-radius:18px;overflow:hidden;background:var(--surface)}
+.ig-fig>a{display:block;position:relative}
+.ig-fig img{display:block;width:100%;height:auto}
+.ig-zoom{position:absolute;right:10px;bottom:10px;display:flex;gap:6px;align-items:center;background:rgba(0,0,0,.65);color:#fff;font:700 12px Inter;padding:6px 10px;border-radius:999px;opacity:.9}
+.ig-zoom svg{width:14px;height:14px}
+.ig-fig figcaption{padding:10px 14px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:14px}
+.ig-fig figcaption b{flex:1 1 60%}
+.ig-fig figcaption a{color:var(--blue);font-weight:700}
+.ig-note{flex-basis:100%;color:#9a3412;font-size:12px}
+.ig-more{margin-top:12px}.ig-more a{color:var(--blue);font-weight:800}
+.ig-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+.ig-lightbox{max-width:min(96vw,1700px);width:96vw;padding:0;border:0;border-radius:14px;background:#111}
+.ig-lightbox::backdrop{background:rgba(0,0,0,.8)}
+.ig-lightbox img{display:block;width:100%;height:auto;max-height:86vh;object-fit:contain}
+.ig-lightbox p{color:#fff;margin:0;padding:10px 16px;font-size:14px}.ig-lightbox p a{color:#ffd166;font-weight:700}
+.ig-close{position:absolute;right:10px;top:8px;background:rgba(0,0,0,.6);color:#fff;border:0;border-radius:50%;width:36px;height:36px;font-size:22px;cursor:pointer}
+@media(max-width:1000px){.ig-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.ig-grid,.ig-gallery{grid-template-columns:1fr}}

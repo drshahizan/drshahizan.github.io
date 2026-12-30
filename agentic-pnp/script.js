@@ -167,6 +167,16 @@ document.addEventListener("DOMContentLoaded",()=>{
     document.querySelectorAll("[data-stuck-open]").forEach(b=>b.addEventListener("click",open));
   }
 
+  // Lightbox infografik
+  {
+    const ld=document.createElement("dialog");ld.className="ig-lightbox";ld.setAttribute("aria-label","Infografik");
+    ld.innerHTML='<button type="button" class="ig-close" aria-label="Tutup">×</button><img alt=""><p></p>';
+    document.body.append(ld);
+    ld.querySelector(".ig-close").onclick=()=>ld.close();ld.addEventListener("click",e=>{if(e.target===ld)ld.close()});
+    document.querySelectorAll("a[data-ig]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();const im=ld.querySelector("img");im.src=a.getAttribute("href");im.alt="Infografik: "+a.dataset.cap;
+      ld.querySelector("p").innerHTML=a.dataset.cap+' · <a href="'+a.getAttribute("href")+'" download>Muat turun</a>';ld.showModal()}));
+  }
+
   // Kongsi halaman + kod QR
   if(navActions){
     const shb=document.createElement("button");
