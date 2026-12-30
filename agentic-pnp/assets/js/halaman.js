@@ -1,6 +1,7 @@
 window.PAGES={
 "bengkel/alat-ai.html": "Alat AI",
 "sumber/bank-idea.html": "Bank Idea Agentic P&P",
+"sumber/bonus-elppt.html": "Bonus: AI untuk e-LPPT 2026",
 "sumber/data-latihan.html": "Pusat Data Latihan",
 "bengkel/etika.html": "Etika & Guna",
 "sumber/galeri-ejen.html": "Galeri Ejen Peserta",
